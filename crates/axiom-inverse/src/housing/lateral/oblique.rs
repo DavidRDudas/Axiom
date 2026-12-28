@@ -212,7 +212,7 @@ fn envelope(
             .iter()
             .filter_map(|&(n, h)| {
                 let c = n.dot(d);
-                (c > 1e-6).then(|| h / c)
+                if c > 1e-6 { Some(h / c) } else { None }
             })
             .fold(f64::INFINITY, f64::min);
         // A small circular blend avoids collinear cap edges after serialization.
