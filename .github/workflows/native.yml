@@ -53,6 +53,12 @@ jobs:
             target/release/examples/verify "target/$model.glb" "target/$model.obj"
           done
           "$engine" render examples/atelier.ax --width 320 --height 196 --samples 4 --seed 27 --out target/atelier-check.png
+      - name: Install, verify and remove the per-user Studio MSI
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          AXIOM_RUNNER_CLASS: ${{ runner.environment }}
+        run: ./studio/tests/installer.ps1
       - name: Compile and exercise Studio
         if: runner.os == 'Windows'
         shell: pwsh
