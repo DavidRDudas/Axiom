@@ -1,0 +1,62 @@
+name: Native tests
+on:
+  push:
+    branches: [main, 'v0.*-dev']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - name: Check formatting
+        run: cargo +stable fmt --all --check
+      - name: Lint workspace
+        run: cargo +stable clippy --locked --workspace --all-targets -- -D warnings
+      - name: Test workspace
+        run: cargo +stable test --locked --workspace --all-targets
+      - name: Build CLI and file readers
+        run: cargo +stable build --locked --release --workspace --bins --examples
+      - name: Solve assemblies, check exports and render on CPU
+        shell: bash
+        run: |
+          set -euo pipefail
+          engine=target/release/axiom
+          "$engine" solve examples/table.ax --set width=2m --contacts
+          "$engine" solve examples/chair.ax --contacts
+          "$engine" solve examples/atelier.ax --set sea__bend=-74deg --contacts
+          for model in mug chair atelier; do
+            "$engine" export "examples/$model.ax" --out "target/$model.glb"
+            "$engine" export "examples/$model.ax" --out "target/$model.obj"
+            target/release/examples/verify "target/$model.glb" "target/$model.obj"
+          done
+          "$engine" render examples/atelier.ax --width 320 --height 196 --samples 4 --seed 27 --out target/atelier-check.png
+      - name: Compile and exercise Studio
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./studio/build.ps1 -Test -Output target/StudioChecks
+          & './target/StudioChecks/Axiom Studio.exe'
+          if ($LASTEXITCODE) { throw 'Studio checks failed' }
