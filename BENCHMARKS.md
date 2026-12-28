@@ -1,5 +1,15 @@
 # Alpha verification
 
+## Studio preview 0.2.0-dev.1
+
+Local Windows x64 GNU checks passed for the debug and release Rust suites (478 each) and the offscreen WPF suite (578 assertions). The mounting exercise covers the live draft, stale result rejection, failed rebuild, undo, redo, closure, contact coverage and saved program. Independent readers checked 11 pairs of GLB and OBJ files. The two pieces in the mounting example had 1,080 and 1,120 triangles. The maximum position difference after conversion was 1.88 × 10⁻⁹ m.
+
+The table, chair and edited lamps reported complete coverage of 10, 120 and 946 pairs respectively. Translation residuals were at most 5.56 × 10⁻¹⁷ m and rotation residuals were zero. The 320 × 196 lamp PNG with 4 samples and seed 27 matched the prior local file byte for byte. The local MCP exchange completed 14 calls.
+
+The 386 × 254 comparison passed on the NVIDIA GeForce RTX 3080 Ti with Vulkan. The first diagnostic measured 0.269 s for setup and 0.0084 s for the frame. A separate 640 × 480 Atelier window completed 120 frames in 1.953 s. No cross-machine performance claim is implied.
+
+## Original v0.1.0-alpha measurements
+
 Windows x86-64 GNU, stable Rust. This is a local release check. Hosted CI and other operating systems have not been verified for this tag. Timings depend on the machine and driver.
 
 | Check | Local result |

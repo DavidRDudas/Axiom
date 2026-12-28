@@ -46,7 +46,8 @@ partial class Studio {
         window.Left=-20000;window.Top=-20000;window.WindowStartupLocation=WindowStartupLocation.Manual;
         window.Loaded+=async(s,e)=>{
             try{
-                if(args.Contains("--rotor"))await RotorChecks();
+                if(args.Contains("--editing"))await StudioEditing();
+                else if(args.Contains("--rotor"))await RotorChecks();
                 else if(args.Contains("--resonator"))await ResonatorChecks();
                 else if(args.Contains("--metal")){await MetalChecks();await CheckMetalProposal();}
                 else if(args.Contains("--paired"))await PairedChecks();
@@ -1396,7 +1397,79 @@ partial class Studio {
             Assert(before==source,"calibration preserves scene");
         }finally{view.Window.Close();}
     }
+    async Task StudioEditing(){
+        await StartGuide();
+        Assert(ProjectStep()==0&&scene.Parts.Count==2&&ClosedPart(scene.Find("foot"),"2")&&
+            ClosedPart(scene.Find("collar"),"0")&&!Dirty,"guided bearing mount ready");
+        window.UpdateLayout();await Shot("first-project");
+        var initial=Packed;var initialScene=scene;
+        var bolt=Field("Bolt Spacing");
+        var label=N<Canvas>("DimensionsOverlay").Children.OfType<Button>().Single();
+        label.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert(bolt.SelectedText=="72","viewport callout selects the dimension");
+        Nudge(bolt,"mm",1,System.Windows.Input.ModifierKeys.Shift);
+        Assert(bolt.Text=="82"&&draft&&!guideAction.IsEnabled,"coarse nudge and guide guard");
+        Nudge(bolt,"mm",-20,System.Windows.Input.ModifierKeys.Control);
+        Assert(bolt.Text=="80"&&Increment("m",0)==.001,"fine nudge and display units");
+        await PreviewNow();
+        Assert(displayRoot.Content!=world&&Packed==initial&&scene==initialScene&&undo.Count==0&&!Dirty,
+            "preview changes only visual model");
+        await Shot("live-edit");
+        bolt.Text="not a dimension";await PreviewNow();
+        Assert(displayRoot.Content==world&&draft&&Packed==initial&&!Save(false),"invalid draft stays outside file");
+        bolt.Text="80";Field("Thickness").Text="-1";await PreviewNow();
+        Assert(displayRoot.Content==world&&draft&&Packed==initial&&N<TextBlock>("PreviewLabel").Text.Contains("Invalid"),
+            "engine refusal restores accepted geometry");
+        Field("Thickness").Text="12";
+        bolt.Text="64";var old=PreviewNow();bolt.Text="80";await old;
+        Assert(displayRoot.Content==world&&Packed==initial,"stale evaluation cannot install");
+        var pending=PreviewNow();RevertDraft();await pending;
+        Assert(!draft&&Packed==initial&&displayRoot.Content==world&&undo.Count==0,"cancel restores original scene");
+        Field("Bolt Spacing").Text="80";var replacing=PreviewNow();await ClickAction();await replacing;
+        Assert(displayRoot.Content==world&&!draft,"apply wins over an outstanding preview");
+        Assert(ProjectStep()==1&&Dirty&&undo.Count==1,"accepted pitch advances guide");
+        await History(true);Assert(ProjectStep()==0&&Packed==initial,"guide follows undo");
+        guideAction.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        while(busy)await Task.Delay(10);
+        Assert(ProjectStep()==1&&source.Contains("boltSpacing = 80mm"),"guide shortcut uses a real edit");
+        await AdvanceGuide();
+        Assert(ProjectStep()==2&&ClosedPart(scene.Find("mount"),"3")&&ClosedPart(scene.Find("bushing"),"1"),"one cut for both meshes");
+        string bored=Packed;
+        await Shot("bored");
+        await History(true);Assert(ProjectStep()==1&&scene.Find("foot")!=null,"undo restores uncut collar");
+        await History(false);Assert(ProjectStep()==2&&Packed==bored,"redo restores bored mount");
+        await AdvanceGuide();Assert(ProjectStep()==3&&mode=="Inspect","complete pair query advances guide");
+        await Shot("checked");
+        ChangeMode("Model");
+        Field("Bore Radius").Text="11";await ClickAction();
+        Assert(ProjectStep()==2&&contacts==null,"dimension edits invalidate completion");
+        await History(true);
+        Assert(await Export(Path.Combine(output,"mount.glb"))&&await Export(Path.Combine(output,"mount.obj")),"guided export pair");
+        var point=focus+right*.011+up*.012;
+        var cursor=Project(point,Stage.ActualWidth,Stage.ActualHeight);
+        ZoomAt(cursor,2);
+        Assert((Project(point,Stage.ActualWidth,Stage.ActualHeight)-cursor).Length<1e-7,"cursor anchored zoom");
+        ToggleStage();Assert(!darkStage,"light background");ToggleStage();
+        window.Width=1040;window.Height=640;await Shot("guide-small");
+        window.Width=1370;window.Height=840;
+        string path=Path.Combine(output,"mount.ax");
+        Data.Save(path,Packed,false);
+        Assert(await LoadModel(Data.Load(path),"mount",path)&&!guided&&!Dirty&&Packed==bored,"reopen without forcing guide");
+        Select("bushing");
+        var palette=Fields.Children.OfType<StackPanel>().First(p=>p.Children.OfType<Button>().Any(b=>b.Tag!=null));
+        palette.Children.OfType<Button>().First().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        await PreviewNow();
+        Assert(previewProgram!=null&&previewProgram!=source&&Packed==bored,"finish preview retains saved source");
+        RevertDraft();
+        await LoadModel("","Untitled",null);await AddShape("Box");
+        EditSelected(false);while(busy)await Task.Delay(10);
+        Assert(scene.Parts.Count==2,"duplicate active object");
+        EditSelected(true);while(busy)await Task.Delay(10);
+        Assert(scene.Parts.Count==1,"delete active object");
+        await History(true);Assert(scene.Parts.Count==2,"delete is undoable");
+    }
     async Task Tests(){
+        await StudioEditing();
         await RotorChecks();
         await ResonatorChecks();
         await MetalChecks();

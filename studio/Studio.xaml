@@ -66,9 +66,9 @@
  </Window.Resources>
  <Grid>
   <Grid.RowDefinitions>
-   <RowDefinition Height="58"/><RowDefinition Height="50"/><RowDefinition Height="*"/><RowDefinition Height="30"/>
+   <RowDefinition Height="60"/><RowDefinition Height="52"/><RowDefinition Height="*"/><RowDefinition Height="30"/>
   </Grid.RowDefinitions>
-  <Grid x:Name="Header" Background="#142236">
+  <Grid x:Name="Header" Background="#0F1B2B">
    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="19,0,0,0">
     <Viewbox Width="32" Height="32">
      <Canvas Width="36" Height="34">
@@ -80,7 +80,7 @@
     <TextBlock Margin="10,0,0,1" FontSize="19" FontWeight="SemiBold" Foreground="White" Text="Axiom"/>
     <TextBlock Margin="5,0,0,1" FontSize="19" Foreground="#D6E2F1" Text="Studio"/>
     <Border Width="1" Background="#3C485C" Height="22" Margin="18,0"/>
-    <TextBlock x:Name="Doc" VerticalAlignment="Center" Foreground="#CDDAE8" FontSize="13" TextTrimming="CharacterEllipsis" MaxWidth="144"/>
+    <TextBlock x:Name="Doc" VerticalAlignment="Center" Foreground="#CDDAE8" FontSize="13" TextTrimming="CharacterEllipsis" MaxWidth="134"/>
    </StackPanel>
    <StackPanel x:Name="Modes" VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center"/>
    <StackPanel x:Name="Primary" VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,15,0"/>
@@ -92,11 +92,11 @@
    </DockPanel>
   </Border>
   <Grid Grid.Row="2">
-   <Grid.ColumnDefinitions><ColumnDefinition Width="214"/><ColumnDefinition Width="*"/><ColumnDefinition Width="289"/></Grid.ColumnDefinitions>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="212"/><ColumnDefinition Width="*"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
    <Border x:Name="Explorer" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0" Background="White">
     <DockPanel>
      <Grid DockPanel.Dock="Top" Height="54" Margin="17,0,14,0">
-      <TextBlock Text="Scene" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/>
+      <TextBlock Text="Scene" FontWeight="SemiBold" FontSize="17" VerticalAlignment="Center"/>
       <Border Background="#EDF1F6" Padding="8,2" CornerRadius="8" HorizontalAlignment="Right" VerticalAlignment="Center">
        <TextBlock x:Name="PartCount" Foreground="#53677F" FontWeight="SemiBold" FontSize="12"/>
       </Border>
@@ -115,10 +115,10 @@
     </DockPanel>
    </Border>
    <Grid Grid.Column="1" x:Name="Center">
-    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <Grid x:Name="Stage" ClipToBounds="True">
      <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-      <GradientStop Color="#F4F7FB" Offset="0"/><GradientStop Color="#DCE4EE" Offset="1"/>
+      <GradientStop Color="#22354B" Offset="0"/><GradientStop Color="#101D2E" Offset="1"/>
      </LinearGradientBrush></Grid.Background>
      <Canvas x:Name="Ground" IsHitTestVisible="False">
       <Canvas.OpacityMask><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -129,10 +129,15 @@
      <Viewport3D x:Name="Viewport" ClipToBounds="True" IsHitTestVisible="False"/>
      <Border x:Name="Input" Background="Transparent"/>
      <Canvas x:Name="Handles"/>
+     <Canvas x:Name="DimensionsOverlay"/>
      <StackPanel x:Name="Views" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="15"/>
      <StackPanel x:Name="Gizmos" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="15"/>
      <Canvas x:Name="Compass" Width="84" Height="84" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12" IsHitTestVisible="False"/>
-     <TextBlock x:Name="Scale" VerticalAlignment="Bottom" HorizontalAlignment="Right" Foreground="#586D84" Margin="16,16,17,15" FontSize="12"/>
+     <TextBlock x:Name="Scale" VerticalAlignment="Bottom" HorizontalAlignment="Right" Foreground="#ADC5DC" Margin="16,16,17,15" FontSize="12"/>
+     <Border x:Name="PreviewBadge" Visibility="Collapsed" VerticalAlignment="Top" HorizontalAlignment="Center"
+         Background="#FDE7B2" CornerRadius="5" Padding="11,6" Margin="0,58,0,0" IsHitTestVisible="False">
+      <TextBlock x:Name="PreviewLabel" FontSize="12" FontWeight="SemiBold" Foreground="#593C0B"/>
+     </Border>
      <StackPanel x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
      <Border x:Name="Picture" Background="#E9162232" Visibility="Collapsed">
       <Grid><Image x:Name="Rendered" Stretch="Uniform" Margin="12,12,12,68"/>
@@ -146,6 +151,20 @@
       <TextBlock x:Name="Clock" FontFamily="Consolas" FontSize="12" VerticalAlignment="Center" DockPanel.Dock="Right"/>
       <Slider x:Name="Seek" VerticalAlignment="Center" Margin="15,0" Minimum="0" IsMoveToPointEnabled="True"/>
      </DockPanel>
+    </Border>
+    <Border Grid.Row="2" x:Name="Guide" Visibility="Collapsed" Background="#F5FAFB" Padding="18,13" BorderThickness="0,1,0,0" BorderBrush="#DBE6EC">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+       <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+        <StackPanel x:Name="Milestones" Orientation="Horizontal" VerticalAlignment="Center"/>
+        <TextBlock x:Name="StepIndex" Margin="7,0,0,0" FontSize="11" FontWeight="SemiBold" Foreground="#00756D"/>
+       </StackPanel>
+       <TextBlock x:Name="StepTitle" FontSize="17" FontWeight="SemiBold" Foreground="#142C41" TextWrapping="Wrap"/>
+       <TextBlock x:Name="StepText" Margin="0,3,0,0" FontSize="12.5" LineHeight="17" TextWrapping="Wrap" Foreground="#425C70"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" x:Name="GuideButtons"/>
+     </Grid>
     </Border>
    </Grid>
    <Border x:Name="Right" Grid.Column="2" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0" Background="White">

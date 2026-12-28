@@ -12,13 +12,13 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 ## Try it in Studio
 
-Download **AxiomStudio-v0.1.0-alpha-windows-x64.zip** from the [alpha release](https://github.com/DavidRDudas/Axiom/releases/tag/v0.1.0-alpha). Extract the whole folder and run **Axiom Studio.exe**. Keep `axiom.exe` and `Examples` beside it. This unsigned build uses Windows x64 and .NET Framework 4.8.
+**v0.2.0 in development** · [Native tests](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml) · [Windows build and installer](CONTRIBUTING.md#windows-desktop)
 
-1. Start with **New → Box**. Add a cylinder and change its radius.
-2. Use **Combine → Subtract** to cut the cylinder out of the box.
-3. Select the result and adjust the hole. Inspect the mesh, save the editable model or export a GLB.
+Build a [bearing mount](examples/mount.ax) in the guided first project. Click the dimension in the viewport, move the bolt holes, then cut the bore through the collar and base. Inspect the meshes and save an editable model. Drag a parameter label to preview a new value. Press Enter to apply or Escape to discard.
 
-[![Axiom Studio showing the 27-part carriage, editable dimensions and the live 3D viewport](docs/gallery/studio.png)](studio/README.md)
+[![Axiom Studio showing a bearing mount with the 72 mm bolt spacing called out above its two mounting holes](docs/gallery/first-project.png)](studio/README.md#first-project)
+
+The published [v0.1.0-alpha ZIP](https://github.com/DavidRDudas/Axiom/releases/tag/v0.1.0-alpha) opens the [linear carriage](docs/gallery/studio.png) and predates the guide. Extract the whole folder and run **Axiom Studio.exe**. Studio requires Windows x64 and .NET Framework 4.8.
 
 The [Studio guide](studio/README.md) covers exact dimensions, navigation, simulation and rendering. No terminal or AI account is required.
 
@@ -27,7 +27,7 @@ The [Studio guide](studio/README.md) covers exact dimensions, navigation, simula
 Use current stable Rust and Cargo. On Windows use the MSVC toolchain or install the GNU binutils for your Rust target. CPU modeling, checks and final renders work headlessly. Interactive preview requires a compatible GPU.
 
 ```sh
-git clone https://github.com/DavidRDudas/Axiom.git
+git clone --branch v0.2-dev https://github.com/DavidRDudas/Axiom.git
 cd Axiom
 cargo build --locked --release --workspace --bins --examples
 cargo run --locked --release -- solve examples/atelier.ax --set sea__bend=-74deg --contacts

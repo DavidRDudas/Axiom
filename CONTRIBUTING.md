@@ -14,7 +14,7 @@ cargo test --locked --workspace --all-targets --release
 cargo build --locked --release --workspace --bins --examples
 ```
 
-The [CI template](docs/ci.yml) contains repeatable headless commands for Linux, macOS and Windows. The alpha was tested locally on Windows GNU. A desktop with a compatible adapter is needed to run GPU checks manually. See [measurements](BENCHMARKS.md).
+The [native workflow](.github/workflows/native.yml) runs on pushes to main and version development branches, pull requests and manual dispatch. [GitHub Actions](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml) exercises Linux, macOS and Windows with stable Rust. The Windows runner also compiles and tests Studio. GPU checks require a desktop with a compatible adapter. See [measurements](BENCHMARKS.md).
 
 Keep a change focused and include a regression test. Preserve deterministic order, source-level edits, explicit work limits and machine-readable diagnostics. Document approximations and their failure cases. Compare scene cache changes with fresh evaluation, undo and rejected edits. Use a fresh output directory under target. Share measurements with the input, units and comparison method.
 
@@ -28,6 +28,14 @@ Build the workspace first. In PowerShell run `.\studio\build.ps1` to compile the
 ```
 
 Keep the engine and desktop version in sync. When updating dependencies, fetch them, review license and source availability and regenerate the Windows dependency inventory with `node tools/notices.mjs`.
+
+For a focused guide and preview test, pass `--editing` to a fresh Studio test build. Build the preview MSI and portable ZIP together using PowerShell 7, the full CLI and the official [WiX 3.14.1 binaries](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm). Save `wix314-binaries.zip` under `target`. The packaging script verifies its SHA-256 before extracting it. WiX is an MS-RL build tool and is not installed alongside Studio.
+
+```powershell
+./studio/package.ps1 -WixArchive target/wix314-binaries.zip -Output target/StudioPreview
+```
+
+Use a fresh output directory. Distribute only the MSI, ZIP and SHA256SUMS.txt. The unsigned preview installs under the current user's local application data folder, adds a Start menu shortcut and checks for .NET Framework 4.8. Remove an existing build of the same numeric version before installing a replacement. Development packages share an upgrade code separate from future stable releases. The [installation test](studio/tests/installer.ps1) is reserved for disposable Windows runners. It compares installed files with the ZIP and uninstalls only the preview it just installed.
 
 ## README animation
 

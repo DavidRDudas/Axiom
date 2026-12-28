@@ -36,7 +36,7 @@ partial class Studio {
             if(part.Name==selected)row.Background=B("#DEF3F0");
             var eye=Btn("",()=>{
                 if(!hidden.Remove(part.Name))hidden.Add(part.Name);
-                Highlight();Tree();
+                Highlight();Tree();DrawDimension();
                 Message("Visibility applies only to this viewport. Outputs include all parts.");
             },isHidden?"hidden":"eye");
             eye.Padding=new Thickness(6,5,7,5);eye.Opacity=isHidden?.4:.68;
@@ -100,7 +100,9 @@ partial class Studio {
         Actions.Children.Add(b);return b;
     }
     void Panel(){
+        StopPreview();draftText=null;discardButton=null;
         Head.Children.Clear();Fields.Children.Clear();Actions.Children.Clear();
+        ShowGuide();
         N<ScrollViewer>("Scroller").ScrollToTop();
         Head.Children.Add(T(mode=="Model"?"Properties":mode=="Inspect"?"Inspection":mode=="Simulate"?"Simulation":"Render image",17,"#203248",true));
         if(scene.Parts.Count==0){Note("Choose a shape in the toolbar or open a model to start.");return;}
@@ -127,11 +129,13 @@ partial class Studio {
         if(shown.Count>0){
             Section(Editable(selected)?"Dimensions and placement":"Parameters");
             if(Editable(selected))Note("Drag the X, Y or Z handle to move the solid. Hold Shift to snap to 5 mm.");
+            else Note("Drag a label or use ↑ ↓ in a field to preview a change.");
             foreach(var m in shown){
                 string key=m.Groups[1].Value;
                 var t=InputField(Fields,Friendly(selected!=null&&key.StartsWith(selected+"_")?key.Substring(selected.Length+1):key),
                     m.Groups[2].Value,m.Groups[3].Value);
-                t.ToolTip=key+"   ·   Enter to rebuild";
+                t.Tag=key;t.ToolTip=key+"   ·   Enter to rebuild";
+                EnableSteps(t,m.Groups[3].Value);
                 t.TextChanged+=(s,e)=>Pending();
                 inputs.Add(key,t);
             }
@@ -153,22 +157,27 @@ partial class Studio {
             Note("Edits affect every part sharing this material.");
         }
         if(inputs.Count>0||Active!=null){
+            draftText=()=>{
+                string body=WithFields(source,inputs);
+                return color==null?body:Recolor(body,Active.Slot,C(color));
+            };
             var apply=ActionButton("Apply changes",async()=>{
                 try{
-                    var text=WithFields(source,inputs);
-                    if(color!=null)text=Recolor(text,Active.Slot,C(color));
+                    var text=draftText();
                     if(text!=source)await Change(text,plan,"Updated",selected);
-                    else {draft=false;Message("No changes. Edit a value first.");}
+                    else {RevertDraft();Message("No changes. Edit a value first.");}
                 }catch(Exception ex){Error(ex.Message);}
             },"check");
+            discardButton=ActionButton("Discard changes    Esc",RevertDraft,"undo",false);
+            discardButton.Visibility=Visibility.Collapsed;
             foreach(var t in inputs.Values)t.KeyDown+=(s,e)=>{if(e.Key==Key.Enter){e.Handled=true;apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));}};
         }
         if(Active!=null&&ids.Contains(selected+"_")){
             var block=SolidBlock(source,selected);
             if(block!=null){
                 var line=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,11,0,0)};
-                var copy=Btn("Duplicate",async()=>await CopySolid(block),"plus");Frame(copy);line.Children.Add(copy);
-                var drop=Btn("Delete",async()=>{if(LeaveFields())await Change(source.Remove(block.Index,block.Length),plan,"Part removed");});
+                var copy=Btn("Duplicate",()=>EditSelected(false),"plus");Frame(copy);line.Children.Add(copy);
+                var drop=Btn("Delete",()=>EditSelected(true));
                 StyleButton(drop,"White","#B93E38","#EEDAD6");drop.Margin=new Thickness(8,0,0,0);line.Children.Add(drop);Fields.Children.Add(line);
             }
         }else if(Active==null){
@@ -239,6 +248,13 @@ partial class Studio {
             var text=source+(source.Length>0?"\n":"")+Shape(kind,n,size,x);
             if(await Change(text,plan,kind+" created","solid"+n,true))ChangeMode("Model");
         }catch(Exception ex){Error(ex.Message);}
+    }
+    async void EditSelected(bool remove){
+        if(busy||Active==null||!Editable(selected))return;
+        var block=SolidBlock(source,selected);
+        if(block==null)return;
+        if(!remove)await CopySolid(block);
+        else if(LeaveFields())await Change(source.Remove(block.Index,block.Length),plan,"Part removed");
     }
     async Task CopySolid(Match block){
         if(!LeaveFields())return;

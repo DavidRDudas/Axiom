@@ -1,6 +1,35 @@
 use axiom_language::{evaluate, parse};
 
 #[test]
+fn guided_bore_crosses_both_mount_parts() {
+    let base = include_str!("../../../examples/mount.ax");
+    let check = |program: &str, expected: [(&str, i64); 2]| {
+        let parts = evaluate(program).unwrap();
+        assert_eq!(parts.len(), 2);
+        for (name, holes) in expected {
+            let part = parts.iter().find(|part| part.name == name).unwrap();
+            let stats = part.mesh.inspect();
+            assert!(stats.passes_basic_checks);
+            assert_eq!(stats.components, 1);
+            assert_eq!(stats.genus, Some(holes));
+            part.mesh.check_intersections().unwrap();
+        }
+        axiom_export::glb(&parts).unwrap();
+        axiom_export::obj(&parts).unwrap();
+    };
+    check(base, [("foot", 2), ("collar", 0)]);
+    let wider = base.replace("boltSpacing = 72mm", "boltSpacing = 80mm");
+    assert_ne!(base, wider);
+    check(&wider, [("foot", 2), ("collar", 0)]);
+    let bored = wider.replace("\n#> ", "\n");
+    check(&bored, [("mount", 3), ("bushing", 1)]);
+    check(
+        &bored.replace("boreRadius = 12mm", "boreRadius = 11mm"),
+        [("mount", 3), ("bushing", 1)],
+    );
+}
+
+#[test]
 fn two_lamps_one_template() {
     let src = include_str!("../../../examples/atelier.ax");
     let e = parse(src).unwrap().evaluate_detailed().unwrap();

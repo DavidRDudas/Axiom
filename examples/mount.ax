@@ -1,0 +1,26 @@
+# Bearing mount   /   Y up   /   bolt centers measured along X
+param boltSpacing = 72mm
+param boreRadius = 12mm
+param boltRadius = 5mm
+param plateWidth = 112mm
+param plateDepth = 58mm
+param thickness = 12mm
+param bossRadius = 24mm
+
+finish(1,0.018,0.40,0.38,0.32,0.38)
+finish(2,0.97,0.43,0.068,0.24,0.78)
+
+plate = beveled_box(plateWidth,thickness,plateDepth,2mm) | translate(0,thickness/2,0)
+boss = cylinder(bossRadius,16mm,80) | translate(0,thickness+6mm,0)
+stock = union(plate,boss)
+drill = cylinder(boltRadius,thickness+4mm,48)
+leftHole = translate(drill,-boltSpacing/2,thickness/2,0)
+rightHole = translate(drill,boltSpacing/2,thickness/2,0)
+foot = difference(difference(stock,leftHole),rightHole) | material(1)
+collar = revolve(80,0,0, 20mm,0, 20mm,3mm, 17mm,3mm, 17mm,9mm, 16mm,10mm, 0,10mm)
+    | translate(0,thickness+14mm,0) | material(2)
+
+# For the guided bore, remove the leading "#> " on these three lines.
+#> pilot = cylinder(boreRadius,thickness+30mm,80) | translate(0,thickness/2+12mm,0)
+#> mount = difference(foot,pilot) | material(1)
+#> bushing = difference(collar,pilot) | material(2)

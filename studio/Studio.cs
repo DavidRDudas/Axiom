@@ -25,13 +25,13 @@ partial class Studio {
     bool busy,testing=false,draft;
     void Pending(){
         draft=true;
-        Message("Unapplied properties   ·   Press Enter or Apply changes to rebuild.");
+        QueuePreview();
     }
     bool LeaveFields(){
         if(!draft)return true;
         if(!testing&&MessageBox.Show(window,"Discard the unapplied property edits? To keep them, cancel and choose Apply changes.",
             "Axiom Studio",MessageBoxButton.OKCancel,MessageBoxImage.Question)!=MessageBoxResult.OK)return false;
-        draft=false;Panel();return true;
+        RevertDraft();return true;
     }
     string lastError;
     Button back,next,addMenu,combine,saveButton,exportButton,libraryButton;
@@ -129,7 +129,8 @@ partial class Studio {
     async Task<bool> Job<TValue>(string label,Func<TValue> work,Action<TValue> done)  {
         if(busy)return false;
         Busy(true,label);
-        try {var value=await Task.Run(work);done(value);return true;}
+        StopPreview();
+        try {await previewWork;var value=await Task.Run(work);done(value);return true;}
         catch(OperationCanceledException){Message("Cancelled. The last model is unchanged.");return false;}
         catch(Exception e){Error(e.Message);return false;}
         finally{Busy(false);}
@@ -156,7 +157,7 @@ partial class Studio {
         var tools=Stack("Tools");var primary=Stack("Primary");
         foreach(string m in new[]{"Model","Inspect","Simulate"}){
             var b=Btn(m,()=>ChangeMode(m),m=="Model"?"box":m=="Inspect"?"inspect":"play");
-            b.Padding=new Thickness(13,9,13,9);b.Margin=new Thickness(2,0,2,0);
+            b.Padding=new Thickness(11,9,11,9);b.Margin=new Thickness(2,0,2,0);
             modes.Add(m,b);Stack("Modes").Children.Add(b);
         }
         exportButton=Btn("Export",ShowExport,"export");
@@ -181,59 +182,47 @@ partial class Studio {
         StyleButton(redesign,"#E1F4F0","#006D66","#A1D6CF");tools.Children.Add(redesign);
         Stack("Utilities").Children.Add(Btn("Source",()=>Editor(source,null),"source"));
         var help=Btn("",Help,"help");help.ToolTip="Controls and shortcuts   F1";Stack("Utilities").Children.Add(help);
+        var start=Btn("First project",async()=>{if(Confirm())await StartGuide();},"play");
+        Accent(start);start.Margin=new Thickness(0,0,0,6);Stack("Library").Children.Add(start);
         libraryButton=Btn("Example library   ▾",Library,"folder");Frame(libraryButton);Stack("Library").Children.Add(libraryButton);
-        var loads=Btn("Shaft loads",()=>{if(!busy){Stop();new ShaftLoads(this).Window.ShowDialog();}},"travel");
-        Frame(loads);loads.Margin=new Thickness(0,6,0,0);
-        loads.ToolTip="Estimate press-fit retention and shaft twist independently of the scene";
-        Stack("Library").Children.Add(loads);
-        var axial=Btn("Axial tests",()=>{if(!busy){Stop();new AxialTests(this).Window.ShowDialog();}});
-        Frame(axial);axial.Margin=new Thickness(0,6,0,0);
-        axial.ToolTip="Compare push-out and pull-out pressures with measured release forces";
-        Stack("Library").Children.Add(axial);
-        var process=Btn("Manufacturing",()=>{if(!busy){Stop();new Manufacturing(this).Window.ShowDialog();}});
-        Frame(process);process.Margin=new Thickness(0,6,0,0);
-        process.ToolTip="Press force, bore shape, surface history and aged release";
-        Stack("Library").Children.Add(process);
-        var removal=Btn("Removal tests",()=>{if(!busy){Stop();new RemovalTests(this).Window.ShowDialog();}});
-        Frame(removal);removal.Margin=new Thickness(0,6,0,0);
-        removal.ToolTip="Compare removal forces, friction references and radial compression";
-        Stack("Library").Children.Add(removal);
-        var metal=Btn("Metal design",async()=>{
-            if(busy)return;
-            Stop();var planner=new MetalPlanner(this);planner.Window.ShowDialog();
-            if(planner.Proposed!=null&&Confirm())await LoadModel(planner.Proposed,"Press fit",null);
-        });
-        Frame(metal);metal.Margin=new Thickness(0,6,0,0);
-        metal.ToolTip="Search press-fit dimensions or forecast bolt tension from earlier lots";
-        Stack("Library").Children.Add(metal);
-        var resonator=Btn("Assembly design",async()=>{
-            if(busy)return;
-            Stop();var planner=new ResonatorPlanner(this);planner.Window.ShowDialog();
-            if(planner.Proposed!=null&&Confirm())await LoadModel(planner.Proposed,"Tuned flexure",null);
-        });
-        Frame(resonator);resonator.Margin=new Thickness(0,6,0,0);
-        resonator.ToolTip="Diagnose, redesign and compare complete flexure assemblies";
-        Stack("Library").Children.Add(resonator);
-        var rotor=Btn("Rotor design",async()=>{
-            if(busy)return;
-            Stop();var planner=new RotorPlanner(this,7);planner.Window.ShowDialog();
-            if(planner.Proposed!=null&&Confirm())await LoadModel(planner.Proposed,"Rotor",null);
-        });
-        Frame(rotor);rotor.Margin=new Thickness(0,6,0,0);
-        rotor.ToolTip="Redesign for load sequence, changing speed, sleeve wear and uncertain dimensions";
-        Stack("Library").Children.Add(rotor);
+        Button labMenu=null;
+        var labs=new[]{"Shaft loads","Axial tests","Manufacturing","Removal tests","Metal design","Assembly design","Rotor design"};
+        labMenu=Btn("Engineering   ▾",()=>Menu(labMenu,labs,OpenLab),"layers");
+        Frame(labMenu);labMenu.Margin=new Thickness(0,6,0,0);Stack("Library").Children.Add(labMenu);
+        foreach(var tool in tools.Children.OfType<Button>())tool.Padding=new Thickness(7,7,7,7);
         var empty=Stack("Empty");
-        empty.Children.Add(T("Start a model",23,"#293D56",true));
-        empty.Children.Add(T("Add a solid above or pick an example.",14,"#5A6F82"));
+        empty.Children.Add(T("Start a model",23,"#FFFFFF",true));
+        empty.Children.Add(T("Add a solid above or pick an example.",14,"#D7E8F5"));
         var box=Btn("Add a box",async()=>await AddShape("Box"),"box");Accent(box);box.Margin=new Thickness(0,18,0,6);empty.Children.Add(box);
         var example=Btn("Example library",Library,"folder");Frame(example);empty.Children.Add(example);
         N<TextBox>("Search").TextChanged+=(s,e)=>Tree();
         N<Button>("Cancel").Click+=(s,e)=>engine.Cancel();
-        SetupViewport();SetupMotion();SetupRender();
+        SetupViewport();SetupMotion();SetupRender();SetupPreview();
         ChangeMode("Model");RefreshTitle();
     }
+    async void OpenLab(int index){
+        if(busy||!LeaveFields())return;
+        Stop();
+        string proposal=null,titleText=null;
+        switch(index){
+            case 0:new ShaftLoads(this).Window.ShowDialog();break;
+            case 1:new AxialTests(this).Window.ShowDialog();break;
+            case 2:new Manufacturing(this).Window.ShowDialog();break;
+            case 3:new RemovalTests(this).Window.ShowDialog();break;
+            case 4:
+                var metal=new MetalPlanner(this);metal.Window.ShowDialog();
+                proposal=metal.Proposed;titleText="Press fit";break;
+            case 5:
+                var resonator=new ResonatorPlanner(this);resonator.Window.ShowDialog();
+                proposal=resonator.Proposed;titleText="Tuned flexure";break;
+            case 6:
+                var rotor=new RotorPlanner(this,7);rotor.Window.ShowDialog();
+                proposal=rotor.Proposed;titleText="Rotor";break;
+        }
+        if(proposal!=null&&Confirm())await LoadModel(proposal,titleText,null);
+    }
     void Help(){
-        MessageBox.Show(window,"New starts an empty model. Choose a solid, edit its fields, then press Enter or Apply. Select two parts in Combine to cut, unite or intersect them.\n\nDrag to orbit   ·   Right drag to pan   ·   Wheel to zoom\nF fits the model   ·   R resets   ·   G toggles grid\nSpace plays or pauses a simulation. Esc clears selection.\n\nCtrl+N new   ·   Ctrl+O open   ·   Ctrl+S save   ·   Ctrl+Shift+S save as\nCtrl+Z undo   ·   Ctrl+Y redo   ·   F1 help\n\nThe working view uses flat shading and each part’s main material. Eye icons only affect this view. Render and Export use the full model at the displayed time. Inspect reports the rest model.\n\nOn Linear carriage, choose Redesign to set a travel goal, compare stops and play the result. Ctrl+Z restores the original.\n\nUse Source for Axiom expressions. Simulation plans are saved in a comment in the .ax file. Re-run after edits.","Axiom Studio   /   Quick guide");
+        MessageBox.Show(window,"First project opens a guided bearing mount. Drag a parameter label or use the arrow keys in its field. Shift steps faster, Ctrl gives finer control. Escape discards a draft. Ctrl+D duplicates a generated solid, Delete removes it.\n\nNew starts an empty model. Choose a solid, edit its fields, then press Enter or Apply. Select two parts in Combine to cut, unite or intersect them.\n\nDrag to orbit   ·   Right drag to pan   ·   Wheel to zoom\nF fits the model   ·   R resets   ·   G toggles grid\nSpace plays or pauses a simulation. Esc clears selection.\n\nCtrl+N new   ·   Ctrl+O open   ·   Ctrl+S save   ·   Ctrl+Shift+S save as\nCtrl+Z undo   ·   Ctrl+Y redo   ·   F1 help\n\nThe working view uses flat shading and each part’s main material. Eye icons only affect this view. Render and Export use the full model at the displayed time. Inspect reports the rest model.\n\nOn Linear carriage, choose Redesign to set a travel goal, compare stops and play the result. Ctrl+Z restores the original.\n\nUse Source for Axiom expressions. Simulation plans are saved in a comment in the .ax file. Re-run after edits.","Axiom Studio   /   Quick guide");
     }
 
     const string Meta="# @studio-physics ";
@@ -307,7 +296,7 @@ partial class Studio {
     async Task<bool> LoadModel(string content,string name,string path){
         string text,physics;Unpack(content,out text,out physics);
         bool ok=await Change(text,physics,"Ready",null,true,()=>{
-            undo.Clear();redo.Clear();filePath=path;title=name;diskSource=content;
+            guided=false;undo.Clear();redo.Clear();filePath=path;title=name;diskSource=content;
             original=Pack(text,physics);
         });
         if(ok)ChangeMode("Model");
@@ -380,6 +369,7 @@ partial class Studio {
     }
     void Keys(object sender,KeyEventArgs e){
         if(busy)return;
+        if(draft&&e.Key==Key.Escape){RevertDraft();e.Handled=true;return;}
         if(moving){if(e.Key==Key.Escape){Mouse.Capture(null);Message("Move cancelled.");}e.Handled=true;return;}
         bool ctrl=Keyboard.Modifiers.HasFlag(ModifierKeys.Control);
         bool typing=Keyboard.FocusedElement is TextBox;
@@ -389,6 +379,7 @@ partial class Studio {
         else if(e.Key==Key.F1)Help();
         else if(typing)return;
         else if(ctrl&&(e.Key==Key.Z||e.Key==Key.Y))GoHistory(e.Key==Key.Z);
+        else if(mode=="Model"&&Active!=null&&Editable(selected)&&(ctrl&&e.Key==Key.D||e.Key==Key.Delete))EditSelected(e.Key==Key.Delete);
         else if(e.Key==Key.Escape){ClosePicture();Select(null);}
         else if(e.Key==Key.F)Fit();
         else if(e.Key==Key.R)Home();
@@ -407,7 +398,7 @@ partial class Studio {
             if(busy){engine.Cancel();e.Cancel=true;return;}
             if(!Confirm())e.Cancel=true;
         };
-        window.Closed+=(s,e)=>{Stop();engine.Dispose();};
+        window.Closed+=(s,e)=>{Stop();StopPreview();engine.Dispose();};
         Layout();
     }
     [STAThread]
@@ -423,7 +414,7 @@ partial class Studio {
             studio.window.WindowState=WindowState.Maximized;
             studio.window.Loaded+=async(s,e)=>{
                 if(args.Length==1)await studio.OpenFile(Path.GetFullPath(args[0]));
-                else await studio.Example("Carriage");
+                else await studio.StartGuide();
             };
             return app.Run(studio.window);
 #endif

@@ -1,0 +1,48 @@
+# For a disposable GitHub-hosted Windows VM only. Never touch an existing Studio installation.
+$ErrorActionPreference='Stop'
+if ($env:GITHUB_ACTIONS -ne 'true' -or $env:AXIOM_RUNNER_CLASS -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows') {
+    throw 'Run this installation test on a disposable hosted Windows runner.'
+}
+$folder=Join-Path $env:LOCALAPPDATA 'Axiom Studio Preview'
+$shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'Axiom Studio Preview.lnk'
+$key='HKCU:\Software\Axiom\StudioPreview'
+foreach($item in $folder,$shortcut,$key) {
+    if (Test-Path -LiteralPath $item) {throw "Existing installation path $item"}
+}
+$archive='target/wix314-binaries.zip'
+Invoke-WebRequest 'https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip' -OutFile $archive
+& ./studio/package.ps1 -WixArchive $archive -Output target/StudioCI
+$msi=Get-ChildItem -LiteralPath target/StudioCI -File -Filter '*.msi'
+if ($msi.Count -ne 1) {throw 'Expected a single MSI'}
+function Invoke-StudioInstaller([string]$action){
+    $log=Join-Path $env:RUNNER_TEMP "axiom-$action.log"
+    $argsList=@("/$action",('"'+$msi.FullName+'"'),'/qn','/norestart','/L*v',('"'+$log+'"'))
+    $process=Start-Process -FilePath "$env:WINDIR\System32\msiexec.exe" -ArgumentList $argsList -WindowStyle Hidden -PassThru -Wait
+    if ($process.ExitCode) {
+        Select-String -Path $log -Pattern 'Return value 3' -Context 5,1 | Select-Object -First 2
+        throw "Windows Installer returned $($process.ExitCode)"
+    }
+}
+Invoke-StudioInstaller 'i'
+try {
+    if (!(Test-Path -LiteralPath $shortcut) -or !(Test-Path -LiteralPath $key)) {throw 'Missing Start menu shortcut or registration'}
+    $zip=[IO.Path]::ChangeExtension($msi.FullName,'zip')
+    Expand-Archive -LiteralPath $zip -DestinationPath target/ZipCheck
+    $reference=(Get-Item -LiteralPath "target/ZipCheck/$($msi.BaseName)").FullName
+    $files=Get-ChildItem -LiteralPath $reference -Recurse -File
+    if ($files.Count -ne (Get-ChildItem -LiteralPath $folder -Recurse -File).Count) {throw 'Installed file count differs'}
+    foreach($file in $files) {
+        $path=Join-Path $folder $file.FullName.Substring($reference.Length+1)
+        if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $path).Hash) {throw "File mismatch $path"}
+    }
+    & "$folder/axiom.exe" solve "$folder/Examples/mount.ax" --set boltSpacing=80mm --contacts
+    if ($LASTEXITCODE) {throw 'Installed engine failed'}
+    Write-Output "Verified $($files.Count) installed files against the portable ZIP."
+} finally {
+    Invoke-StudioInstaller 'x'
+}
+if ((Test-Path -LiteralPath $shortcut) -or (Test-Path -LiteralPath "$folder/Axiom Studio.exe") -or
+    (Test-Path -LiteralPath "$folder/axiom.exe") -or (Test-Path -LiteralPath "$folder/Examples/mount.ax")) {
+    throw 'Studio uninstall left installed files behind.'
+}
+Write-Output 'Uninstall verified.'

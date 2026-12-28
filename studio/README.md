@@ -1,10 +1,21 @@
 # Axiom Studio
 
-Windows x64 · v0.1.0-alpha · MIT
+Windows x64 · v0.2.0-dev.1 · MIT
 
-Extract the entire ZIP. Keep the application, axiom.exe and Examples together, then open **Axiom Studio.exe**. The build is unsigned. It uses the Windows .NET Framework 4.8 desktop runtime.
+Run the MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
-Start with a model from the library. Orbit with the mouse, change one dimension, and save an editable .ax file. Press **F1** for controls. For a first simulation, follow [the carriage exercise](#try-the-original-simulation).
+## First project
+
+Studio opens the [bearing mount](../examples/mount.ax) unless you open a file. Choose **First project** to restart, or **Exit guide** to keep editing the current part without instructions.
+
+1. Click the **Bolt Spacing** dimension over the mount. Enter **80** and press Enter. Both holes move 4 mm outwards. **Set to 80 mm** makes the same edit.
+2. Click **Cut bore**. One cylinder cuts through both the collar and the base. Try changing **Bore Radius** to **11** and undoing the edit.
+3. Choose **Check model** to inspect both closed meshes and query their contact. The base has three holes and the bushing has one. This checks geometry only.
+4. Choose **Save project** for an editable .ax file. **Export** writes a GLB or OBJ for another tool.
+
+Drag a parameter label horizontally or use ↑ and ↓ inside its field. Hold Shift for ten times the step or Ctrl for one tenth. After a short pause the engine rebuilds a temporary preview. **Enter** applies one undoable edit. **Esc** restores the previous geometry. Saving and exporting require applied changes. During playback, apply changes to rebuild the rest pose.
+
+**New** starts a blank document. **Example library** includes the [carriage exercise](#try-the-original-simulation). **Engineering** contains the shaft, assembly, rotor and manufacturing tools. Press **F1** for controls.
 
 The mechanical and manufacturing panels are experiments. Preserve your original source and independently verify any physical design. The [notices](../THIRD_PARTY.md) identify third-party material.
 
@@ -22,6 +33,9 @@ Studio-generated parts have axis handles. Drag a letter to move a part and hold 
 | Action | Control |
 | --- | --- |
 | Orbit, pan, zoom | Drag, right drag, wheel |
+| Light or dark viewport | Sun button |
+| Duplicate or delete a selected Studio solid | Ctrl+D or Delete outside text fields |
+| Step a property, apply, discard | ↑ or ↓, Enter, Esc |
 | Reset camera, fit, toggle grid | R, F, G |
 | Clear selection, cancel a drag | Esc |
 | Undo or redo an applied edit | Ctrl+Z or Ctrl+Y |
@@ -32,7 +46,7 @@ Studio-generated parts have axis handles. Drag a letter to move a part and hold 
 
 ## Try the original simulation
 
-1. Choose **Simulate → Run simulation**. The orange carriage slides along the rails and rebounds at the gold stop. The default run has five impacts including the two ends of travel. The first happens at about 0.295 seconds.
+1. Open **Example library → Linear carriage**. Choose **Simulate → Run simulation**. The orange carriage slides along the rails and rebounds at the gold stop. The default run has five impacts including the two ends of travel. The first happens at about 0.295 seconds.
 2. Press **Space** to pause. Drag the time slider. Choose **Render → Render image** to trace this pose, then **Save PNG** to keep it. Rendering uses the selected camera angles and fits the entire model independently of pan and zoom.
 3. Return to **Model**, select **All parts**, set **Lift** to **95** mm and click **Apply changes**. Run the simulation again. The gold stop now clears the carriage. The joint limits still constrain travel.
 4. Choose **Example library** at the lower left for a clock, two moving linkages, lamps, furniture and other starting models. For the rocker and press choose **Simulate → Play linkage in GPU viewer**.

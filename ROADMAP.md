@@ -4,6 +4,10 @@
 
 The public preview includes the parametric modeler, assembly solver, CPU renderer, interactive GPU preview, local MCP server, hybrid geometry, game-asset export, procedural worlds, motion experiments and a Windows editor. The [examples](examples/) exercise individual capabilities. The CLI and language are still evolving.
 
+## v0.2 development
+
+The development branch adds the guided bearing mount, editable viewport dimensions, preview and discard for literal parameters, a per-user Windows installer and native GitHub Actions tests. See the [Studio guide](studio/README.md#first-project).
+
 ## Priorities for the next release
 
 - Reproduce the build and core workflows on clean Windows, macOS and Linux machines, with separate adapter reports for GPU features.
