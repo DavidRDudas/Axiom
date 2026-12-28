@@ -328,8 +328,11 @@ impl Brief {
             let alternating_mpa = stress * load;
             let mean_mpa = stress * elastic_n;
             peak_stress_mpa = peak_stress_mpa.max(alternating_mpa + mean_mpa);
-            let equivalent_mpa = (mean_mpa < m.ultimate_mpa)
-                .then(|| alternating_mpa / (1. - mean_mpa / m.ultimate_mpa));
+            let equivalent_mpa = if mean_mpa < m.ultimate_mpa {
+                Some(alternating_mpa / (1. - mean_mpa / m.ultimate_mpa))
+            } else {
+                None
+            };
             let part = equivalent_mpa
                 .map(|s| damage(s, b.cycles as f64, m.coefficient_mpa, m.exponent))
                 .filter(|x| x.is_finite());
