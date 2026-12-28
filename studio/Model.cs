@@ -135,6 +135,7 @@ partial class Studio {
                 var t=InputField(Fields,Friendly(selected!=null&&key.StartsWith(selected+"_")?key.Substring(selected.Length+1):key),
                     m.Groups[2].Value,m.Groups[3].Value);
                 t.Tag=key;t.ToolTip=key+"   ·   Enter to rebuild";
+                System.Windows.Automation.AutomationProperties.SetAutomationId(t,"Parameter_"+key);
                 EnableSteps(t,m.Groups[3].Value);
                 t.TextChanged+=(s,e)=>Pending();
                 inputs.Add(key,t);
@@ -168,6 +169,7 @@ partial class Studio {
                     else {RevertDraft();Message("No changes. Edit a value first.");}
                 }catch(Exception ex){Error(ex.Message);}
             },"check");
+            System.Windows.Automation.AutomationProperties.SetAutomationId(apply,"ApplyProperties");
             discardButton=ActionButton("Discard changes    Esc",RevertDraft,"undo",false);
             discardButton.Visibility=Visibility.Collapsed;
             foreach(var t in inputs.Values)t.KeyDown+=(s,e)=>{if(e.Key==Key.Enter){e.Handled=true;apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));}};

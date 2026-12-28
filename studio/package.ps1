@@ -1,7 +1,7 @@
 # Build both distributions from the same new staging directory. The WiX archive is build-only.
 param([Parameter(Mandatory)][string]$WixArchive,
       [string]$Engine='target/release/axiom.exe',
-      [ValidatePattern('^target/[a-zA-Z0-9_-]+$')][string]$Output='target/StudioPreview')
+      [ValidatePattern('^target/[a-zA-Z0-9_-]+$')][string]$Output='target/StudioRelease')
 $ErrorActionPreference='Stop'
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
@@ -11,8 +11,8 @@ try {
     }
     $enginePath=(Resolve-Path -LiteralPath $Engine).Path
     $version=(& $enginePath --version)
-    if ($LASTEXITCODE -or $version -notmatch '^(\d+\.\d+\.\d+)-dev\.\d+$') {
-        throw 'This package is only for the Studio development channel.'
+    if ($LASTEXITCODE -or $version -notmatch '^(\d+\.\d+\.\d+)$') {
+        throw 'Use a stable engine version for the Axiom Studio release installer.'
     }
     $numeric=$Matches[1]
     $name="AxiomStudio-v$version-windows-x64"

@@ -29,13 +29,19 @@ Build the workspace first. In PowerShell run `.\studio\build.ps1` to compile the
 
 Keep the engine and desktop version in sync. When updating dependencies, fetch them, review license and source availability and regenerate the Windows dependency inventory with `node tools/notices.mjs`.
 
-For a focused guide and preview test, pass `--editing` to a fresh Studio test build. Build the preview MSI and portable ZIP together using PowerShell 7, the full CLI and the official [WiX 3.14.1 binaries](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm). Save `wix314-binaries.zip` under `target`. The packaging script verifies its SHA-256 before extracting it. WiX is an MS-RL build tool and is not installed alongside Studio.
+For a focused guide and preview test, pass `--editing` to a fresh Studio test build. Build the release MSI and portable ZIP together using PowerShell 7, the full CLI and the official [WiX 3.14.1 binaries](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm). Save `wix314-binaries.zip` under `target`. The packaging script verifies its SHA-256 before extracting it. WiX is an MS-RL build tool and is not installed alongside Studio.
 
 ```powershell
-./studio/package.ps1 -WixArchive target/wix314-binaries.zip -Output target/StudioPreview
+./studio/package.ps1 -WixArchive target/wix314-binaries.zip -Output target/StudioRelease
 ```
 
-Use a fresh output directory. Distribute only the MSI, ZIP and SHA256SUMS.txt. The unsigned preview installs under the current user's local application data folder, adds a Start menu shortcut and checks for .NET Framework 4.8. Remove an existing build of the same numeric version before installing a replacement. Development packages share an upgrade code separate from future stable releases. The [installation test](studio/tests/installer.ps1) is reserved for disposable Windows runners. It compares installed files with the ZIP and uninstalls only the preview it just installed.
+Use a fresh output directory. Distribute only the MSI, ZIP and SHA256SUMS.txt. The unsigned release installs under the current user's local application data folder, adds a Start menu shortcut and checks for .NET Framework 4.8. Remove an existing build of the same numeric version before installing a replacement. The stable MSI has separate identifiers from the development preview. The [installation test](studio/tests/installer.ps1) is reserved for disposable Windows runners. It compares installed files with the ZIP, checks the shortcut, exercises the installed executable and uninstalls the application it just installed.
+
+The [guide driver](studio/tests/InstalledGuide.cs) runs the shipping WPF entry point with the application directory as its base. It operates the actual property, cut, inspection and history controls. The test binary is separate from Studio. To test an extracted release directly, use a fresh output name.
+
+```powershell
+./studio/tests/installed-guide.ps1 -Studio 'target/StudioRelease/AxiomStudio-v0.2.0-windows-x64/Axiom Studio.exe' -Output target/GuideTest.exe
+```
 
 ## README animation
 

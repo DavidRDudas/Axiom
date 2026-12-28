@@ -4,7 +4,7 @@
 
 Axiom is a programmable 3D modeling engine written in Rust. The same editable `.ax` source drives a Windows desktop app, a command-line tool and a local MCP server for AI agents.
 
-[Download Studio for Windows](https://github.com/DavidRDudas/Axiom/releases/tag/v0.1.0-alpha) · [Build from source](#build-from-source) · [Explore examples](examples/) · [Connect an agent](docs/agent.md) · [MIT license](LICENSE)
+[Download Studio for Windows](https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/AxiomStudio-v0.2.0-windows-x64.msi) · [Build from source](#build-from-source) · [Explore examples](examples/) · [Connect an agent](docs/agent.md) · [MIT license](LICENSE)
 
 [![Two articulated desk lamps rendered in Axiom. The teal lamp bends at the elbow while the orange lamp stays in place.](docs/gallery/atelier.gif)](examples/atelier.ax)
 
@@ -12,13 +12,13 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 ## Try it in Studio
 
-**v0.2.0 in development** · [Native tests](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml) · [Windows build and installer](CONTRIBUTING.md#windows-desktop)
+**[Axiom v0.2.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.2.0)** · [Portable ZIP](https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/AxiomStudio-v0.2.0-windows-x64.zip) · [Checksums](https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/SHA256SUMS.txt) · [Native tests](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml)
 
 Build a [bearing mount](examples/mount.ax) in the guided first project. Click the dimension in the viewport, move the bolt holes, then cut the bore through the collar and base. Inspect the meshes and save an editable model. Drag a parameter label to preview a new value. Press Enter to apply or Escape to discard.
 
 [![Axiom Studio showing a bearing mount with the 72 mm bolt spacing called out above its two mounting holes](docs/gallery/first-project.png)](studio/README.md#first-project)
 
-The published [v0.1.0-alpha ZIP](https://github.com/DavidRDudas/Axiom/releases/tag/v0.1.0-alpha) opens the [linear carriage](docs/gallery/studio.png) and predates the guide. Extract the whole folder and run **Axiom Studio.exe**. Studio requires Windows x64 and .NET Framework 4.8.
+Run the MSI and open **Axiom Studio** from Start. For portable use, extract the whole ZIP and run **Axiom Studio.exe**. Both Windows x64 builds are unsigned and require .NET Framework 4.8. Studio Preview installs separately. To try a simulation, open **Example library → Linear carriage**.
 
 The [Studio guide](studio/README.md) covers exact dimensions, navigation, simulation and rendering. No terminal or AI account is required.
 
@@ -27,7 +27,7 @@ The [Studio guide](studio/README.md) covers exact dimensions, navigation, simula
 Use current stable Rust and Cargo. On Windows use the MSVC toolchain or install the GNU binutils for your Rust target. CPU modeling, checks and final renders work headlessly. Interactive preview requires a compatible GPU.
 
 ```sh
-git clone --branch v0.2-dev https://github.com/DavidRDudas/Axiom.git
+git clone --branch v0.2.0 https://github.com/DavidRDudas/Axiom.git
 cd Axiom
 cargo build --locked --release --workspace --bins --examples
 cargo run --locked --release -- solve examples/atelier.ax --set sea__bend=-74deg --contacts
@@ -91,7 +91,7 @@ Point an MCP client at the absolute path of the built `axiom` executable with th
 
 Try asking the agent to create an 80 mm block, record a checkpoint, widen it to 120 mm and compare the revisions before exporting. Failed edits preserve the previous solved model. See the [protocol walkthrough](docs/agent.md) for actual requests.
 
-## What the alpha promises
+## Scope and limitations
 
 The modeling language, file formats and tooling can change. The kernel builds triangle meshes. Resolution, sampling and floating-point tolerances matter. Inverse modeling, mechanical predictions and automated redesign are experimental. Independent measurements have exposed substantial errors under changed operating conditions. Do not use this release to approve fabrication, safety or operating limits.
 

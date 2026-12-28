@@ -1,5 +1,13 @@
 # Release status
 
+## v0.2.0 · Guided modeling
+
+The [release](docs/release-v0.2.0.md) includes per-user Windows installation and a portable ZIP. The stable app and Studio Preview have separate shortcuts, registration and folders. The guided project now verifies support contact and part heights as well as mesh closure. Its built-in starting model is independent of the editable example file.
+
+The production executable passed an offscreen walkthrough of editing, cutting, contact inspection and undo, including a run without the Examples directory. Both local packages produced the same 79 files. The [Windows workflow](.github/workflows/native.yml) also checks the shortcut, exercises the installed entry point and uninstalls on a clean hosted machine. See [verification history](BENCHMARKS.md) and [CI results](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml).
+
+The Windows downloads are unsigned. GUI checks are automated and do not measure ease of use or certify physical designs. Next, test the first session with new users at different Windows display scales and check the accessibility of the dimension controls.
+
 ## v0.2.0-dev.1 · Studio preview
 
 The development branch adds the guided [bearing mount](examples/mount.ax), parameter and finish previews, dimension callouts, cursor-centered zoom and a per-user Windows installer. The published [alpha](https://github.com/DavidRDudas/Axiom/releases/tag/v0.1.0-alpha) remains unchanged.

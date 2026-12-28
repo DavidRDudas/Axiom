@@ -1,4 +1,12 @@
-# Alpha verification
+# Verification history
+
+## v0.2.0
+
+The local Windows x64 Studio suite passed 591 assertions, including 41 focused editing checks. The production executable from the MSI extraction also completed the guided project through its WPF controls, both with and without the example files. Independent GLB and OBJ readers accepted 11 export pairs. The mount and bushing retained 1,080 and 1,120 triangles respectively. Their maximum position difference was 1.88 × 10⁻⁹ m.
+
+The regression tests include a 10 mm boss radius with a 12 mm bore. The old guide accepted a complete pair query despite a 14 mm gap between two closed meshes. The guide now checks both the returned contact evidence and the part heights. An 18 mm bore that clips the collar and an 82 mm plate that opens the bolt holes into the edges are also rejected by the lesson. These checks apply to the built-in exercise. They do not establish a general manufacturing tolerance.
+
+The [native workflow](.github/workflows/native.yml) tests stable Rust on three operating systems. The Windows job verifies the installed files against the portable ZIP, checks the Start menu target, loads the installed application entry point, edits the model, cuts the bore, checks contact, undoes both edits and removes the application. This automated walkthrough does not exercise the interactive installation wizard.
 
 ## Studio preview 0.2.0-dev.1
 

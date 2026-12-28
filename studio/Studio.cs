@@ -98,7 +98,10 @@ partial class Studio {
         var b=new Button{HorizontalContentAlignment=HorizontalAlignment.Center,VerticalContentAlignment=VerticalAlignment.Center};
         var s=new StackPanel{Orientation=Orientation.Horizontal};
         if(icon!=null)s.Children.Add(Glyph(icon,B("#304054")));
-        if(text!="")s.Children.Add(new TextBlock{Text=text,Margin=new Thickness(icon==null?0:7,0,0,0),VerticalAlignment=VerticalAlignment.Center});
+        if(text!=""){
+            s.Children.Add(new TextBlock{Text=text,Margin=new Thickness(icon==null?0:7,0,0,0),VerticalAlignment=VerticalAlignment.Center});
+            System.Windows.Automation.AutomationProperties.SetName(b,text);
+        }
         b.Content=s;b.Click+=(o,e)=>click();return b;
     }
     static void Frame(Button b){StyleButton(b,"#F8FFFFFF","#364D68","#CFD9E5");}

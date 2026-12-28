@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="*" UpgradeCode="0E444545-34DF-48C7-93B7-7A7D78C8EBE6"
-           Manufacturer="Axiom contributors" Name="Axiom Studio Preview" Language="1033"
+  <Product Id="*" UpgradeCode="0F5A7BE9-C5CB-45DB-AB84-A29078F04C7B"
+           Manufacturer="Axiom contributors" Name="Axiom Studio" Language="1033"
            Version="$(var.Version)">
     <Package InstallerVersion="500" Compressed="yes" Platform="x64"
              InstallScope="perUser" InstallPrivileges="limited" />
-    <MajorUpgrade DowngradeErrorMessage="A newer Axiom Studio Preview is already installed." />
-    <Upgrade Id="0E444545-34DF-48C7-93B7-7A7D78C8EBE6">
+    <MajorUpgrade DowngradeErrorMessage="A newer Axiom Studio is already installed." />
+    <Upgrade Id="0F5A7BE9-C5CB-45DB-AB84-A29078F04C7B">
       <UpgradeVersion Minimum="$(var.Version)" Maximum="$(var.Version)" IncludeMinimum="yes"
-                      IncludeMaximum="yes" OnlyDetect="yes" Property="SAMEPREVIEW" />
+                      IncludeMaximum="yes" OnlyDetect="yes" Property="SAMEVERSION" />
     </Upgrade>
-    <Condition Message="This preview version is already installed. Uninstall it before installing a different build of this version.">
-      Installed OR NOT SAMEPREVIEW
+    <Condition Message="This version is already installed. Uninstall it before installing a different build of this version.">
+      Installed OR NOT SAMEVERSION
     </Condition>
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
     <Icon Id="Studio.ico" SourceFile="$(var.Source)\Studio.ico" />
@@ -24,16 +24,16 @@
 
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="LocalAppDataFolder">
-          <Directory Id="APPDIR" Name="Axiom Studio Preview">
-            <Component Id="Program" Guid="84078969-13CA-4A6A-9F5A-311B07099EBC" Win64="yes">
-              <RegistryValue Root="HKCU" Key="Software\Axiom\StudioPreview" Name="Version"
+          <Directory Id="APPDIR" Name="Axiom Studio">
+            <Component Id="Program" Guid="3EB51D1D-35ED-467D-8598-51F76939B12F" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\Axiom\Studio" Name="Version"
                              Type="string" Value="[ProductVersion]" KeyPath="yes" />
               <?include Program.wxi?>
               <RemoveFolder Id="RemoveAppFolder" Directory="APPDIR" On="uninstall" />
             </Component>
             <Directory Id="EXAMPLES" Name="Examples">
-              <Component Id="Examples" Guid="DD13C06E-F044-416D-B602-EE321A978134" Win64="yes">
-                <RegistryValue Root="HKCU" Key="Software\Axiom\StudioPreview" Name="Examples"
+              <Component Id="Examples" Guid="A962FEAD-A099-4E8F-96EF-379D4519D978" Win64="yes">
+                <RegistryValue Root="HKCU" Key="Software\Axiom\Studio" Name="Examples"
                                Type="string" Value="[EXAMPLES]" KeyPath="yes" />
                 <?include Examples.wxi?>
                 <RemoveFolder Id="RemoveExamples" Directory="EXAMPLES" On="uninstall" />
@@ -42,10 +42,10 @@
           </Directory>
       </Directory>
       <Directory Id="ProgramMenuFolder">
-        <Component Id="StartShortcut" Guid="6C01FDB6-5CF7-46A8-A226-24E743F56E78" Win64="yes">
-          <Shortcut Id="StartStudio" Name="Axiom Studio Preview" Target="[APPDIR]Axiom Studio.exe"
+        <Component Id="StartShortcut" Guid="8A5066CD-A196-4A6F-9013-E7083EB2D399" Win64="yes">
+          <Shortcut Id="StartStudio" Name="Axiom Studio" Target="[APPDIR]Axiom Studio.exe"
                     WorkingDirectory="APPDIR" Icon="Studio.ico" Advertise="no" />
-          <RegistryValue Root="HKCU" Key="Software\Axiom\StudioPreview" Name="StartShortcut"
+          <RegistryValue Root="HKCU" Key="Software\Axiom\Studio" Name="StartShortcut"
                          Type="integer" Value="1" KeyPath="yes" />
         </Component>
       </Directory>

@@ -3,9 +3,9 @@ $ErrorActionPreference='Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:AXIOM_RUNNER_CLASS -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows') {
     throw 'Run this installation test on a disposable hosted Windows runner.'
 }
-$folder=Join-Path $env:LOCALAPPDATA 'Axiom Studio Preview'
-$shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'Axiom Studio Preview.lnk'
-$key='HKCU:\Software\Axiom\StudioPreview'
+$folder=Join-Path $env:LOCALAPPDATA 'Axiom Studio'
+$shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'Axiom Studio.lnk'
+$key='HKCU:\Software\Axiom\Studio'
 foreach($item in $folder,$shortcut,$key) {
     if (Test-Path -LiteralPath $item) {throw "Existing installation path $item"}
 }
@@ -38,11 +38,18 @@ try {
     & "$folder/axiom.exe" solve "$folder/Examples/mount.ax" --set boltSpacing=80mm --contacts
     if ($LASTEXITCODE) {throw 'Installed engine failed'}
     Write-Output "Verified $($files.Count) installed files against the portable ZIP."
+    $entry=(New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+    if ($entry.TargetPath -ne "$folder\Axiom Studio.exe" -or $entry.WorkingDirectory.TrimEnd('\') -ne $folder) {
+        throw 'Start menu shortcut points outside the installed application.'
+    }
+    Write-Output 'Start menu shortcut target and working directory verified.'
+    & ./studio/tests/installed-guide.ps1 -Studio $entry.TargetPath -Output target/InstalledGuide.exe
 } finally {
     Invoke-StudioInstaller 'x'
 }
 if ((Test-Path -LiteralPath $shortcut) -or (Test-Path -LiteralPath "$folder/Axiom Studio.exe") -or
-    (Test-Path -LiteralPath "$folder/axiom.exe") -or (Test-Path -LiteralPath "$folder/Examples/mount.ax")) {
+    (Test-Path -LiteralPath "$folder/axiom.exe") -or (Test-Path -LiteralPath "$folder/Examples/mount.ax") -or
+    (Get-ItemPropertyValue -LiteralPath $key -Name Version -ErrorAction SilentlyContinue)) {
     throw 'Studio uninstall left installed files behind.'
 }
 Write-Output 'Uninstall verified.'

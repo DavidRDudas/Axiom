@@ -21,7 +21,7 @@ try {
         '/resource:studio/Studio.xaml,Studio.xaml','/resource:studio/Travel.xaml,Travel.xaml','/r:System.Web.Extensions.dll','/r:System.Xaml.dll','/r:System.Numerics.dll')
     foreach($lib in 'WindowsBase','PresentationCore','PresentationFramework'){$flags+="/r:$framework\WPF\$lib.dll"}
     & ".\studio\icon.ps1" -Path "$destination/Studio.ico"
-    $flags+="/win32icon:$destination/Studio.ico"
+    $flags+="/win32icon:$destination/Studio.ico",'/resource:examples/mount.ax,mount.ax'
     $sources=@(Get-ChildItem -LiteralPath studio -Filter '*.cs' -File|ForEach-Object {$_.FullName})
     if($Test) {
         $flags+='/target:exe','/define:TEST'

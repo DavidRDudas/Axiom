@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.IO;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,10 +19,11 @@ partial class Studio {
 
     async Task StartGuide(){
         try{
-            string template=Data.Load(Sample("mount",".ax")).Replace("\r\n","\n").TrimEnd()+"\n";
-            var names=NumberLine.Matches(template).Cast<Match>().Select(m=>m.Groups[1].Value);
-            if(Drill(template)==template||new[]{"boltSpacing","boreRadius","thickness"}.Except(names).Any())
-                throw new InvalidOperationException("Restore the supplied mount.ax example to use First project.");
+            // The examples folder is writable. A saved example must never replace the built-in lesson.
+            string template;
+            using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("mount.ax"))
+            using(var reader=new StreamReader(stream,Data.Utf8))
+                template=reader.ReadToEnd().Replace("\r\n","\n").TrimEnd()+"\n";
             if(!await LoadModel(template,"Bearing mount",null))return;
             guideBase=template;
             guided=true;
@@ -38,19 +41,45 @@ partial class Studio {
             p.Stats.Text("boundary_edges")=="0"&&p.Stats.Text("genus")==genus;
     }
     int ProjectStep(){
+        string field,hint;
+        return ProjectStep(out field,out hint);
+    }
+    int ProjectStep(out string field,out string hint){
+        field="plateWidth";hint="Restore separate bolt holes. Check Plate Width, Plate Depth and Bolt Radius.";
         if(!guided)return -1;
         string shape=GuideShape(source);
         bool bored=shape==GuideShape(Drill(guideBase));
         if(!bored&&shape!=GuideShape(guideBase))return -1;
-        var space=NumberLine.Matches(source).Cast<Match>().Single(m=>m.Groups[1].Value=="boltSpacing");
-        if(Data.Parse(space.Groups[2].Value)!=80)return 0;
-        if(!bored)return 1;
+        var values=NumberLine.Matches(source).Cast<Match>().ToDictionary(m=>m.Groups[1].Value,m=>Data.Parse(m.Groups[2].Value));
+        if(values["boltSpacing"]!=80)return 0;
+        // The outer profile of the supplied collar tapers to 16 mm at its top.
+        if(values["boreRadius"]<=0||values["boreRadius"]>=16){
+            field="boreRadius";hint="Keep the collar lip. Set Bore Radius above 0 and below 16 mm. Try 12 mm.";return 4;
+        }
+        if(values["bossRadius"]<=values["boreRadius"]){
+            field="bossRadius";hint="The bore removes the support under the bushing. Increase Boss Radius above Bore Radius. Try 24 mm.";return 4;
+        }
+        if(!bored)return ClosedPart(scene.Find("foot"),"2")?1:4;
         if(!ClosedPart(scene.Find("mount"),"3")||!ClosedPart(scene.Find("bushing"),"1"))return 4;
+        var mount=scene.Find("mount");var ring=scene.Find("bushing");
+        const double tolerance=1e-8; // metres, compared to the expected Y extents of this lesson
+        if(Math.Abs(mount.Upper.Y-ring.Lower.Y)>tolerance||Math.Abs(ring.Upper.Y-ring.Lower.Y-.010)>tolerance){
+            field="bossRadius";hint="The collar must sit on the support and keep its full 10 mm height. Restore the support or undo the cut.";return 4;
+        }
         var pairs=contacts.Obj("contacts");
-        return pairs.Text("complete")=="True"&&pairs.Items("pairs").Length==1?3:2;
+        var rows=pairs.Items("pairs");
+        if(pairs.Text("complete")!="True"||rows.Length!=1)return 2;
+        var pair=rows[0] as System.Collections.Generic.Dictionary<string,object>;
+        var query=pair.Obj("query");
+        if(query==null||!query.ContainsKey("solid_distance_m"))return 2;
+        if(query.Text("surfaces_meet")!="True"||query.Text("containment")!="False"||query.Number("solid_distance_m")!=0){
+            field="bossRadius";hint="The contact check did not confirm the bushing sits on the base. Restore Boss Radius to 24 mm.";return 4;
+        }
+        return 3;
     }
     void ShowGuide(){
-        int step=ProjectStep();
+        string field,hint;
+        int step=ProjectStep(out field,out hint);
         DrawDimension();
         var box=N<Border>("Guide");
         if(step<0){
@@ -67,12 +96,13 @@ partial class Studio {
             "Set Bolt Spacing to 80 mm in Properties, then apply. Both holes move equally from the center.",
             "Use one cylinder to cut through the collar and the base. Bore radius controls the size.",
             "Check for closed meshes, three holes in the mount and one in the bushing. Run the contact check.",
-            "Both meshes are closed. One pair checked. Save the editable .ax file or use Export for GLB or OBJ.",
-            "The holes may overlap or open into an edge. Undo or adjust the dimensions to restore separate holes."};
+            "Both meshes are closed and the bushing touches the base. Save the editable .ax file or export GLB or OBJ.",
+            hint};
         N<TextBlock>("StepTitle").Text=headings[step];N<TextBlock>("StepText").Text=hints[step];
         var panel=Stack("GuideButtons");panel.Children.Clear();
         guideAction=Btn(new[]{"Set to 80 mm","Cut bore","Check model","Save project","Edit dimensions"}[step],
             async()=>await AdvanceGuide(),new[]{"travel","combine","inspect","save","box"}[step]);
+        System.Windows.Automation.AutomationProperties.SetAutomationId(guideAction,"GuideStep"+step);
         Accent(guideAction);guideAction.MinWidth=132;guideAction.IsEnabled=!draft;
         panel.Children.Add(guideAction);
         var exit=Btn(step==3?"Finish":"Exit guide",()=>{guided=false;ShowGuide();});
@@ -103,25 +133,27 @@ partial class Studio {
             Canvas.SetLeft(dot,v.X-3.5);Canvas.SetTop(dot,v.Y-3.5);layer.Children.Add(dot);
         }
         layer.Children.Add(new Line{X1=a.X,Y1=lineY,X2=b.X,Y2=lineY,Stroke=ink,IsHitTestVisible=false});
-        var tag=Btn(Friendly(key)+"   "+Data.F(dim)+" mm",()=>{
-            var input=Fields.Children.OfType<Grid>().SelectMany(g=>g.Children.OfType<TextBox>())
-                .FirstOrDefault(t=>t.Tag as string==key);
-            if(input!=null){input.BringIntoView();input.Focus();input.SelectAll();}
-        });
+        var tag=Btn(Friendly(key)+"   "+Data.F(dim)+" mm",()=>FocusDimension(key));
         tag.Padding=new Thickness(9,4,9,4);tag.FontSize=12;tag.ToolTip="Edit "+Friendly(key);
         StyleButton(tag,"#BBF8E7","#103F40");
         tag.Measure(new Size(double.PositiveInfinity,double.PositiveInfinity));
         Canvas.SetLeft(tag,Math.Max(6,Math.Min(w-tag.DesiredSize.Width-60,(a.X+b.X-tag.DesiredSize.Width)*.5)));
         Canvas.SetTop(tag,lineY-tag.DesiredSize.Height*.5);layer.Children.Add(tag);
     }
+    void FocusDimension(string key){
+        var input=Fields.Children.OfType<Grid>().SelectMany(g=>g.Children.OfType<TextBox>())
+            .FirstOrDefault(t=>t.Tag as string==key);
+        if(input!=null){input.BringIntoView();input.Focus();input.SelectAll();}
+    }
     async Task AdvanceGuide(){
         if(busy||draft)return;
-        int step=ProjectStep();
+        string field,hint;
+        int step=ProjectStep(out field,out hint);
         if(step<0)return;
         if(step==3){if(Save(false)){guided=false;ShowGuide();}return;}
         if(step==2){ChangeMode("Inspect");await Check();return;}
         ChangeMode("Model");
-        if(step==4)return;
+        if(step==4){FocusDimension(field);Message(hint,true);return;}
         string edited=step==0?NumberLine.Replace(source,m=>m.Groups[1].Value=="boltSpacing"?"param boltSpacing = 80mm":m.Value)
             :Drill(source);
         await Change(edited,plan,step==0?"Bolt spacing set to 80 mm":"Bore cut through both parts");

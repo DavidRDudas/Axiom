@@ -1,16 +1,16 @@
 # Roadmap
 
-## In the alpha
+## In Axiom
 
-The public preview includes the parametric modeler, assembly solver, CPU renderer, interactive GPU preview, local MCP server, hybrid geometry, game-asset export, procedural worlds, motion experiments and a Windows editor. The [examples](examples/) exercise individual capabilities. The CLI and language are still evolving.
+The release includes the parametric modeler, assembly solver, CPU renderer, interactive GPU preview, local MCP server, hybrid geometry, game-asset export, procedural worlds, motion experiments and a Windows editor. The [examples](examples/) exercise individual capabilities. The CLI and language are still evolving.
 
-## v0.2 development
+## v0.2.0
 
-The development branch adds the guided bearing mount, editable viewport dimensions, preview and discard for literal parameters, a per-user Windows installer and native GitHub Actions tests. See the [Studio guide](studio/README.md#first-project).
+Version 0.2.0 adds a guided bearing mount, editable viewport dimensions, preview and discard for literal parameters, a per-user Windows installer and native GitHub Actions tests. See the [Studio guide](studio/README.md#first-project).
 
 ## Priorities for the next release
 
-- Reproduce the build and core workflows on clean Windows, macOS and Linux machines, with separate adapter reports for GPU features.
+- Expand testing across Windows display scales, input devices and GPU adapters. Keep adapter reports separate from the automated Linux, macOS and Windows CPU tests.
 - Collect minimal examples of failed or slow Boolean operations. Add a regression for each fix.
 - Improve the first modeling session in Studio and make solver diagnostics easier to act on.
 - Test agent edits with real projects and document compatibility changes.

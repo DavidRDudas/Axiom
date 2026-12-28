@@ -1,8 +1,10 @@
 # Axiom Studio
 
-Windows x64 · v0.2.0-dev.1 · MIT
+Windows x64 · v0.2.0 · MIT
 
-Run the MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
+Run the MSI to install **Axiom Studio** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
+
+If you installed **Axiom Studio Preview**, the release can coexist with it. Launch **Axiom Studio** for version 0.2.0. You can remove the preview separately.
 
 ## First project
 
@@ -10,8 +12,10 @@ Studio opens the [bearing mount](../examples/mount.ax) unless you open a file. C
 
 1. Click the **Bolt Spacing** dimension over the mount. Enter **80** and press Enter. Both holes move 4 mm outwards. **Set to 80 mm** makes the same edit.
 2. Click **Cut bore**. One cylinder cuts through both the collar and the base. Try changing **Bore Radius** to **11** and undoing the edit.
-3. Choose **Check model** to inspect both closed meshes and query their contact. The base has three holes and the bushing has one. This checks geometry only.
+3. Choose **Check model**. The base should have three holes and the bushing one. Both meshes should be closed and the bushing should touch the base. This checks geometry only.
 4. Choose **Save project** for an editable .ax file. **Export** writes a GLB or OBJ for another tool.
+
+If **Check dimensions** appears, choose **Edit dimensions**. Studio selects a field to repair. Try a 12 mm bore radius and 24 mm boss radius. Press Enter and repeat the contact check. **First project** always starts with the built-in template, even if you edited the copy in Examples.
 
 Drag a parameter label horizontally or use ↑ and ↓ inside its field. Hold Shift for ten times the step or Ctrl for one tenth. After a short pause the engine rebuilds a temporary preview. **Enter** applies one undoable edit. **Esc** restores the previous geometry. Saving and exporting require applied changes. During playback, apply changes to rebuild the rest pose.
 
