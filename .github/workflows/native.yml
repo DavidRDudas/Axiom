@@ -66,3 +66,15 @@ jobs:
           ./studio/build.ps1 -Test -Output target/StudioChecks
           & './target/StudioChecks/Axiom Studio.exe'
           if ($LASTEXITCODE) { throw 'Studio checks failed' }
+      - name: Keep the tested installer, portable package and checksums
+        if: runner.os == 'Windows' && github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Studio-Windows-x64
+          path: |
+            target/StudioCI/AxiomStudio-*.msi
+            target/StudioCI/AxiomStudio-*.zip
+            target/StudioCI/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
