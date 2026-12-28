@@ -1,6 +1,6 @@
 # Native, offline Windows desktop shell. Use the .NET Framework compiler bundled with Windows.
 param([string]$Engine='target/release/axiom.exe',
-      [ValidatePattern('^target/[a-zA-Z0-9_-]+$')][string]$Output='target/AxiomStudio',
+      [ValidatePattern('^target/[a-zA-Z0-9_-]+(?:[.][a-zA-Z0-9_-]+)*$')][string]$Output='target/AxiomStudio',
       [switch]$Test,
       [string]$StagingRoot='')
 $ErrorActionPreference='Stop'
