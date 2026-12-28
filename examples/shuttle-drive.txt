@@ -1,0 +1,3 @@
+Build a slider crank with 60 mm travel, -15 mm offset, 360 rpm, 75 N resistance, 4 kg moving mass and 8 Ns/m drag.
+Limit rod length to 240 mm, torque to 7 Nm and side force to 52 N.
+Minimize rod length.

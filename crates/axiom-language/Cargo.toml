@@ -1,0 +1,19 @@
+[package]
+name = "axiom-language"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+assembly-timing = ["axiom-scene/assembly-timing"]
+
+[dependencies]
+axiom-field.workspace = true
+axiom-scene.workspace = true
+axiom-csg.workspace = true
+axiom-geometry.workspace = true
+serde.workspace = true

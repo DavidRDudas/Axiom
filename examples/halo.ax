@@ -1,0 +1,41 @@
+# Halo • a twisted ceramic reading light on a turned walnut foot
+# The frame is an implicit blend. The foot is a cubic Bézier revolution.
+param twist = 96deg
+param softness = 23mm
+param tolerance = 1mm
+param glow = 3.6
+elevation = 170mm
+finish(1, 0.014,0.125,0.132, 0.245,0.16)
+finish(2, 0.058,0.016,0.006, 0.38,0)
+wood(2,7mm, 0.38,0.134,0.04)
+finish(3, 0.85,0.49,0.14, 0.23,0.94)
+finish(4, 1,0.62,0.255, 0.52,0,glow)
+finish(5, 0.013,0.012,0.016, 0.72,0)
+
+# A twisted ring flows into a flat-bottomed pedestal.
+loop_form = sdf_torus(105mm,24mm) | rotate(90deg,0,0) | twist_y(twist,240mm)
+heel = sdf_rounded_box(112mm,44mm,72mm,19mm) | translate(0,-119mm,0)
+blank = smooth_union(loop_form,heel,softness)
+datum = sdf_plane(0,-1,0,138mm)
+footed = smooth_intersection(blank,datum,0)
+# Flat seat 25 mm below the inner rim, with nominal radial allowance for the post.
+bore = sdf_cylinder(12.8mm,42mm) | translate(0,-85mm,0)
+param fillet = 3.6mm
+body = smooth_difference(footed,bore,fillet)
+frame = to_mesh(body,tolerance) | translate(0,elevation,0) | material(1)
+
+# The brass post spans y = 64..117 mm.
+post = cylinder(10mm,53mm,64) | translate(0,90.5mm,0) | material(3)
+socket = bezier_lathe(0.22mm, 0,117mm,
+    4mm,117mm, 7mm,117mm, 10mm,117mm,
+    11mm,122mm, 18mm,122mm, 18mm,128mm,
+    12mm,128mm, 6mm,128mm, 0,128mm) | material(3)
+bulb = sphere(50mm,112,56) | translate(0,178mm,0) | material(4)
+base = bezier_lathe(0.32mm, 0,5mm,
+    25mm,5mm, 57mm,5mm, 80mm,5mm,
+    88mm,5mm, 93mm,8mm, 93mm,14mm,
+    93mm,22mm, 84mm,32mm, 72mm,32mm,
+    46mm,32mm, 21mm,32mm, 0,32mm) | material(2)
+trim = cylinder(85mm,3mm,128) | translate(0,3.5mm,0) | material(3)
+pad = cylinder(78mm,2mm,112) | translate(0,1mm,0) | material(5)
+emit(frame,post,socket,bulb,base,trim,pad)

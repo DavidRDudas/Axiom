@@ -1,0 +1,33 @@
+# Rill • a bicubic desk tray, converted back to a distance field for two channels
+param profile_tol = 1mm
+param cut_tol = 0.70mm
+param radius = 14mm
+finish(1,0.42,0.102,0.044,0.39,0.03)
+finish(2,0.12,0.031,0.008,0.45,0.02)
+wood(2,4mm,0.80,0.47,0.21)
+finish(3,0.009,0.011,0.014,0.48,0)
+finish(4,0.78,0.45,0.13,0.32,0.87)
+finish(5,0.015,0.082,0.088,0.32,0.07)
+
+# Rows advance from +Z to -Z. All control heights are above the Y=0 plane.
+blank = bezier_panel(222mm,94mm,profile_tol,
+    30mm,21mm,21mm,30mm,
+    24mm,16mm,16mm,24mm,
+    24mm,16mm,16mm,24mm,
+    30mm,21mm,21mm,30mm)
+stock = to_field(blank)
+rim = sdf_rounded_box(210mm,52mm,82mm,9mm) | translate(0,16mm,0)
+rounded = smooth_intersection(stock,rim,7mm)
+channels = sdf_capsule(-85mm,23mm,-21mm,85mm,23mm,-21mm,radius)
+    | field_array(2,0,0,42mm)
+ceramic = smooth_difference(rounded,channels,3.5mm)
+tray = to_mesh(ceramic,cut_tol) | material(1)
+
+# A colored pencil laid into the front channel.
+pencil = cylinder(4.5mm,142mm,12) | rotate(0,0,-90deg) | translate(4mm,13.5mm,21mm) | material(5)
+tip = revolve(12,0,0,4.5mm,0,1.1mm,14mm,0,14mm)
+    | rotate(0,0,90deg) | translate(-67mm,13.5mm,21mm) | material(2)
+lead = cone(1.1mm,4mm,16) | rotate(0,0,90deg) | translate(-83mm,13.5mm,21mm) | material(3)
+band = cylinder(4.5mm,5mm,12) | rotate(0,0,-90deg) | translate(77.5mm,13.5mm,21mm) | material(4)
+end_cap = cylinder(4.5mm,4mm,12) | rotate(0,0,-90deg) | translate(82mm,13.5mm,21mm) | material(5)
+emit(tray,pencil,tip,lead,band,end_cap)

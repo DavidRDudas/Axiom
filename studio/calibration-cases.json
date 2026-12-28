@@ -1,0 +1,2810 @@
+{
+  "cases": [
+    {
+      "id": "1A",
+      "group": "90%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1A",
+          "radial": 67.4
+        },
+        "references": [
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 126.2,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1B",
+      "group": "90%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1B",
+          "radial": 93.3
+        },
+        "references": [
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 179.9,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1C",
+      "group": "90%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1C",
+          "radial": 132.2
+        },
+        "references": [
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 263,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1D",
+      "group": "80%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1D",
+          "radial": 66.3
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 132.1,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1E",
+      "group": "80%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1E",
+          "radial": 101
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 193.9,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1F",
+      "group": "80%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1F",
+          "radial": 147.2
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 253.5,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1G",
+      "group": "70%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1G",
+          "radial": 66.7
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 121.1,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1H",
+      "group": "70%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1H",
+          "radial": 98.7
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 187.3,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1I",
+      "group": "70%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1I",
+          "radial": 134.9
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 236.6,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1J",
+      "group": "60%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1J",
+          "radial": 60.1
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 100.5,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1K",
+      "group": "60%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1K",
+          "radial": 85.5
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 168.1,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1L",
+      "group": "60%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1L",
+          "radial": 120.6
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 246.1,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1M",
+        "1N",
+        "1O",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1M",
+      "group": "50%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1M",
+          "radial": 42.4
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 84.3,
+      "typical_n": 168.1,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1N",
+      "group": "50%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1N",
+          "radial": 82.1
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 162.3,
+      "typical_n": 168.1,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1O",
+      "group": "50%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1O",
+          "radial": 104.4
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 212.3,
+      "typical_n": 168.1,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1P",
+        "1Q",
+        "1R"
+      ]
+    },
+    {
+      "id": "1P",
+      "group": "40%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1P",
+          "radial": 32.7
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 81.3,
+      "typical_n": 168.1,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O"
+      ]
+    },
+    {
+      "id": "1Q",
+      "group": "40%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1Q",
+          "radial": 62.8
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 149.7,
+      "typical_n": 168.1,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O"
+      ]
+    },
+    {
+      "id": "1R",
+      "group": "40%",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "1R",
+          "radial": 96.7
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 207.1,
+      "typical_n": 168.1,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G",
+        "1H",
+        "1I",
+        "1J",
+        "1K",
+        "1L",
+        "1M",
+        "1N",
+        "1O"
+      ]
+    },
+    {
+      "id": "NH",
+      "group": "natural",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "NH",
+          "radial": 81.7
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 139.4,
+      "typical_n": 179.9,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": []
+    },
+    {
+      "id": "NR",
+      "group": "natural",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "NR",
+          "radial": 74.4
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 120.3,
+      "typical_n": 179.9,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": []
+    },
+    {
+      "id": "NW",
+      "group": "natural",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "NW",
+          "radial": 74.7
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "SC",
+            "radial": 93.6,
+            "release_n": 325.6
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 112.2,
+      "typical_n": 179.9,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": []
+    },
+    {
+      "id": "SC",
+      "group": "synthetic",
+      "request": {
+        "sensor": "split_n",
+        "target": {
+          "id": "SC",
+          "radial": 93.6
+        },
+        "references": [
+          {
+            "id": "1A",
+            "radial": 67.4,
+            "release_n": 126.2
+          },
+          {
+            "id": "1B",
+            "radial": 93.3,
+            "release_n": 179.9
+          },
+          {
+            "id": "1C",
+            "radial": 132.2,
+            "release_n": 263
+          },
+          {
+            "id": "1D",
+            "radial": 66.3,
+            "release_n": 132.1
+          },
+          {
+            "id": "1E",
+            "radial": 101,
+            "release_n": 193.9
+          },
+          {
+            "id": "1F",
+            "radial": 147.2,
+            "release_n": 253.5
+          },
+          {
+            "id": "1G",
+            "radial": 66.7,
+            "release_n": 121.1
+          },
+          {
+            "id": "1H",
+            "radial": 98.7,
+            "release_n": 187.3
+          },
+          {
+            "id": "1I",
+            "radial": 134.9,
+            "release_n": 236.6
+          },
+          {
+            "id": "1J",
+            "radial": 60.1,
+            "release_n": 100.5
+          },
+          {
+            "id": "1K",
+            "radial": 85.5,
+            "release_n": 168.1
+          },
+          {
+            "id": "1L",
+            "radial": 120.6,
+            "release_n": 246.1
+          },
+          {
+            "id": "1M",
+            "radial": 42.4,
+            "release_n": 84.3
+          },
+          {
+            "id": "1N",
+            "radial": 82.1,
+            "release_n": 162.3
+          },
+          {
+            "id": "1O",
+            "radial": 104.4,
+            "release_n": 212.3
+          },
+          {
+            "id": "1P",
+            "radial": 32.7,
+            "release_n": 81.3
+          },
+          {
+            "id": "1Q",
+            "radial": 62.8,
+            "release_n": 149.7
+          },
+          {
+            "id": "1R",
+            "radial": 96.7,
+            "release_n": 207.1
+          },
+          {
+            "id": "NH",
+            "radial": 81.7,
+            "release_n": 139.4
+          },
+          {
+            "id": "NR",
+            "radial": 74.4,
+            "release_n": 120.3
+          },
+          {
+            "id": "NW",
+            "radial": 74.7,
+            "release_n": 112.2
+          }
+        ],
+        "radial_error": 1.25,
+        "release_error_n": 2.5
+      },
+      "observed_n": 325.6,
+      "typical_n": 162.3,
+      "source": "https://doi.org/10.1016/j.dib.2018.11.051",
+      "same_ids": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "axiom-export"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axiom-geometry.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+png = "0.18"
+gltf = { version = "1.4", default-features = false, features = ["utils","names"] }
+tobj = { version = "4", default-features = false, features = ["use_f64"] }

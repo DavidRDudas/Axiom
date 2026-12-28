@@ -1,0 +1,43 @@
+World space is in metres, +Y up. Declare output meshes first.
+group(id, parent, x, y, z)        fixed local position, use root at the top
+part(id, category, parent)       assign a mesh to an assembly
+tag(id, tag_name)                add a semantic selector
+anchor(id, name, x, y, z)        custom point in mesh coordinates
+Built-in anchors: origin, center, left/right, bottom/top, back/front (+Z).
+pin(id, x, y, z)                 set local translation relative to parent
+ground(id[, height])             bottom touches world Y, default 0
+mate(a, p, b, q[, dx,dy,dz])     a.p = b.q + offset in b's frame
+align(a, p, b, q, axis[, delta]) match one coordinate, axis x/y/z
+distance(a, p, b, q, length)     Euclidean distance between anchors
+gap(a, b, axis, length)          b.min - a.max along axis
+min_gap / max_gap                one-sided bounds, same arguments
+inside(a, b, margin)             keep AABB of a within AABB of b
+midpoint(a, b, c, axis)          center a halfway between b and c
+Hard by default. Prefix affine equalities with soft(weight), e.g.
+soft(3) pin(leg, 0, 0, 0)
+Use instance(mesh) to reuse geometry. Select outputs with emit(...).
+All commands solve automatically. Inspect relationships with solve --json.
+orient(id, rx, ry, rz)           lock local orientation, X then Y then Z
+hinge(a,p,b,q,axis,theta)        coincide points, turn a about b's local axis
+yoke_position(crank,drive) returns the centred Scotch yoke X coordinate.
+slider_rod(crank,rod,offset,drive,branch) returns the absolute rod angle.
+slider_position(crank,rod,offset,drive,branch) returns X along the line Y=offset.
+The crank pivots at the origin. Lengths are positive except for signed offset.
+Branch 1 places the slider to the right of the crank tip and -1 to the left.
+fourbar_coupler(ground,crank,bar,rocker,drive,branch) and
+fourbar_rocker(ground,crank,bar,rocker,drive,branch) return absolute planar
+angles from the ground link. Use pivot distances and a crank angle. Branch
+1 selects the left of the line from crank tip to rocker base, -1 the right.
+Unreachable and singular poses fail. Use differences for relative hinges.
+angle(a,ax,b,bx,theta)           directed local axes, 0..180 degrees
+parallel(a,ax,b,bx)              same direction, spin free
+perpendicular(a,ax,b,bx)         axes meet at 90 degrees
+concentric(a,ax,b,bx)            parallel axes through part centers coincide
+clearance(a,b,minimum)           minimum solid separation > 1 nm, measured on meshes
+Angles accept deg, rad or bare degrees. Frame constraints are hard.
+Axis rules accept root as a fixed world reference. Hinge and concentric need parts.
+assembly(name,param1,...)        reusable template, close with end()
+place(name,id,parent,x,y,z,...)  pass parameter expressions in declaration order
+Inside a template root is the instance group. Names expand as id__member.
+Use --set width=2m or --set sea__bend=-80deg to override parameters.
+See examples/table.ax, examples/chair.ax and examples/atelier.ax.

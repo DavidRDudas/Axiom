@@ -1,0 +1,13 @@
+{
+  "source": "https://doi.org/10.31803/tg-20250115224222",
+  "table": "1, six additional fresh tests and all eight repeat measurements",
+  "fresh_um_kn": [[45,167.8],[60,233.4],[75,288.1],[85,326.1],[100,384.1],[115,410.5]],
+  "aged_18_years_um_kn": [[15,181.12],[30,177.16],[45,182.37],[60,190],[75,211.26],[85,220],[100,198],[115,145.97]],
+  "ground_steel": {
+    "source": "https://doi.org/10.1007/s11340-017-0359-y",
+    "table": "1, tensile extraction, hubs A, B and C",
+    "diameter_mm": 40, "outer_mm": 100, "length_mm": 100,
+    "modulus_mpa": 210000, "poisson": 0.29,
+    "observed_um_kn": [[33,181],[31,180],[30,180.5]]
+  }
+}

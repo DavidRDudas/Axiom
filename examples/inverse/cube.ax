@@ -1,0 +1,2 @@
+# Repeated eigenvalues under a uniform sampler.
+p = box(68mm) | rotate(-16deg,27deg,31deg) | translate(0,60mm,0)

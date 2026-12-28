@@ -1,0 +1,7 @@
+# Survey beacon. Five disjoint parts, ground plane y = 0.
+param radius = 32mm
+base = cylinder(radius, 8mm, 64) | translate(0, 4mm, 0)
+plinth = box(34mm, 24mm, 34mm) | translate(0, 21mm, 0)
+shade = cone(26mm, 40mm, 64) | translate(0, 54mm, 0)
+ring = torus(32mm, 2mm, 64, 16) | translate(0, 44mm, 0)
+finial = sphere(5mm, 32, 16) | translate(0, 80mm, 0)

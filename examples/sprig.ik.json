@@ -1,0 +1,8 @@
+{
+  "rig":{"name":"Sprig","tracks":[
+    {"name":"Root","pivot_part":"shoulder","axis":[0,0,1],"members":["pin","cap","cuff","band","elbow"],"limits":[-65,65],"keys":[[0,12],[6,12]]},
+    {"name":"Neck","parent":"Root","pivot_part":"elbow","axis":[0,0,1],"members":["upper","brace","eye","shell","bezel","face","inner","iris","led","lens","vent","knob"],"limits":[-115,-2],"keys":[[0,-75],[6,-75]]}
+  ],"skins":[{"part":"bellows","axis":[0,1,0],"stops":[[0.229,"Root"],[0.351,"Neck"]]}]},
+  "effector_part":"eye","iterations":512,"tolerance_m":0.0000001,
+  "targets":[[0,[0.205,0.346,0]],[1,[0.258,0.295,0]],[2,[0.29,0.234,0]],[3,[0.222,0.209,0]],[4,[0.143,0.294,0]],[5,[0.13,0.387,0]],[6,[0.205,0.346,0]]]
+}

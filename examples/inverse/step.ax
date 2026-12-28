@@ -1,0 +1,5 @@
+# Contact at y = 34 mm. Training and evaluation see the outer boundary.
+param rise = 50mm
+plate = box(120mm,34mm,86mm) | translate(0,17mm,0)
+boss = box(60mm,rise,44mm) | translate(13mm,34mm + rise/2,8mm)
+body = union(plate,boss)

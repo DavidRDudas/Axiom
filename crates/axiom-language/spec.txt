@@ -1,0 +1,50 @@
+One immutable binding per line. Earlier names only. # comments.
+param r = 20mm
+post = cylinder(r, 10*r, 64) | translate(0, 5*r, 0)
+cap = sphere(r) | translate(0, 10*r, 0)
+emit(post, cap)
+Outputs default to unused meshes. Pipe supplies argument one.
+Numbers: + - * / ( ). Scalars, lengths (m cm mm), angles (deg rad).
+For driven linkages use fourbar_coupler, fourbar_rocker, slider_rod, slider_position and yoke_position (see spec constraints).
+Bare length = metres, bare angle = degrees. Right handed, Y up.
+Centered box(side) or box(x,y,z), sphere(r[,48,24]),
+box_bounds(minX,minY,minZ,maxX,maxY,maxZ) sets shared planes directly,
+beveled_box(x,y,z,width) for one flat chamfer on every edge,
+cylinder(r,height[,48]), cone(r,height[,48]), torus(major,tube[,64,24]).
+Optional counts are segments, then latitude intervals or tube sides.
+translate(mesh,x,y,z), rotate(mesh,x,y,z) in XYZ order about world origin,
+scale(mesh,s) or scale(mesh,x,y,z). compose(a,b,...) concatenates shells.
+Limits: 1 MiB, 65536 tokens, 48 nesting, 3..4096 segments,
+2M generated and 1M output triangles. No host code or implicit I/O.
+revolve(segments, r0,y0, r1,y1, ...) uses a CCW (radius,Y) polygon.
+Only a pair of endpoints may have zero radius. Do not repeat the first point.
+extrude(height, x0,v0, x1,v1, ...) uses a simple CCW (X,-Z) polygon.
+arc_tube(bendRadius,tubeRadius,angle,steps,sides) sweeps about Z around +X.
+union(a,b,...), difference(a,b,...), intersection(a,b,...) require closed solids.
+Floating-point CSG. Inspect --json for backend tolerances. 128 operations max.
+loft(n, height,x1,v1,...,xn,vn, height2,...), two or more sections.
+sweep(n, x1,v1,...,xn,vn, x,y,z, x2,y2,z2,...) along an open path.
+bevel(height,width, x1,v1,...) bevels both rims of a convex extrusion.
+instance(mesh) shares buffers. material(mesh,slot) assigns a numeric ID.
+finish(slot,r,g,b,roughness,metallic[,emission]) sets linear material constants.
+glass(slot,ior[,r,g,b,distance]) defines a separate smooth dielectric slot.
+wood|stone|marble|checker(slot,scale,r,g,b) adds a second color after finish.
+Use axiom spec render for CPU rendering, GPU preview, camera controls and passes.
+Use axiom spec constraints for assembly, anchors and spatial rules.
+
+Field values are negative inside, in metres. Fields become solids only via to_mesh(f,tolerance).
+sdf_sphere(r), sdf_box(x,y,z), sdf_rounded_box(x,y,z,round), sdf_cylinder(r,h), sdf_cone(r,h)
+sdf_capsule(ax,ay,az,bx,by,bz,r), sdf_torus(major,minor), sdf_ellipsoid(rx,ry,rz)
+sdf_plane(nx,ny,nz,offset) uses a normalized normal. Intersect with a bounded field before conversion.
+to_field(closedMesh), field_value(f,x,y,z), translate(f,x,y,z), rotate(f,x,y,z), scale(f,k)
+smooth_union(a,b,k), smooth_difference(a,b,k), smooth_intersection(a,b,k). k=0 selects a sharp field operation.
+field_shell(f,thickness), twist_y(f,angle,height), field_array(f,count,dx,dy,dz), field_noise(f,amplitude,period)
+Ellipsoids, blends and deformations are implicit fields. Their values may differ from geometric distance.
+Conversion reports give a local mesh-to-zero-set bound. Sub-grid components can be missed.
+bezier_lathe(tolerance,r0,y0,...), a CCW chain of 3n+1 cubic controls, revolved about Y.
+bezier_panel(width,depth,tolerance,h00,...,h33), 16 positive heights in four rows along X then -Z.
+catmull_lathe(tolerance,r0,y0,...) uniform Catmull-Rom. bspline_lathe(tolerance,degree,r0,y0,...) open uniform knots.
+nurbs_lathe(tolerance,degree,n,r0,y0,w0,...,k0,...,kLast) uses n control triples then n+degree+1 clamped knots.
+Spline degrees 1..5. Weights positive. Revolved profiles close by a straight line. Only end poles may be on the axis.
+height_grid(nx,nz,pitch,wallSlot,heights...,topSlots...) is a closed tile from X=Z=0 with a base at Y=0.
+Supply (nx+1)*(nz+1) positive heights then nx*nz material IDs, X fastest then +Z. Max 480 cells per axis.

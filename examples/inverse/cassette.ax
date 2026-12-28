@@ -1,0 +1,9 @@
+# Three offset bushings cut from identical blanks. The small bore offset reveals orientation.
+param pitch = 86mm
+param drill = 10mm
+blank = box(60mm,23mm,49mm)
+tool = cylinder(drill,46mm,48) | translate(6mm,0,-3mm)
+cut = difference(blank,tool) | rotate(28deg,15deg,-11deg)
+a = instance(cut) | translate(-pitch,31mm,8mm)
+b = instance(cut) | translate(0,31mm,0)
+c = instance(cut) | translate(pitch,31mm,-8mm)

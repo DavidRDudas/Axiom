@@ -1,0 +1,18 @@
+[package]
+name = "axiom-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axiom-gpu.workspace = true
+axiom-language.workspace = true
+axiom-geometry.workspace = true
+axiom-export.workspace = true
+axiom-render.workspace = true
+serde_json.workspace = true
+base64 = "0.22"

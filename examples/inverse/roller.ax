@@ -1,0 +1,1 @@
+p = cylinder(25mm,74mm,48) | rotate(-25deg,0,34deg) | translate(0,47mm,0)

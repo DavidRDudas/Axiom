@@ -1,0 +1,95 @@
+{
+  "kind": "measured",
+  "rpm": 8610,
+  "unit": "grams_at_fixed_radius",
+  "reference": [
+    {
+      "peak_to_peak_um": 24.638,
+      "phase_deg": 175
+    },
+    {
+      "peak_to_peak_um": 55.88,
+      "phase_deg": 168
+    },
+    {
+      "peak_to_peak_um": 21.336,
+      "phase_deg": 327
+    },
+    {
+      "peak_to_peak_um": 14.732,
+      "phase_deg": 318.5
+    }
+  ],
+  "trials": [
+    {
+      "additions": [
+        {
+          "magnitude": 6.8,
+          "phase_deg": 252
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        {
+          "peak_to_peak_um": 20.32,
+          "phase_deg": 189
+        },
+        {
+          "peak_to_peak_um": 50.8,
+          "phase_deg": 165
+        },
+        {
+          "peak_to_peak_um": 26.67,
+          "phase_deg": 317
+        },
+        {
+          "peak_to_peak_um": 13.462,
+          "phase_deg": 286
+        }
+      ]
+    },
+    {
+      "additions": [
+        {
+          "magnitude": 6.8,
+          "phase_deg": 252
+        },
+        {
+          "magnitude": 6.8,
+          "phase_deg": 72
+        }
+      ],
+      "readings": [
+        {
+          "peak_to_peak_um": 22.606,
+          "phase_deg": 177
+        },
+        {
+          "peak_to_peak_um": 50.8,
+          "phase_deg": 155
+        },
+        {
+          "peak_to_peak_um": 24.13,
+          "phase_deg": 309
+        },
+        {
+          "peak_to_peak_um": 8.382,
+          "phase_deg": 270.1
+        }
+      ]
+    }
+  ],
+  "change": [
+    {
+      "magnitude": 18.6,
+      "phase_deg": 233
+    },
+    {
+      "magnitude": 28.2,
+      "phase_deg": 0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "start_s":0,
+  "end_s":2,
+  "steps":1,
+  "max_depth":5,
+  "groups":[{"left":["saddle"],"right":["stop"],"minimum_m":0.008}]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "RiverWind",
+  "tracks": [
+    {
+      "name": "NorthMill",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pivot_part": "ne_p01__axle",
+      "members": [
+        "ne_p01__hub",
+        "ne_p01__spar0",
+        "ne_p01__sail0",
+        "ne_p01__spar1",
+        "ne_p01__sail1",
+        "ne_p01__spar2",
+        "ne_p01__sail2",
+        "ne_p01__spar3",
+        "ne_p01__sail3"
+      ],
+      "keys": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          -720
+        ]
+      ]
+    },
+    {
+      "name": "SouthMill",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pivot_part": "se_p01__axle",
+      "members": [
+        "se_p01__hub",
+        "se_p01__spar0",
+        "se_p01__sail0",
+        "se_p01__spar1",
+        "se_p01__sail1",
+        "se_p01__spar2",
+        "se_p01__sail2",
+        "se_p01__spar3",
+        "se_p01__sail3"
+      ],
+      "keys": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          120
+        ],
+        [
+          8,
+          270
+        ],
+        [
+          12,
+          360
+        ]
+      ]
+    }
+  ]
+}

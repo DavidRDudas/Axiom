@@ -1,0 +1,328 @@
+{
+  "machine_id": "JSME 46 1017 / asymmetric disks 3 and 5",
+  "model": {
+    "kind": "anchored",
+    "reference_rpm": 900,
+    "units": "um",
+    "channels": [
+      {
+        "mode": {
+          "rpm": 2040,
+          "damping_ratio": 0.45
+        },
+        "baseline": {
+          "magnitude": 37,
+          "phase_deg": 215
+        },
+        "direct": [
+          {
+            "magnitude": 0.0623,
+            "phase_deg": 8.990000000000009
+          },
+          {
+            "magnitude": 0.038,
+            "phase_deg": 344.96000000000004
+          }
+        ],
+        "conjugate": [
+          {
+            "magnitude": 0.04385,
+            "phase_deg": 352.36
+          },
+          {
+            "magnitude": 0.038,
+            "phase_deg": 304.91999999999996
+          }
+        ]
+      },
+      {
+        "mode": {
+          "rpm": 2040,
+          "damping_ratio": 0.45
+        },
+        "baseline": {
+          "magnitude": 32,
+          "phase_deg": 230
+        },
+        "direct": [
+          {
+            "magnitude": 0.0623,
+            "phase_deg": 8.990000000000009
+          },
+          {
+            "magnitude": 0.038,
+            "phase_deg": 344.96000000000004
+          }
+        ],
+        "conjugate": [
+          {
+            "magnitude": 0.04385,
+            "phase_deg": 352.36
+          },
+          {
+            "magnitude": 0.038,
+            "phase_deg": 304.91999999999996
+          }
+        ]
+      },
+      {
+        "mode": {
+          "rpm": 2040,
+          "damping_ratio": 0.4
+        },
+        "baseline": {
+          "magnitude": 19.2,
+          "phase_deg": 205
+        },
+        "direct": [
+          {
+            "magnitude": 0.0408,
+            "phase_deg": 230.29
+          },
+          {
+            "magnitude": 0.0832,
+            "phase_deg": 264.74
+          }
+        ],
+        "conjugate": [
+          {
+            "magnitude": 0.0341,
+            "phase_deg": 105.88
+          },
+          {
+            "magnitude": 0.0416,
+            "phase_deg": 156.76
+          }
+        ]
+      },
+      {
+        "mode": {
+          "rpm": 2040,
+          "damping_ratio": 0.45
+        },
+        "baseline": {
+          "magnitude": 28.1,
+          "phase_deg": 245
+        },
+        "direct": [
+          {
+            "magnitude": 0.0408,
+            "phase_deg": 230.29
+          },
+          {
+            "magnitude": 0.0832,
+            "phase_deg": 264.74
+          }
+        ],
+        "conjugate": [
+          {
+            "magnitude": 0.0341,
+            "phase_deg": 105.88
+          },
+          {
+            "magnitude": 0.0416,
+            "phase_deg": 156.76
+          }
+        ]
+      }
+    ]
+  },
+  "targets": [
+    {
+      "id": "a-1200",
+      "rpm": 1200,
+      "weights": [
+        {
+          "magnitude": 484,
+          "phase_deg": 337.64
+        },
+        {
+          "magnitude": 946,
+          "phase_deg": 175.38
+        }
+      ]
+    },
+    {
+      "id": "a-1780",
+      "rpm": 1780,
+      "weights": [
+        {
+          "magnitude": 484,
+          "phase_deg": 337.64
+        },
+        {
+          "magnitude": 946,
+          "phase_deg": 175.38
+        }
+      ]
+    },
+    {
+      "id": "a-3600",
+      "rpm": 3600,
+      "weights": [
+        {
+          "magnitude": 484,
+          "phase_deg": 337.64
+        },
+        {
+          "magnitude": 946,
+          "phase_deg": 175.38
+        }
+      ]
+    },
+    {
+      "id": "a-4200",
+      "rpm": 4200,
+      "weights": [
+        {
+          "magnitude": 484,
+          "phase_deg": 337.64
+        },
+        {
+          "magnitude": 946,
+          "phase_deg": 175.38
+        }
+      ]
+    },
+    {
+      "id": "a-4800",
+      "rpm": 4800,
+      "weights": [
+        {
+          "magnitude": 484,
+          "phase_deg": 337.64
+        },
+        {
+          "magnitude": 946,
+          "phase_deg": 175.38
+        }
+      ]
+    },
+    {
+      "id": "a-5400",
+      "rpm": 5400,
+      "weights": [
+        {
+          "magnitude": 484,
+          "phase_deg": 337.64
+        },
+        {
+          "magnitude": 946,
+          "phase_deg": 175.38
+        }
+      ]
+    },
+    {
+      "id": "a-6000",
+      "rpm": 6000,
+      "weights": [
+        {
+          "magnitude": 484,
+          "phase_deg": 337.64
+        },
+        {
+          "magnitude": 946,
+          "phase_deg": 175.38
+        }
+      ]
+    },
+    {
+      "id": "b-1200",
+      "rpm": 1200,
+      "weights": [
+        {
+          "magnitude": 168,
+          "phase_deg": 248.51
+        },
+        {
+          "magnitude": 227,
+          "phase_deg": 179.18
+        }
+      ]
+    },
+    {
+      "id": "b-1780",
+      "rpm": 1780,
+      "weights": [
+        {
+          "magnitude": 168,
+          "phase_deg": 248.51
+        },
+        {
+          "magnitude": 227,
+          "phase_deg": 179.18
+        }
+      ]
+    },
+    {
+      "id": "b-3600",
+      "rpm": 3600,
+      "weights": [
+        {
+          "magnitude": 168,
+          "phase_deg": 248.51
+        },
+        {
+          "magnitude": 227,
+          "phase_deg": 179.18
+        }
+      ]
+    },
+    {
+      "id": "b-4200",
+      "rpm": 4200,
+      "weights": [
+        {
+          "magnitude": 168,
+          "phase_deg": 248.51
+        },
+        {
+          "magnitude": 227,
+          "phase_deg": 179.18
+        }
+      ]
+    },
+    {
+      "id": "b-4800",
+      "rpm": 4800,
+      "weights": [
+        {
+          "magnitude": 168,
+          "phase_deg": 248.51
+        },
+        {
+          "magnitude": 227,
+          "phase_deg": 179.18
+        }
+      ]
+    },
+    {
+      "id": "b-5400",
+      "rpm": 5400,
+      "weights": [
+        {
+          "magnitude": 168,
+          "phase_deg": 248.51
+        },
+        {
+          "magnitude": 227,
+          "phase_deg": 179.18
+        }
+      ]
+    },
+    {
+      "id": "b-6000",
+      "rpm": 6000,
+      "weights": [
+        {
+          "magnitude": 168,
+          "phase_deg": 248.51
+        },
+        {
+          "magnitude": 227,
+          "phase_deg": 179.18
+        }
+      ]
+    }
+  ]
+}

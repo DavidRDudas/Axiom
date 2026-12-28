@@ -1,0 +1,44 @@
+# Shared leg geometry, assembly-local anchors. Y is up, +Z faces forward.
+param width = 1.4m
+param depth = 800mm
+param thickness = 45mm
+param leg_height = 700mm
+param radius = 42mm
+param inset = 95mm
+param shift = 0m
+param x_offset = width/2 - inset
+param z_offset = depth/2 - inset
+
+top = beveled_box(width, thickness, depth, 8mm) | material(1)
+post = cylinder(radius, leg_height, 32) | material(2)
+fl = instance(post)
+fr = instance(post)
+bl = instance(post)
+br = instance(post)
+
+group(table, root, shift, 0, 0)
+part(top, tabletop, table)
+part(fl, leg, table)
+part(fr, leg, table)
+part(bl, leg, table)
+part(br, leg, table)
+tag(fl, front)
+tag(fr, front)
+
+anchor(top, front_left, -x_offset, -thickness/2, z_offset)
+anchor(top, front_right, x_offset, -thickness/2, z_offset)
+anchor(top, back_left, -x_offset, -thickness/2, -z_offset)
+anchor(top, back_right, x_offset, -thickness/2, -z_offset)
+pin(top, 0, leg_height + thickness/2, 0)
+mate(fl, top, top, front_left)
+mate(fr, top, top, front_right)
+mate(bl, top, top, back_left)
+mate(br, top, top, back_right)
+ground(fl)
+ground(fr)
+ground(bl)
+ground(br)
+min_gap(fl, fr, x, 0)
+min_gap(bl, fl, z, 0)
+align(top, right, fr, right, x, inset - radius)
+emit(top,fl,fr,bl,br)

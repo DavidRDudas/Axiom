@@ -1,0 +1,6 @@
+{
+  "start_s": 0,
+  "end_s": 4,
+  "steps": 360,
+  "loads": [{"joint":"Ram","force_n":100}]
+}

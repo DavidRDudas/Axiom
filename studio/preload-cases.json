@@ -1,0 +1,462 @@
+{
+  "cases": [
+    {
+      "label": "A-2-2004 / Steel joint",
+      "request": {
+        "reference_lot": "A-1-2002",
+        "target_lot": "A-2-2004",
+        "assembly": "F1852-1SL 3/4-10 UNC x 3.25 in, A563-DH nut, F436-1 washer",
+        "weeks": [
+          0,
+          2,
+          4,
+          8
+        ],
+        "procedure": "snug_steel",
+        "history": [
+          [
+            0,
+            131.66735981171078
+          ],
+          [
+            2,
+            128.1087825195024
+          ],
+          [
+            4,
+            115.20893983524694
+          ],
+          [
+            8,
+            107.20214092777805
+          ]
+        ]
+      },
+      "observed": [
+        149.46024627275278,
+        142.78791384986204,
+        135.67075926544524,
+        136.56040358849734
+      ],
+      "source": "https://boltcouncil.org/files/FinalReportonTCBoltsPhase1.pdf#page=84"
+    },
+    {
+      "label": "A-2-2004 / Skidmore",
+      "request": {
+        "reference_lot": "A-1-2002",
+        "target_lot": "A-2-2004",
+        "assembly": "F1852-1SL 3/4-10 UNC x 3.25 in, A563-DH nut, F436-1 washer",
+        "weeks": [
+          0,
+          2,
+          4,
+          8
+        ],
+        "procedure": "skidmore",
+        "history": [
+          [
+            0,
+            137.89487007307548
+          ],
+          [
+            2,
+            136.56040358849734
+          ],
+          [
+            4,
+            137.89487007307548
+          ],
+          [
+            8,
+            137.89487007307548
+          ]
+        ]
+      },
+      "observed": [
+        157.91186734174775,
+        154.7981122110654,
+        150.79471275733093,
+        143.67755817291413
+      ],
+      "source": "https://boltcouncil.org/files/FinalReportonTCBoltsPhase1.pdf#page=84"
+    },
+    {
+      "label": "B-2003 / Steel joint",
+      "request": {
+        "assembly": "F1852-1SL 3/4-10 UNC, A563-DH nut, F436-1 washer x 3 in",
+        "reference_lot": "A-1-2002",
+        "target_lot": "B-2003",
+        "procedure": "snug_steel",
+        "weeks": [
+          0,
+          2,
+          4,
+          8
+        ],
+        "history": [
+          [
+            0,
+            131.66735981171078
+          ],
+          [
+            2,
+            128.1087825195024
+          ],
+          [
+            4,
+            115.20893983524694
+          ],
+          [
+            8,
+            107.20214092777805
+          ]
+        ],
+        "other_lots": [
+          {
+            "id": "A-2-2004",
+            "history": [
+              [
+                0,
+                149.46024627275278
+              ],
+              [
+                2,
+                142.78791384986204
+              ],
+              [
+                4,
+                135.67075926544524
+              ],
+              [
+                8,
+                136.56040358849734
+              ]
+            ]
+          }
+        ]
+      },
+      "observed": [
+        146.34649114207042,
+        137.00522575002338,
+        135.2259371039192,
+        133.00182629628893
+      ],
+      "source": "https://boltcouncil.org/files/FinalReportonTCBoltsPhase1.pdf#page=90"
+    },
+    {
+      "label": "B-2003 / Skidmore",
+      "request": {
+        "assembly": "F1852-1SL 3/4-10 UNC, A563-DH nut, F436-1 washer x 3 in",
+        "reference_lot": "A-1-2002",
+        "target_lot": "B-2003",
+        "procedure": "skidmore",
+        "weeks": [
+          0,
+          2,
+          4,
+          8
+        ],
+        "history": [
+          [
+            0,
+            137.89487007307548
+          ],
+          [
+            2,
+            136.56040358849734
+          ],
+          [
+            4,
+            137.89487007307548
+          ],
+          [
+            8,
+            137.89487007307548
+          ]
+        ],
+        "other_lots": [
+          {
+            "id": "A-2-2004",
+            "history": [
+              [
+                0,
+                157.91186734174775
+              ],
+              [
+                2,
+                154.7981122110654
+              ],
+              [
+                4,
+                150.79471275733093
+              ],
+              [
+                8,
+                143.67755817291413
+              ]
+            ]
+          }
+        ]
+      },
+      "observed": [
+        166.80831057226874,
+        154.35329004953934,
+        154.35329004953934,
+        154.35329004953934
+      ],
+      "source": "https://boltcouncil.org/files/FinalReportonTCBoltsPhase1.pdf#page=90"
+    },
+    {
+      "label": "C-2004 / Steel joint",
+      "request": {
+        "assembly": "F1852-1SL 3/4-10 UNC, A563-DH nut, F436-1 washer x 2.75 in",
+        "reference_lot": "A-1-2002",
+        "target_lot": "C-2004",
+        "procedure": "snug_steel",
+        "weeks": [
+          0,
+          2,
+          4,
+          8
+        ],
+        "history": [
+          [
+            0,
+            131.66735981171078
+          ],
+          [
+            2,
+            128.1087825195024
+          ],
+          [
+            4,
+            115.20893983524694
+          ],
+          [
+            8,
+            107.20214092777805
+          ]
+        ],
+        "other_lots": [
+          {
+            "id": "A-2-2004",
+            "history": [
+              [
+                0,
+                149.46024627275278
+              ],
+              [
+                2,
+                142.78791384986204
+              ],
+              [
+                4,
+                135.67075926544524
+              ],
+              [
+                8,
+                136.56040358849734
+              ]
+            ]
+          }
+        ]
+      },
+      "observed": [
+        149.01542411122674,
+        138.78451439612758,
+        136.56040358849734,
+        144.12238033444018
+      ],
+      "source": "https://boltcouncil.org/files/FinalReportonTCBoltsPhase1.pdf#page=90"
+    },
+    {
+      "label": "C-2004 / Skidmore",
+      "request": {
+        "assembly": "F1852-1SL 3/4-10 UNC, A563-DH nut, F436-1 washer x 2.75 in",
+        "reference_lot": "A-1-2002",
+        "target_lot": "C-2004",
+        "procedure": "skidmore",
+        "weeks": [
+          0,
+          2,
+          4,
+          8
+        ],
+        "history": [
+          [
+            0,
+            137.89487007307548
+          ],
+          [
+            2,
+            136.56040358849734
+          ],
+          [
+            4,
+            137.89487007307548
+          ],
+          [
+            8,
+            137.89487007307548
+          ]
+        ],
+        "other_lots": [
+          {
+            "id": "A-2-2004",
+            "history": [
+              [
+                0,
+                157.91186734174775
+              ],
+              [
+                2,
+                154.7981122110654
+              ],
+              [
+                4,
+                150.79471275733093
+              ],
+              [
+                8,
+                143.67755817291413
+              ]
+            ]
+          }
+        ]
+      },
+      "observed": [
+        163.24973328006035,
+        165.02902192616455,
+        153.46364572648724,
+        162.36008895700823
+      ],
+      "source": "https://boltcouncil.org/files/FinalReportonTCBoltsPhase1.pdf#page=90"
+    },
+    {
+      "label": "D-2004 / Steel joint",
+      "request": {
+        "assembly": "F1852-1SL 3/4-10 UNC, A563-DH nut, F436-1 washer x 2.75 in",
+        "reference_lot": "A-1-2002",
+        "target_lot": "D-2004",
+        "procedure": "snug_steel",
+        "weeks": [
+          0,
+          2,
+          4,
+          8
+        ],
+        "history": [
+          [
+            0,
+            131.66735981171078
+          ],
+          [
+            2,
+            128.1087825195024
+          ],
+          [
+            4,
+            115.20893983524694
+          ],
+          [
+            8,
+            107.20214092777805
+          ]
+        ],
+        "other_lots": [
+          {
+            "id": "A-2-2004",
+            "history": [
+              [
+                0,
+                149.46024627275278
+              ],
+              [
+                2,
+                142.78791384986204
+              ],
+              [
+                4,
+                135.67075926544524
+              ],
+              [
+                8,
+                136.56040358849734
+              ]
+            ]
+          }
+        ]
+      },
+      "observed": [
+        145.45684681901835,
+        137.00522575002338,
+        156.5774008571696,
+        135.67075926544524
+      ],
+      "source": "https://boltcouncil.org/files/FinalReportonTCBoltsPhase1.pdf#page=90"
+    },
+    {
+      "label": "D-2004 / Skidmore",
+      "request": {
+        "assembly": "F1852-1SL 3/4-10 UNC, A563-DH nut, F436-1 washer x 2.75 in",
+        "reference_lot": "A-1-2002",
+        "target_lot": "D-2004",
+        "procedure": "skidmore",
+        "weeks": [
+          0,
+          2,
+          4,
+          8
+        ],
+        "history": [
+          [
+            0,
+            137.89487007307548
+          ],
+          [
+            2,
+            136.56040358849734
+          ],
+          [
+            4,
+            137.89487007307548
+          ],
+          [
+            8,
+            137.89487007307548
+          ]
+        ],
+        "other_lots": [
+          {
+            "id": "A-2-2004",
+            "history": [
+              [
+                0,
+                157.91186734174775
+              ],
+              [
+                2,
+                154.7981122110654
+              ],
+              [
+                4,
+                150.79471275733093
+              ],
+              [
+                8,
+                143.67755817291413
+              ]
+            ]
+          }
+        ]
+      },
+      "observed": [
+        157.46704518022167,
+        160.58080031090404,
+        161.91526679548218,
+        144.12238033444018
+      ],
+      "source": "https://boltcouncil.org/files/FinalReportonTCBoltsPhase1.pdf#page=90"
+    }
+  ]
+}

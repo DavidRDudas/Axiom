@@ -1,0 +1,17 @@
+# Roadmap
+
+## In the alpha
+
+The public preview includes the parametric modeler, assembly solver, CPU renderer, interactive GPU preview, local MCP server, hybrid geometry, game-asset export, procedural worlds, motion experiments and a Windows editor. The [examples](examples/) exercise individual capabilities. The CLI and language are still evolving.
+
+## Priorities for the next release
+
+- Reproduce the build and core workflows on clean Windows, macOS and Linux machines, with separate adapter reports for GPU features.
+- Collect minimal examples of failed or slow Boolean operations. Add a regression for each fix.
+- Improve the first modeling session in Studio and make solver diagnostics easier to act on.
+- Test agent edits with real projects and document compatibility changes.
+- Measure how frequently exported meshes retain their intended dimensions and relationships in downstream tools.
+
+## Experimental work
+
+Inverse modeling can reconstruct a restricted class of measured features. Further work needs unseen objects and independent camera views. Mechanical prediction needs separate physical assemblies, known loads, repeatable mounting records and controller conditions. See [measurements](BENCHMARKS.md) before interpreting those estimates.

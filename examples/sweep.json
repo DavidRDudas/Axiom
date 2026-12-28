@@ -1,0 +1,438 @@
+{
+  "drive_unit": "grams_at_fixed_radius",
+  "sensor_unit": "native",
+  "reference_probe": null,
+  "law": "cubic",
+  "bands": [
+    {
+      "condition": "healthy",
+      "rpm": 1080,
+      "tolerance_rpm": 108.0,
+      "trials": [
+        {
+          "weights": [
+            {
+              "magnitude": 6.0,
+              "phase_deg": 0.0
+            },
+            {
+              "magnitude": 0.0,
+              "phase_deg": 0.0
+            }
+          ],
+          "measurement": {
+            "rpm": 1082.6718209322446,
+            "readings": [
+              {
+                "value": {
+                  "magnitude": 0.017047008815277123,
+                  "phase_deg": -18.25128173270935
+                },
+                "radius": 0.005281401377961604
+              },
+              {
+                "value": {
+                  "magnitude": 0.01595439693634729,
+                  "phase_deg": 38.391302352826166
+                },
+                "radius": 0.0014186629216053368
+              }
+            ]
+          }
+        },
+        {
+          "weights": [
+            {
+              "magnitude": 35.0,
+              "phase_deg": 0.0
+            },
+            {
+              "magnitude": 0.0,
+              "phase_deg": 0.0
+            }
+          ],
+          "measurement": {
+            "rpm": 1084.0747684840694,
+            "readings": [
+              {
+                "value": {
+                  "magnitude": 0.32236684385647735,
+                  "phase_deg": -99.53601732088696
+                },
+                "radius": 0.006084663252830906
+              },
+              {
+                "value": {
+                  "magnitude": 0.011752628140741359,
+                  "phase_deg": 31.791313303516034
+                },
+                "radius": 0.005717204224366331
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "rpm": 1084.969532362641,
+        "readings": [
+          {
+            "value": {
+              "magnitude": 0.01968878884917773,
+              "phase_deg": 67.56059288027018
+            },
+            "radius": 0.0024595261304379084
+          },
+          {
+            "value": {
+              "magnitude": 0.005527858269884835,
+              "phase_deg": 42.62820907039884
+            },
+            "radius": 0.003078111050470507
+          }
+        ]
+      }
+    },
+    {
+      "condition": "healthy",
+      "rpm": 2280,
+      "tolerance_rpm": 228.0,
+      "trials": [
+        {
+          "weights": [
+            {
+              "magnitude": 6.0,
+              "phase_deg": 0.0
+            },
+            {
+              "magnitude": 0.0,
+              "phase_deg": 0.0
+            }
+          ],
+          "measurement": {
+            "rpm": 2213.5175530085467,
+            "readings": [
+              {
+                "value": {
+                  "magnitude": 0.2164424669351913,
+                  "phase_deg": 88.76315788064113
+                },
+                "radius": 0.0018079862046419181
+              },
+              {
+                "value": {
+                  "magnitude": 0.0059847948948165705,
+                  "phase_deg": 32.75305335362558
+                },
+                "radius": 0.0017105462701396778
+              }
+            ]
+          }
+        },
+        {
+          "weights": [
+            {
+              "magnitude": 35.0,
+              "phase_deg": 0.0
+            },
+            {
+              "magnitude": 0.0,
+              "phase_deg": 0.0
+            }
+          ],
+          "measurement": {
+            "rpm": 2254.109887900245,
+            "readings": [
+              {
+                "value": {
+                  "magnitude": 1.9283823923130712,
+                  "phase_deg": 131.92290896466588
+                },
+                "radius": 0.0064230031233215865
+              },
+              {
+                "value": {
+                  "magnitude": 0.03290803462451823,
+                  "phase_deg": 62.44695581840315
+                },
+                "radius": 0.0030656619984640783
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "rpm": 2246.9304736340673,
+        "readings": [
+          {
+            "value": {
+              "magnitude": 0.12596372646887644,
+              "phase_deg": 32.880329647344006
+            },
+            "radius": 0.0019599368006847765
+          },
+          {
+            "value": {
+              "magnitude": 0.003040181101009396,
+              "phase_deg": 30.668271141164368
+            },
+            "radius": 0.00229387332025125
+          }
+        ]
+      }
+    },
+    {
+      "condition": "underhang/ball_fault",
+      "rpm": 1080,
+      "tolerance_rpm": 108.0,
+      "trials": [
+        {
+          "weights": [
+            {
+              "magnitude": 6.0,
+              "phase_deg": 0.0
+            },
+            {
+              "magnitude": 0.0,
+              "phase_deg": 0.0
+            }
+          ],
+          "measurement": {
+            "rpm": 1078.0963980804179,
+            "readings": [
+              {
+                "value": {
+                  "magnitude": 0.0367121156651746,
+                  "phase_deg": -60.63305523455646
+                },
+                "radius": 0.003421154295458126
+              },
+              {
+                "value": {
+                  "magnitude": 0.05608008430338453,
+                  "phase_deg": -0.6323080072581896
+                },
+                "radius": 0.008879616617299406
+              }
+            ]
+          }
+        },
+        {
+          "weights": [
+            {
+              "magnitude": 35.0,
+              "phase_deg": 0.0
+            },
+            {
+              "magnitude": 0.0,
+              "phase_deg": 0.0
+            }
+          ],
+          "measurement": {
+            "rpm": 1020.9586194360326,
+            "readings": [
+              {
+                "value": {
+                  "magnitude": 0.1521035055786449,
+                  "phase_deg": -67.21422842536074
+                },
+                "radius": 0.004081071651483845
+              },
+              {
+                "value": {
+                  "magnitude": 0.03131455926271607,
+                  "phase_deg": 18.779255377582032
+                },
+                "radius": 0.008542547195741714
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "rpm": 1095.16643652613,
+        "readings": [
+          {
+            "value": {
+              "magnitude": 0.006069038219440338,
+              "phase_deg": -66.63315197081583
+            },
+            "radius": 0.002583244033664845
+          },
+          {
+            "value": {
+              "magnitude": 0.04530836718221934,
+              "phase_deg": 51.60150439961538
+            },
+            "radius": 0.003567653044186486
+          }
+        ]
+      }
+    },
+    {
+      "condition": "underhang/ball_fault",
+      "rpm": 2280,
+      "tolerance_rpm": 228.0,
+      "trials": [
+        {
+          "weights": [
+            {
+              "magnitude": 6.0,
+              "phase_deg": 0.0
+            },
+            {
+              "magnitude": 0.0,
+              "phase_deg": 0.0
+            }
+          ],
+          "measurement": {
+            "rpm": 2272.4288482058123,
+            "readings": [
+              {
+                "value": {
+                  "magnitude": 0.14759851371478178,
+                  "phase_deg": 78.17954196272926
+                },
+                "radius": 0.0024782173970233808
+              },
+              {
+                "value": {
+                  "magnitude": 0.04614298541954787,
+                  "phase_deg": 0.9134133104627437
+                },
+                "radius": 0.0038401189390188588
+              }
+            ]
+          }
+        },
+        {
+          "weights": [
+            {
+              "magnitude": 35.0,
+              "phase_deg": 0.0
+            },
+            {
+              "magnitude": 0.0,
+              "phase_deg": 0.0
+            }
+          ],
+          "measurement": {
+            "rpm": 2219.406014085164,
+            "readings": [
+              {
+                "value": {
+                  "magnitude": 1.6306842984987497,
+                  "phase_deg": 147.6855001939972
+                },
+                "radius": 0.025312032201580476
+              },
+              {
+                "value": {
+                  "magnitude": 0.16988368658307337,
+                  "phase_deg": 173.29051333955354
+                },
+                "radius": 0.00432821381049317
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "rpm": 2213.6573862077303,
+        "readings": [
+          {
+            "value": {
+              "magnitude": 0.15050308353958458,
+              "phase_deg": 35.5569184790582
+            },
+            "radius": 0.002134607229292351
+          },
+          {
+            "value": {
+              "magnitude": 0.008587070103668501,
+              "phase_deg": 33.85259104590453
+            },
+            "radius": 0.0018680846115513038
+          }
+        ]
+      }
+    }
+  ],
+  "targets": [
+    {
+      "id": "healthy-18",
+      "condition": "healthy",
+      "rpm": 1065.7984253633363,
+      "weights": [
+        {
+          "magnitude": 20.0,
+          "phase_deg": 0.0
+        },
+        {
+          "magnitude": 0.0,
+          "phase_deg": 0.0
+        }
+      ],
+      "weight_radius": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "healthy-38",
+      "condition": "healthy",
+      "rpm": 2216.4905638758746,
+      "weights": [
+        {
+          "magnitude": 20.0,
+          "phase_deg": 0.0
+        },
+        {
+          "magnitude": 0.0,
+          "phase_deg": 0.0
+        }
+      ],
+      "weight_radius": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "underhang/ball_fault-18",
+      "condition": "underhang/ball_fault",
+      "rpm": 1075.9491855885726,
+      "weights": [
+        {
+          "magnitude": 20.0,
+          "phase_deg": 0.0
+        },
+        {
+          "magnitude": 0.0,
+          "phase_deg": 0.0
+        }
+      ],
+      "weight_radius": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "underhang/ball_fault-38",
+      "condition": "underhang/ball_fault",
+      "rpm": 2209.242902829462,
+      "weights": [
+        {
+          "magnitude": 20.0,
+          "phase_deg": 0.0
+        },
+        {
+          "magnitude": 0.0,
+          "phase_deg": 0.0
+        }
+      ],
+      "weight_radius": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

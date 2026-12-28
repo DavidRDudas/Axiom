@@ -1,0 +1,24 @@
+{
+  "kind": "journal",
+  "diameter_mm": 25,
+  "rpm": 4500,
+  "load_n": 200,
+  "cells": 64,
+  "bearing": {
+    "length_mm": 18,
+    "radial_clearance_um": 25,
+    "viscosity_mpa_s": 32,
+    "feed": {
+      "angle_deg": 180,
+      "pressure_kpa": 150
+    },
+    "thermal": {
+      "supply_c": 40,
+      "viscosity_decay_per_k": 0.032,
+      "clearance_change_um_k": -0.04,
+      "housing_w_k": 1.5,
+      "flow_l_min": 0.12,
+      "heat_capacity_j_l_k": 1700
+    }
+  }
+}

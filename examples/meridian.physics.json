@@ -1,0 +1,4 @@
+{
+  "name":"Pendulum","gravity":[0,-9.81,0],"hz":240,"steps":480,
+  "bodies":[{"name":"Swing","kind":"hinge","members":["stem","bob","inset","gem"],"pivot_part":"hinge","axis":[0,0,1],"mass_kg":0.12,"initial":0.1,"velocity":0}]
+}

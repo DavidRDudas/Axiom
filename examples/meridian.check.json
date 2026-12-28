@@ -1,0 +1,58 @@
+{
+  "start_s": 0,
+  "end_s": 12,
+  "steps": 288,
+  "max_depth": 6,
+  "groups": [
+    {
+      "left": [
+        "wheel",
+        "pinion"
+      ],
+      "right": [
+        "case",
+        "flange",
+        "stem",
+        "bob"
+      ],
+      "minimum_m": 0.001
+    },
+    {
+      "left": [
+        "hour",
+        "hourinlay"
+      ],
+      "right": [
+        "minute",
+        "minuteinlay",
+        "second",
+        "counter"
+      ],
+      "minimum_m": 0.00075
+    },
+    {
+      "left": [
+        "minute",
+        "minuteinlay"
+      ],
+      "right": [
+        "second",
+        "counter"
+      ],
+      "minimum_m": 0.00075
+    },
+    {
+      "left": [
+        "bob"
+      ],
+      "right": [
+        "cap",
+        "left__post",
+        "right__post",
+        "big__pin",
+        "small__pin"
+      ],
+      "minimum_m": 0.0005
+    }
+  ]
+}

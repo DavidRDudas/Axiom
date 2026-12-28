@@ -1,0 +1,2 @@
+# One side of a downward extension will be unobserved.
+p = box(106mm,92mm,78mm) | translate(0,46mm,0)

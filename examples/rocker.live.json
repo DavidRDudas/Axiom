@@ -1,0 +1,11 @@
+{
+  "name": "Rocker",
+  "tracks": [
+    {"name":"Crank","pivot_part":"sw","members":["input__link","nw"],"axis":[0,0,1],"keys":[[0,0],[4,360]]},
+    {"name":"Coupler","pivot_part":"nw","members":["bar__link"],"parent":"Crank","axis":[0,0,1]},
+    {"name":"Follower","pivot_part":"se","members":["output__link","ne"],"axis":[0,0,1]}
+  ],
+  "linkages": [
+    {"input":"Crank","coupler":"Coupler","output":"Follower","pin":"ne"}
+  ]
+}

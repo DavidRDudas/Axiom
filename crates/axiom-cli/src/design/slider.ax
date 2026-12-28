@@ -1,0 +1,66 @@
+# Axiom direct drive. All joint dimensions are centre distances.
+# Re-run design after changing the brief. The sizing report applies only to the generated dimensions.
+param drive = 115deg
+param crank = @crank@mm
+param rodLength = @rod@mm
+param offset = @offset@mm
+param railTravel = @stroke@mm
+param railCenter = @center@mm
+barAngle = slider_rod(crank,rodLength,offset,drive,1)
+slide = slider_position(crank,rodLength,offset,drive,1)
+finish(2,0.022,0.047,0.088,0.29,0.45)
+finish(3,0.019,0.32,0.30,0.22,0.40)
+finish(4,0.93,0.126,0.028,0.22,0.3)
+finish(5,0.88,0.51,0.18,0.25,0.88)
+finish(7,0.39,0.036,0.078,0.24,0.38)
+finish(9,0.18,0.26,0.36,0.27,0.74)
+drill = cylinder(5mm,12mm,24)
+assembly(arm,pitch,layer,paint)
+r = pitch/2
+stock = bevel(6mm,0.8mm,
+    r,-10mm, r+5mm,-8.66025mm, r+8.66025mm,-5mm, r+10mm,0,
+    r+8.66025mm,5mm, r+5mm,8.66025mm, r,10mm,
+    -r,10mm, -r-5mm,8.66025mm, -r-8.66025mm,5mm, -r-10mm,0,
+    -r-8.66025mm,-5mm, -r-5mm,-8.66025mm, -r,-10mm) | translate(0,-3mm,0)
+link = difference(stock,translate(drill,-r,0,0),translate(drill,r,0,0))
+    | rotate(90deg,0,0) | material(paint)
+anchor(link,heel,-r,0,layer)
+anchor(link,toe,r,0,layer)
+end()
+place(arm,input,root,0,0,0,crank,0,4)
+place(arm,rod,root,0,0,0,rodLength,-12mm,3)
+
+# Stationary backplate and slide guide. The bearing and rail are ideal constraints.
+through = rotate(drill,90deg,0,0)
+farEdge = railCenter+railTravel/2+36mm
+bedCenter = (farEdge-20mm)/2
+bed = difference(beveled_box(farEdge+20mm,42mm,6mm,1.6mm),translate(through,-bedCenter,0,0)) | material(2)
+orient(bed,0,0,0)
+pin(bed,bedCenter,0,-12mm)
+anchor(bed,bearing,-bedCenter,0,12mm)
+guide = difference(beveled_box(railTravel+72mm,55mm,6mm,1.6mm),box(railTravel+52mm,34mm,12mm)) | material(9)
+orient(guide,0,0,0)
+pin(guide,railCenter,offset,0)
+carriage = difference(beveled_box(42mm,29mm,6mm,1.2mm),through) | material(7)
+anchor(carriage,seat,0,0,0)
+orient(carriage,0,0,0)
+pin(carriage,slide,offset,0)
+hinge(input__link,heel,bed,bearing,z,drive)
+hinge(rod__link,heel,input__link,toe,z,barAngle-drive)
+hinge(rod__link,toe,carriage,seat,z,barAngle)
+
+rivet = revolve(24,0,-12mm,6mm,-12mm,7mm,-11mm,7mm,-10mm,4mm,-10mm,
+    4mm,10mm,7mm,10mm,7mm,11mm,6mm,12mm,0,12mm) | rotate(90deg,0,0) | material(5)
+shaft = instance(rivet)
+wrist = instance(rivet)
+tip = instance(rivet)
+anchor(shaft,seat,0,0,6mm)
+anchor(wrist,seat,0,0,-6mm)
+anchor(tip,seat,0,0,-6mm)
+mate(shaft,seat,bed,bearing)
+mate(wrist,seat,input__link,toe)
+mate(tip,seat,carriage,seat)
+orient(shaft,0,0,0)
+orient(wrist,0,0,0)
+orient(tip,0,0,0)
+

@@ -1,0 +1,5 @@
+{
+  "source": "https://zenodo.org/records/18504955/files/AAM_Cantilever_Frequency_NonUniform.pdf?download=1#page=7",
+  "quantity": "Table 1, measured f_m, loaded positions only. First column converted from cm to mm.",
+  "station_mm_and_hz": [[30,57.42],[40,57.34],[50,57.20],[60,57.07],[70,56.93],[80,56.66],[90,56.27],[100,55.86],[110,55.34],[120,54.83],[130,54.23],[138,53.71]]
+}

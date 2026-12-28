@@ -1,0 +1,5 @@
+# Spinning solid balls in free fall under weak gravity.
+finish(1,0.05,0.24,0.28,0.23,0.45)
+finish(2,0.84,0.18,0.032,0.23,0.32)
+a = sphere(50mm,32,16) | translate(-180mm,200mm,0) | material(1)
+b = sphere(50mm,32,16) | translate(180mm,200mm,0) | material(2)

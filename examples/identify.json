@@ -1,0 +1,199 @@
+{
+  "response": {
+    "machine": {
+      "length_mm": 244,
+      "diameter_mm": 14,
+      "modulus_mpa": 210000,
+      "density_kg_m3": 7850,
+      "bearings": [
+        {
+          "at_mm": 12,
+          "stiffness_n_mm": 20000,
+          "tilt_nm_rad": 0,
+          "contact": null,
+          "housing_kg": 0.34
+        },
+        {
+          "at_mm": 172,
+          "stiffness_n_mm": 20000,
+          "tilt_nm_rad": 0,
+          "contact": null,
+          "housing_kg": 0.34
+        }
+      ],
+      "disks": [
+        {
+          "at_mm": 232,
+          "mass_kg": 1.0880161598249347,
+          "outer_mm": 100,
+          "thickness_mm": 18,
+          "radial_n": 425
+        }
+      ],
+      "inertia": "spinning",
+      "speeds_rpm": [],
+      "ceiling_rpm": 120000,
+      "elements": 12,
+      "drive_n_mm": 200
+    },
+    "unbalance": [
+      {
+        "g_mm": 18,
+        "phase_deg": 0
+      }
+    ],
+    "mounts": [
+      {
+        "viscous_ns_m": 35,
+        "branch": {
+          "rate_n_mm": 2000,
+          "time_s": 0.001
+        }
+      },
+      {
+        "viscous_ns_m": 35,
+        "branch": {
+          "rate_n_mm": 2000,
+          "time_s": 0.001
+        }
+      }
+    ],
+    "motor": {
+      "mass_kg": 0.7,
+      "mount_n_mm": 1500,
+      "mount_ns_m": 32,
+      "link_ns_m": 6
+    },
+    "shaft_loss_s": 0.000001,
+    "probes": [
+      {
+        "axis": "radial",
+        "location": {
+          "kind": "shaft",
+          "at_mm": 232
+        }
+      },
+      {
+        "axis": "radial",
+        "location": {
+          "kind": "housing",
+          "index": 1
+        }
+      },
+      {
+        "axis": "radial",
+        "location": {
+          "kind": "motor"
+        }
+      }
+    ],
+    "sweep": {
+      "from_rpm": 4000,
+      "to_rpm": 24000,
+      "samples": 11
+    }
+  },
+  "variables": [
+    {
+      "parameter": "motor_rate",
+      "lower": 0.8,
+      "upper": 1.25
+    },
+    {
+      "parameter": "support_loss",
+      "lower": 0.5,
+      "upper": 2
+    }
+  ],
+  "observations": [
+    {
+      "rpm": 4000,
+      "peak_to_peak_um": [
+        5.5477865,
+        0.499980926,
+        0.0182896233
+      ]
+    },
+    {
+      "rpm": 6000,
+      "peak_to_peak_um": [
+        15.2364485,
+        1.39045625,
+        0.0554313921
+      ]
+    },
+    {
+      "rpm": 8000,
+      "peak_to_peak_um": [
+        39.3332658,
+        3.66726801,
+        0.165353659
+      ]
+    },
+    {
+      "rpm": 10000,
+      "peak_to_peak_um": [
+        148.458595,
+        14.267707,
+        0.771477772
+      ]
+    },
+    {
+      "rpm": 12000,
+      "peak_to_peak_um": [
+        285.541101,
+        28.506415,
+        2.06895326
+      ]
+    },
+    {
+      "rpm": 14000,
+      "peak_to_peak_um": [
+        102.795033,
+        10.7262597,
+        1.3911111
+      ]
+    },
+    {
+      "rpm": 16000,
+      "peak_to_peak_um": [
+        72.2957666,
+        7.92372762,
+        6.7264775
+      ]
+    },
+    {
+      "rpm": 18000,
+      "peak_to_peak_um": [
+        59.8672407,
+        6.91431028,
+        0.658195927
+      ]
+    },
+    {
+      "rpm": 20000,
+      "peak_to_peak_um": [
+        53.1562617,
+        6.4827136,
+        0.275578596
+      ]
+    },
+    {
+      "rpm": 22000,
+      "peak_to_peak_um": [
+        48.9643232,
+        6.31416489,
+        0.157058865
+      ]
+    },
+    {
+      "rpm": 24000,
+      "peak_to_peak_um": [
+        46.0940544,
+        6.28931962,
+        0.102250012
+      ]
+    }
+  ],
+  "budget": 120
+}

@@ -1,0 +1,92 @@
+{
+  "rpm": 8840,
+  "unit": "g_mm",
+  "signal": "millivolts_rms",
+  "errors": {
+    "amplitude": 0.5,
+    "phase_deg": 0.5
+  },
+  "weight_error": 0,
+  "angle_error_deg": 0,
+  "runs": [
+    {
+      "weights": [
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          91,
+          111
+        ],
+        [
+          88,
+          -72
+        ],
+        [
+          64,
+          -77
+        ],
+        [
+          84,
+          113
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 60,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          86,
+          112
+        ],
+        [
+          96,
+          -70
+        ],
+        [
+          64,
+          -75
+        ],
+        [
+          76,
+          114
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 60,
+          "phase_deg": 180
+        }
+      ],
+      "readings": [
+        [
+          99,
+          111
+        ],
+        [
+          92,
+          -75
+        ],
+        [
+          65,
+          -80
+        ],
+        [
+          92,
+          112
+        ]
+      ]
+    }
+  ],
+  "target": null
+}

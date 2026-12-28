@@ -1,0 +1,95 @@
+# Atelier · two independently adjustable task lights. +Y up, +Z toward viewer.
+param reach = 265mm
+param elbow = -96deg
+param separation = 605mm
+param power = 6
+# teal enamel, persimmon, brushed brass, rubber, warm diffuser, powder coat
+finish(3, 0.018,0.172,0.177, 0.27,0.24)
+finish(4, 0.69,0.104,0.036, 0.31,0.16)
+finish(5, 0.82,0.485,0.172, 0.27,0.93)
+finish(6, 0.014,0.019,0.025, 0.51,0.22)
+finish(7, 1,0.73,0.40, 0.38,0,power)
+finish(8, 0.74,0.67,0.55, 0.35,0.08)
+
+# Shared hardware is defined once in the surrounding program.
+axle = cylinder(16mm,42mm,48) | rotate(90deg,0,0) | material(6)
+cap = cylinder(12mm,4mm,48) | rotate(90deg,0,0) | material(5)
+bolt = cylinder(5mm,2mm,8) | rotate(90deg,0,0) | material(6)
+foot = cylinder(94mm,6mm,72) | material(6)
+ring = cylinder(96mm,3mm,72) | material(5)
+trim = torus(94mm,2.5mm,80,12) | material(5)
+lens = cylinder(87mm,3mm,72) | material(7)
+hood = revolve(80,94mm,-146mm,95mm,-144mm,94mm,-140mm,
+    55mm,-71mm,49mm,-62mm,42mm,-56mm,31mm,-51mm,
+    24mm,-49mm,24mm,-31mm,21mm,-28mm,0.5mm,-28mm,
+    0.5mm,-53mm,27mm,-54mm,39mm,-59mm,48mm,-67mm,91mm,-146mm)
+
+assembly(task_light,paint,lean,bend,span,aim)
+pad = instance(foot)
+band = instance(ring)
+plinth = revolve(72, 0,9mm, 96mm,9mm, 96mm,15mm, 95mm,19mm, 92mm,22mm,
+    84mm,25mm, 53mm,29mm, 21mm,32mm,0,32mm) | material(paint)
+socket = cylinder(19mm,20mm,48) | material(5)
+hub = instance(axle)
+part(plinth,base,root)
+part(hub,pivot,root)
+pin(pad,0,3mm,0)
+pin(band,0,7.5mm,0)
+pin(plinth,0,0,0)
+pin(socket,0,42mm,0)
+orient(hub,0,0,0)
+pin(hub,0,67mm,0)
+switch_base = cylinder(10mm,5mm,32) | material(6)
+button = cylinder(7mm,7mm,32) | material(5)
+pin(switch_base,0,29mm,56mm)
+pin(button,0,35mm,56mm)
+
+# The upper and lower arms meet at the elbow. Angles are relative.
+lower = beveled_box(18mm,240mm,10mm,2mm) | material(paint)
+part(lower,arm,root)
+hinge(lower,bottom,hub,origin,z,lean)
+strut = beveled_box(6mm,240mm,8mm,1mm) | material(5)
+anchor(lower,offset,-16mm,0,0)
+hinge(strut,center,lower,offset,z,0deg)
+joint = instance(axle)
+mate(joint,origin,lower,top)
+upper = beveled_box(19mm,span,13mm,2mm) | material(paint)
+part(upper,arm,root)
+hinge(upper,bottom,lower,top,z,bend)
+tip = instance(axle)
+mate(tip,origin,upper,top)
+
+# The shade, lens and rim follow the head's local frame.
+head = instance(hood) | material(paint)
+part(head,shade,root)
+hinge(head,origin,upper,top,z,aim-lean-bend)
+neck = cylinder(13mm,28mm,48) | material(5)
+anchor(head,collar,0,-20mm,0)
+hinge(neck,origin,head,collar,z,0deg)
+rim = instance(trim)
+anchor(head,lip,0,-144mm,0)
+hinge(rim,origin,head,lip,z,0deg)
+diffuser = instance(lens)
+anchor(head,light,0,-138mm,0)
+hinge(diffuser,origin,head,light,z,0deg)
+
+c1 = instance(cap)
+c2 = instance(cap)
+c3 = instance(cap)
+mate(c1,center,hub,front,0,0,2mm)
+mate(c2,center,joint,front,0,0,2mm)
+mate(c3,center,tip,front,0,0,2mm)
+b1 = instance(bolt)
+b2 = instance(bolt)
+b3 = instance(bolt)
+mate(b1,center,c1,front,0,0,1mm)
+mate(b2,center,c2,front,0,0,1mm)
+mate(b3,center,c3,front,0,0,1mm)
+clearance(head,plinth,35mm)
+end()
+
+place(task_light,sea,root,-separation/2,0,25mm,3,28deg,elbow,reach,22deg)
+place(task_light,ember,root,separation/2,0,-40mm,4,-37deg,118deg,reach*0.90,-28deg)
+orient(sea,0,-24deg,0)
+orient(ember,0,28deg,0)
+clearance(sea__head,ember__head,25mm)

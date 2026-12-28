@@ -1,0 +1,2547 @@
+{
+  "reference_source": "https://amsdottorato.unibo.it/id/eprint/10129/1/Luca_Paiardini_Tesi_Dottorato.pdf#page=65",
+  "cases": [
+    {
+      "label": "C45-Ni   /   6",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.024,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.013,
+            "bore_max_mm": 20.013,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 0.68,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 1.856
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 3700
+    },
+    {
+      "label": "C45-Ni   /   7",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.023,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.011,
+            "bore_max_mm": 20.011,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 0.64,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 2.624
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 4800
+    },
+    {
+      "label": "C45-Ni   /   8",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.024,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.011,
+            "bore_max_mm": 20.011,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 1.57,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 3.104
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 5100
+    },
+    {
+      "label": "C45-Ni   /   9",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.023,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.01,
+            "bore_max_mm": 20.01,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 1.79,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 3.296
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 4800
+    },
+    {
+      "label": "C45-Ni   /   10",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.026,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.013,
+            "bore_max_mm": 20.013,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 0.69,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 1.744
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 5600
+    },
+    {
+      "label": "QSn7   /   BR40",
+      "source": "https://doi.org/10.3390/app16041843",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 49,
+            "inner_mm": 44,
+            "outer_mm": 74,
+            "length_mm": 34,
+            "bore_min_mm": 48.96,
+            "bore_max_mm": 48.96,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 129000,
+              "poisson": 0.27,
+              "yield_mpa": 620
+            },
+            "hub": {
+              "modulus_mpa": 209000,
+              "poisson": 0.29
+            },
+            "initial_ra_um": 0,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              }
+            ]
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 16520
+    },
+    {
+      "label": "QSn7   /   BR50",
+      "source": "https://doi.org/10.3390/app16041843",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 49,
+            "inner_mm": 44,
+            "outer_mm": 74,
+            "length_mm": 34,
+            "bore_min_mm": 48.95,
+            "bore_max_mm": 48.95,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 129000,
+              "poisson": 0.27,
+              "yield_mpa": 620
+            },
+            "hub": {
+              "modulus_mpa": 209000,
+              "poisson": 0.29
+            },
+            "initial_ra_um": 0,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              }
+            ]
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 20750
+    },
+    {
+      "label": "C45-bare   /   1",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.022,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.012,
+            "bore_max_mm": 20.012,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 1.01,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 2.016
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 2700
+    },
+    {
+      "label": "C45-bare   /   2",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.024,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.012,
+            "bore_max_mm": 20.012,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 0.38,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 0.976
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 4000
+    },
+    {
+      "label": "C45-bare   /   3",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.026,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.012,
+            "bore_max_mm": 20.012,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 0.93,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 2.048
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 4700
+    },
+    {
+      "label": "C45-bare   /   4",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.028,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.012,
+            "bore_max_mm": 20.012,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 0.65,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 1.648
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 5300
+    },
+    {
+      "label": "C45-bare   /   5",
+      "source": "https://doi.org/10.3390/met13020247",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "fit": {
+            "method": "press",
+            "diameter_mm": 20.029,
+            "inner_mm": 0,
+            "outer_mm": 30,
+            "length_mm": 15,
+            "bore_min_mm": 20.009,
+            "bore_max_mm": 20.009,
+            "taper_um": 0,
+            "shaft": {
+              "modulus_mpa": 210000,
+              "poisson": 0.3,
+              "yield_mpa": 360
+            },
+            "hub": {
+              "modulus_mpa": 112000,
+              "poisson": 0.34,
+              "yield_mpa": 240
+            },
+            "initial_ra_um": 0.41,
+            "floor_ra_um": 0,
+            "flatten_mm": 12,
+            "loss_factor": 0,
+            "friction_initial": 0.2,
+            "friction_run_in": 0.2,
+            "run_in_mm": 15,
+            "breakaway_multiplier": 1,
+            "gain_per_log_hour": 0,
+            "relaxation_per_log_hour": 0,
+            "pressure_exponent": 1,
+            "slices": 32,
+            "sectors": 64,
+            "cycles": [
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              },
+              {
+                "dwell_hours": 0
+              }
+            ],
+            "deformation": {
+              "seating_um": 3.104
+            }
+          }
+        },
+        "references": [
+          [
+            109812.6196080415,
+            34660
+          ],
+          [
+            113042.4025376898,
+            41600
+          ],
+          [
+            113042.4025376898,
+            39350
+          ],
+          [
+            113042.4025376898,
+            38250
+          ],
+          [
+            113042.4025376898,
+            32960
+          ],
+          [
+            87204.13910050355,
+            35240
+          ],
+          [
+            90433.92203015185,
+            30560
+          ],
+          [
+            90433.92203015185,
+            38330
+          ],
+          [
+            90433.92203015185,
+            29350
+          ],
+          [
+            90433.92203015185,
+            28910
+          ],
+          [
+            51676.52687437248,
+            20550
+          ],
+          [
+            51676.52687437248,
+            20390
+          ],
+          [
+            51676.52687437248,
+            18490
+          ],
+          [
+            51676.52687437248,
+            21730
+          ],
+          [
+            51676.52687437248,
+            22600
+          ],
+          [
+            25838.26343718624,
+            17450
+          ],
+          [
+            25838.26343718624,
+            9740
+          ],
+          [
+            25838.26343718624,
+            9240
+          ],
+          [
+            25838.26343718624,
+            17450
+          ]
+        ],
+        "reference_weight": 0.5
+      },
+      "observed_n": 6600
+    },
+    {
+      "label": "INIA-500   /   bore-17",
+      "source": "https://doi.org/10.5424/fs/2020291-15829",
+      "endpoint": "split_reaction_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 17,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 456.09,
+      "comparison_n": null
+    },
+    {
+      "label": "INIA-500   /   bore-18",
+      "source": "https://doi.org/10.5424/fs/2020291-15829",
+      "endpoint": "split_reaction_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 18,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 347.21,
+      "comparison_n": null
+    },
+    {
+      "label": "INIA-500   /   bore-18.4",
+      "source": "https://doi.org/10.5424/fs/2020291-15829",
+      "endpoint": "split_reaction_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 18.4,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 293.8,
+      "comparison_n": null
+    },
+    {
+      "label": "INIA-500   /   bore-19",
+      "source": "https://doi.org/10.5424/fs/2020291-15829",
+      "endpoint": "split_reaction_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 19,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 254.9,
+      "comparison_n": null
+    },
+    {
+      "label": "INIA-500   /   bore-20",
+      "source": "https://doi.org/10.5424/fs/2020291-15829",
+      "endpoint": "split_reaction_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 20,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 191.49,
+      "comparison_n": null
+    },
+    {
+      "label": "INIA-500   /   bore-21",
+      "source": "https://doi.org/10.5424/fs/2020291-15829",
+      "endpoint": "split_reaction_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 21,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 154.25,
+      "comparison_n": null
+    },
+    {
+      "label": "INIA-500   /   bore-22",
+      "source": "https://doi.org/10.5424/fs/2020291-15829",
+      "endpoint": "split_reaction_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 22,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": null,
+      "comparison_n": null
+    },
+    {
+      "label": "industrial-closures   /   N-S-bare",
+      "source": "https://doi.org/10.1016/j.fpsl.2021.100680",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 18.5,
+            "length_mm": 44.4,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 715,
+      "comparison_n": 627.2058833198122
+    },
+    {
+      "label": "industrial-closures   /   N-S-coated",
+      "source": "https://doi.org/10.1016/j.fpsl.2021.100680",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 18.5,
+            "length_mm": 44.1,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.1
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 223,
+      "comparison_n": 622.9680057298135
+    },
+    {
+      "label": "industrial-closures   /   AD-S-bare",
+      "source": "https://doi.org/10.1016/j.fpsl.2021.100680",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 23.3,
+            "bore_mm": 18.5,
+            "length_mm": 43.9,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 400,
+      "comparison_n": 600.4472330605585
+    },
+    {
+      "label": "industrial-closures   /   AD-S-coated",
+      "source": "https://doi.org/10.1016/j.fpsl.2021.100680",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 23.4,
+            "bore_mm": 18.5,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.1
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 244,
+      "comparison_n": 604.7073585807225
+    },
+    {
+      "label": "industrial-closures   /   M-S-bare",
+      "source": "https://doi.org/10.1016/j.fpsl.2021.100680",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 23.9,
+            "bore_mm": 18.5,
+            "length_mm": 42.2,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 325,
+      "comparison_n": 593.49132529719
+    },
+    {
+      "label": "industrial-closures   /   M-S-coated",
+      "source": "https://doi.org/10.1016/j.fpsl.2021.100680",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24.8,
+            "bore_mm": 18.5,
+            "length_mm": 43.8,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.1
+          }
+        },
+        "references": [],
+        "reference_weight": 0
+      },
+      "observed_n": 308,
+      "comparison_n": 636.4081318009523
+    },
+    {
+      "label": "Giunchi-2008   /   A   injected",
+      "source": "https://doi.org/10.1016/j.jfoodeng.2008.03.004",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 22,
+            "bore_mm": 17.7,
+            "length_mm": 38,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [
+          [
+            3136.029416599061,
+            715
+          ],
+          [
+            3114.8400286490673,
+            223
+          ],
+          [
+            3002.236165302792,
+            400
+          ],
+          [
+            3023.5367929036124,
+            244
+          ],
+          [
+            2967.4566264859495,
+            325
+          ],
+          [
+            3182.0406590047614,
+            308
+          ]
+        ],
+        "reference_weight": 1
+      },
+      "observed_n": 245,
+      "comparison_n": 489.839982541042,
+      "samples": 20,
+      "material": "injected"
+    },
+    {
+      "label": "Giunchi-2008   /   B   injected",
+      "source": "https://doi.org/10.1016/j.jfoodeng.2008.03.004",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 22,
+            "bore_mm": 17.7,
+            "length_mm": 38,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [
+          [
+            3136.029416599061,
+            715
+          ],
+          [
+            3114.8400286490673,
+            223
+          ],
+          [
+            3002.236165302792,
+            400
+          ],
+          [
+            3023.5367929036124,
+            244
+          ],
+          [
+            2967.4566264859495,
+            325
+          ],
+          [
+            3182.0406590047614,
+            308
+          ]
+        ],
+        "reference_weight": 1
+      },
+      "observed_n": null,
+      "comparison_n": 489.839982541042,
+      "samples": null,
+      "material": "injected"
+    },
+    {
+      "label": "Giunchi-2008   /   C   injected",
+      "source": "https://doi.org/10.1016/j.jfoodeng.2008.03.004",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 21.5,
+            "bore_mm": 17.7,
+            "length_mm": 38,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [
+          [
+            3136.029416599061,
+            715
+          ],
+          [
+            3114.8400286490673,
+            223
+          ],
+          [
+            3002.236165302792,
+            400
+          ],
+          [
+            3023.5367929036124,
+            244
+          ],
+          [
+            2967.4566264859495,
+            325
+          ],
+          [
+            3182.0406590047614,
+            308
+          ]
+        ],
+        "reference_weight": 1
+      },
+      "observed_n": 255,
+      "comparison_n": 476.6614330791535,
+      "samples": 20,
+      "material": "injected"
+    },
+    {
+      "label": "Giunchi-2008   /   D   co-extruded",
+      "source": "https://doi.org/10.1016/j.jfoodeng.2008.03.004",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 22,
+            "bore_mm": 17.7,
+            "length_mm": 37,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [
+          [
+            3136.029416599061,
+            715
+          ],
+          [
+            3114.8400286490673,
+            223
+          ],
+          [
+            3002.236165302792,
+            400
+          ],
+          [
+            3023.5367929036124,
+            244
+          ],
+          [
+            2967.4566264859495,
+            325
+          ],
+          [
+            3182.0406590047614,
+            308
+          ]
+        ],
+        "reference_weight": 1
+      },
+      "observed_n": 196,
+      "comparison_n": 476.9494566846988,
+      "samples": 20,
+      "material": "co-extruded"
+    },
+    {
+      "label": "Giunchi-2008   /   E   co-extruded",
+      "source": "https://doi.org/10.1016/j.jfoodeng.2008.03.004",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 23,
+            "bore_mm": 17.7,
+            "length_mm": 38,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [
+          [
+            3136.029416599061,
+            715
+          ],
+          [
+            3114.8400286490673,
+            223
+          ],
+          [
+            3002.236165302792,
+            400
+          ],
+          [
+            3023.5367929036124,
+            244
+          ],
+          [
+            2967.4566264859495,
+            325
+          ],
+          [
+            3182.0406590047614,
+            308
+          ]
+        ],
+        "reference_weight": 1
+      },
+      "observed_n": 235,
+      "comparison_n": 514.4781402306597,
+      "samples": 20,
+      "material": "co-extruded"
+    },
+    {
+      "label": "Giunchi-2008   /   F   natural",
+      "source": "https://doi.org/10.1016/j.jfoodeng.2008.03.004",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 24,
+            "bore_mm": 17.7,
+            "length_mm": 45,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [
+          [
+            3136.029416599061,
+            715
+          ],
+          [
+            3114.8400286490673,
+            223
+          ],
+          [
+            3002.236165302792,
+            400
+          ],
+          [
+            3023.5367929036124,
+            244
+          ],
+          [
+            2967.4566264859495,
+            325
+          ],
+          [
+            3182.0406590047614,
+            308
+          ]
+        ],
+        "reference_weight": 1
+      },
+      "observed_n": 196,
+      "comparison_n": 625.5696371460676,
+      "samples": 20,
+      "material": "natural"
+    },
+    {
+      "label": "Giunchi-2008   /   G   technical",
+      "source": "https://doi.org/10.1016/j.jfoodeng.2008.03.004",
+      "endpoint": "release_n",
+      "request": {
+        "contact": {
+          "compression": {
+            "free_mm": 23,
+            "bore_mm": 17.7,
+            "length_mm": 44,
+            "curve": [
+              [
+                0,
+                0
+              ],
+              [
+                0.1,
+                1
+              ],
+              [
+                0.25,
+                1.25
+              ],
+              [
+                0.33,
+                1.25
+              ]
+            ],
+            "static_friction": 0.2
+          }
+        },
+        "references": [
+          [
+            3136.029416599061,
+            715
+          ],
+          [
+            3114.8400286490673,
+            223
+          ],
+          [
+            3002.236165302792,
+            400
+          ],
+          [
+            3023.5367929036124,
+            244
+          ],
+          [
+            2967.4566264859495,
+            325
+          ],
+          [
+            3182.0406590047614,
+            308
+          ]
+        ],
+        "reference_weight": 1
+      },
+      "observed_n": 347,
+      "comparison_n": 595.7115307933954,
+      "samples": 20,
+      "text_n": 329,
+      "material": "technical"
+    }
+  ]
+}

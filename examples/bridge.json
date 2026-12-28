@@ -1,0 +1,307 @@
+{
+  "machine_id": "MTI two-mass rotor / conical A",
+  "model": {
+    "kind": "shaft",
+    "response": {
+      "machine": {
+        "length_mm": 1041.4,
+        "diameter_mm": 63.5,
+        "modulus_mpa": 207000,
+        "density_kg_m3": 7850,
+        "bearings": [
+          {
+            "at_mm": 203.2,
+            "stiffness_n_mm": 17512.7,
+            "tilt_nm_rad": 0,
+            "contact": null
+          },
+          {
+            "at_mm": 838.2,
+            "stiffness_n_mm": 17512.7,
+            "tilt_nm_rad": 0,
+            "contact": null
+          }
+        ],
+        "disks": [
+          {
+            "at_mm": 56,
+            "mass_kg": 1.134,
+            "outer_mm": 152.4,
+            "thickness_mm": 19.05,
+            "radial_n": 0
+          },
+          {
+            "at_mm": 520.7,
+            "mass_kg": 16.3,
+            "outer_mm": 152.4,
+            "thickness_mm": 152.4,
+            "radial_n": 0
+          },
+          {
+            "at_mm": 982,
+            "mass_kg": 8.6,
+            "outer_mm": 152.4,
+            "thickness_mm": 76.2,
+            "radial_n": 0
+          }
+        ],
+        "inertia": "spinning",
+        "speeds_rpm": [],
+        "ceiling_rpm": 20000,
+        "elements": 32,
+        "drive_n_mm": null
+      },
+      "unbalance": [
+        {
+          "g_mm": 0,
+          "phase_deg": 0
+        },
+        {
+          "g_mm": 0,
+          "phase_deg": 0
+        },
+        {
+          "g_mm": 0,
+          "phase_deg": 0
+        }
+      ],
+      "mounts": [
+        {
+          "viscous_ns_m": 12000,
+          "branch": null
+        },
+        {
+          "viscous_ns_m": 12000,
+          "branch": null
+        }
+      ],
+      "motor": null,
+      "shaft_loss_s": 0.000004,
+      "probes": [
+        {
+          "axis": "radial",
+          "location": {
+            "kind": "shaft",
+            "at_mm": 56
+          }
+        },
+        {
+          "axis": "radial",
+          "location": {
+            "kind": "shaft",
+            "at_mm": 520.7
+          }
+        },
+        {
+          "axis": "radial",
+          "location": {
+            "kind": "shaft",
+            "at_mm": 778
+          }
+        },
+        {
+          "axis": "radial",
+          "location": {
+            "kind": "shaft",
+            "at_mm": 982
+          }
+        }
+      ],
+      "sweep": {
+        "from_rpm": 2000,
+        "to_rpm": 11000,
+        "samples": 10
+      }
+    },
+    "disks": [
+      1,
+      2
+    ],
+    "support_curve": [
+      {
+        "rpm": 2000,
+        "factors": [
+          0.77,
+          0.77
+        ]
+      },
+      {
+        "rpm": 3000,
+        "factors": [
+          0.69,
+          0.69
+        ]
+      },
+      {
+        "rpm": 4000,
+        "factors": [
+          0.71,
+          0.71
+        ]
+      },
+      {
+        "rpm": 5000,
+        "factors": [
+          0.77,
+          0.77
+        ]
+      },
+      {
+        "rpm": 6000,
+        "factors": [
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "rpm": 7000,
+        "factors": [
+          1,
+          1
+        ]
+      },
+      {
+        "rpm": 8000,
+        "factors": [
+          1.16,
+          1.16
+        ]
+      },
+      {
+        "rpm": 9000,
+        "factors": [
+          1.35,
+          1.35
+        ]
+      },
+      {
+        "rpm": 10000,
+        "factors": [
+          1.62,
+          1.62
+        ]
+      },
+      {
+        "rpm": 11000,
+        "factors": [
+          1.84,
+          1.84
+        ]
+      }
+    ]
+  },
+  "targets": [
+    {
+      "id": "A-3000",
+      "rpm": 3000,
+      "weights": [
+        {
+          "magnitude": 79.9,
+          "phase_deg": 90
+        },
+        {
+          "magnitude": 369.4,
+          "phase_deg": 50
+        }
+      ]
+    },
+    {
+      "id": "A-4000",
+      "rpm": 4000,
+      "weights": [
+        {
+          "magnitude": 79.9,
+          "phase_deg": 90
+        },
+        {
+          "magnitude": 369.4,
+          "phase_deg": 50
+        }
+      ]
+    },
+    {
+      "id": "A-5000",
+      "rpm": 5000,
+      "weights": [
+        {
+          "magnitude": 79.9,
+          "phase_deg": 90
+        },
+        {
+          "magnitude": 369.4,
+          "phase_deg": 50
+        }
+      ]
+    },
+    {
+      "id": "A-6000",
+      "rpm": 6000,
+      "weights": [
+        {
+          "magnitude": 79.9,
+          "phase_deg": 90
+        },
+        {
+          "magnitude": 369.4,
+          "phase_deg": 50
+        }
+      ]
+    },
+    {
+      "id": "A-7000",
+      "rpm": 7000,
+      "weights": [
+        {
+          "magnitude": 79.9,
+          "phase_deg": 90
+        },
+        {
+          "magnitude": 369.4,
+          "phase_deg": 50
+        }
+      ]
+    },
+    {
+      "id": "A-8000",
+      "rpm": 8000,
+      "weights": [
+        {
+          "magnitude": 79.9,
+          "phase_deg": 90
+        },
+        {
+          "magnitude": 369.4,
+          "phase_deg": 50
+        }
+      ]
+    },
+    {
+      "id": "A-9000",
+      "rpm": 9000,
+      "weights": [
+        {
+          "magnitude": 79.9,
+          "phase_deg": 90
+        },
+        {
+          "magnitude": 369.4,
+          "phase_deg": 50
+        }
+      ]
+    },
+    {
+      "id": "A-10000",
+      "rpm": 10000,
+      "weights": [
+        {
+          "magnitude": 79.9,
+          "phase_deg": 90
+        },
+        {
+          "magnitude": 369.4,
+          "phase_deg": 50
+        }
+      ]
+    }
+  ]
+}

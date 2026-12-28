@@ -1,0 +1,48 @@
+{
+  "rpm": 1425,
+  "unit": "grams_at_fixed_radius",
+  "reading_unit": "velocity_mm_s",
+  "absolute_error": 0.05,
+  "runs": [
+    {
+      "weight": {
+        "magnitude": 0,
+        "phase_deg": 0
+      },
+      "readings": [
+        2.42
+      ]
+    },
+    {
+      "weight": {
+        "magnitude": 4.72,
+        "phase_deg": 0
+      },
+      "readings": [
+        0.92
+      ]
+    },
+    {
+      "weight": {
+        "magnitude": 4.72,
+        "phase_deg": 120
+      },
+      "readings": [
+        3.7
+      ]
+    },
+    {
+      "weight": {
+        "magnitude": 4.72,
+        "phase_deg": 240
+      },
+      "readings": [
+        3.3
+      ]
+    }
+  ],
+  "target": {
+    "magnitude": 7.05804,
+    "phase_deg": 348.036
+  }
+}

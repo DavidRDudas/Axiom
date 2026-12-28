@@ -1,0 +1,238 @@
+{
+  "kind": "modeled",
+  "response": {
+    "machine": {
+      "length_mm": 244,
+      "diameter_mm": 14,
+      "modulus_mpa": 210000,
+      "density_kg_m3": 7850,
+      "bearings": [
+        {
+          "at_mm": 12,
+          "stiffness_n_mm": 20000,
+          "tilt_nm_rad": 0,
+          "contact": null,
+          "housing_kg": 0.34
+        },
+        {
+          "at_mm": 172,
+          "stiffness_n_mm": 20000,
+          "tilt_nm_rad": 0,
+          "contact": null,
+          "housing_kg": 0.34
+        }
+      ],
+      "disks": [
+        {
+          "at_mm": 232,
+          "mass_kg": 1.0880161598249347,
+          "outer_mm": 100,
+          "thickness_mm": 18,
+          "radial_n": 425
+        },
+        {
+          "at_mm": 65,
+          "mass_kg": 0.67,
+          "outer_mm": 100,
+          "thickness_mm": 18,
+          "radial_n": 0
+        }
+      ],
+      "inertia": "spinning",
+      "speeds_rpm": [],
+      "ceiling_rpm": 120000,
+      "elements": 12,
+      "drive_n_mm": 200
+    },
+    "unbalance": [
+      {
+        "g_mm": 0,
+        "phase_deg": 0
+      },
+      {
+        "g_mm": 0,
+        "phase_deg": 0
+      }
+    ],
+    "mounts": [
+      {
+        "viscous_ns_m": 35,
+        "branch": {
+          "rate_n_mm": 2000,
+          "time_s": 0.001
+        }
+      },
+      {
+        "viscous_ns_m": 35,
+        "branch": {
+          "rate_n_mm": 2000,
+          "time_s": 0.001
+        },
+        "transverse_n_mm": 12000
+      }
+    ],
+    "motor": {
+      "mass_kg": 0.7,
+      "mount_n_mm": 1500,
+      "mount_ns_m": 32,
+      "link_ns_m": 6
+    },
+    "shaft_loss_s": 0.000001,
+    "probes": [
+      {
+        "axis": "radial",
+        "location": {
+          "kind": "shaft",
+          "at_mm": 232
+        }
+      },
+      {
+        "axis": "radial",
+        "location": {
+          "kind": "housing",
+          "index": 1
+        }
+      },
+      {
+        "axis": "transverse",
+        "location": {
+          "kind": "shaft",
+          "at_mm": 65
+        }
+      }
+    ],
+    "sweep": {
+      "from_rpm": 4000,
+      "to_rpm": 16000,
+      "samples": 7
+    }
+  },
+  "observations": [
+    {
+      "rpm": 4000,
+      "readings": [
+        {
+          "peak_to_peak_um": 6.20021722,
+          "phase_deg": 161.646267
+        },
+        {
+          "peak_to_peak_um": 0.442721372,
+          "phase_deg": -167.274247
+        },
+        {
+          "peak_to_peak_um": 2.56447513,
+          "phase_deg": -135.653747
+        }
+      ]
+    },
+    {
+      "rpm": 6000,
+      "readings": [
+        {
+          "peak_to_peak_um": 17.1000458,
+          "phase_deg": 160.886578
+        },
+        {
+          "peak_to_peak_um": 1.2411097,
+          "phase_deg": -175.152901
+        },
+        null
+      ]
+    },
+    {
+      "rpm": 8000,
+      "readings": [
+        {
+          "peak_to_peak_um": 82.1542611,
+          "phase_deg": 169.465758
+        },
+        {
+          "peak_to_peak_um": 5.66029828,
+          "phase_deg": 175.747468
+        },
+        {
+          "peak_to_peak_um": 10.4354685,
+          "phase_deg": -162.203768
+        }
+      ]
+    },
+    {
+      "rpm": 10000,
+      "readings": [
+        {
+          "peak_to_peak_um": 262.495459,
+          "phase_deg": 156.265451
+        },
+        {
+          "peak_to_peak_um": 21.6411418,
+          "phase_deg": 157.947368
+        },
+        {
+          "peak_to_peak_um": 64.0421675,
+          "phase_deg": -119.391721
+        }
+      ]
+    },
+    {
+      "rpm": 12000,
+      "readings": [
+        {
+          "peak_to_peak_um": 204.018051,
+          "phase_deg": -16.1851872
+        },
+        {
+          "peak_to_peak_um": 19.8896319,
+          "phase_deg": -25.7143778
+        },
+        {
+          "peak_to_peak_um": 42.2068176,
+          "phase_deg": 95.8786983
+        }
+      ]
+    },
+    {
+      "rpm": 14000,
+      "readings": [
+        {
+          "peak_to_peak_um": 98.1392518,
+          "phase_deg": -19.0813251
+        },
+        {
+          "peak_to_peak_um": 11.944472,
+          "phase_deg": -38.7957382
+        },
+        {
+          "peak_to_peak_um": 23.7070569,
+          "phase_deg": 134.732063
+        }
+      ]
+    },
+    {
+      "rpm": 16000,
+      "readings": [
+        {
+          "peak_to_peak_um": 73.6977697,
+          "phase_deg": -20.6847975
+        },
+        {
+          "peak_to_peak_um": 11.6704091,
+          "phase_deg": -48.684889
+        },
+        {
+          "peak_to_peak_um": 30.3297987,
+          "phase_deg": 162.604138
+        }
+      ]
+    }
+  ],
+  "change": [
+    {
+      "magnitude": 4,
+      "phase_deg": 25
+    },
+    {
+      "magnitude": 14,
+      "phase_deg": 109
+    }
+  ]
+}

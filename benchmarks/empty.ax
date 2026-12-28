@@ -1,0 +1,2 @@
+a = box(1)
+empty = difference(a,a)

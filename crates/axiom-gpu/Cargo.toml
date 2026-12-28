@@ -1,0 +1,24 @@
+[package]
+name = "axiom-gpu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axiom-motion.workspace = true
+axiom-render.workspace = true
+axiom-geometry.workspace = true
+serde.workspace = true
+wgpu = { version = "26.0.1", default-features = false, features = ["std", "wgsl", "vulkan", "metal", "dx12"] }
+winit = "0.30"
+pollster = "0.4"
+bytemuck = "1.23"
+png = "0.18"
+
+[dev-dependencies]
+axiom-language.workspace = true
+serde_json.workspace = true

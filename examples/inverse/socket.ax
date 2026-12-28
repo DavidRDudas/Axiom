@@ -1,0 +1,10 @@
+# A flat-bottomed eccentric circular recess. A cut past the rear face makes a through bore.
+param cut = 21mm
+param thick = 36mm
+param radius = 17mm
+param roll = 23deg
+param yaw = -19deg
+param tilt = 14deg
+blank = box(88mm,thick,70mm)
+mill = cylinder(radius,2 * cut,48) | translate(-9mm,thick / 2,5mm)
+socket = difference(blank,mill) | rotate(roll,yaw,tilt) | translate(0,58mm,0)

@@ -1,0 +1,880 @@
+# MERIDIAN   •   mantel regulator   /   Y up, Z toward viewer
+param midnight = 0.024
+finish(1,0.009,midnight,0.047,0.29,0.24)
+finish(2,0.85,0.508,0.178,0.239,0.85)
+finish(3,0.51,0.218,0.057,0.312,0.89)
+finish(4,0.018,0.137,0.146,0.275,0.34)
+finish(5,0.945,0.81,0.537,0.391,0.15)
+finish(6,0.856,0.061,0.024,0.263,0.37)
+finish(7,0.076,0.025,0.013,0.33,0.069)
+wood(7,32mm,0.211,0.072,0.023)
+finish(8,0.566,0.693,0.738,0.243,0.928)
+finish(9,0.004,0.009,0.015,0.42,0.12)
+finish(10,0.045,0.414,0.362,0.25,0.19)
+finish(11,0.995,0.631,0.195,0.17,0.7)
+finish(12,0.036,0.067,0.089,0.272,0.45)
+
+# Stepped ebonized plinth
+shoe = beveled_box(282mm,10mm,117mm,3mm) | translate(0,5mm,0) | material(1)
+fillet = beveled_box(277mm,3mm,112mm,1mm) | translate(0,11mm,0) | material(2)
+base = beveled_box(270mm,14mm,105mm,3mm) | translate(0,19mm,0) | material(7)
+cap = beveled_box(255mm,4mm,98mm,1mm) | translate(0,27mm,0) | material(2)
+backboard = beveled_box(207mm,159mm,21mm,4mm) | translate(0,107mm,-31mm) | material(1)
+well = beveled_box(157mm,127mm,5mm,2mm) | translate(0,94mm,-20mm) | material(9)
+assembly(pillar,slot)
+plinth = beveled_box(31mm,10mm,70mm,2mm) | translate(0,34mm,0) | material(1)
+shoe = beveled_box(26mm,6mm,64mm,1mm) | translate(0,40mm,0) | material(2)
+post = beveled_box(23mm,174mm,56mm,3mm) | translate(0,129mm,0) | material(slot)
+reed = box(2.9mm,139mm,2mm) | translate(0,112mm,28mm) | material(2)
+reeda = box(1.19mm,143mm,2mm) | translate(-6mm,113mm,28mm) | material(3)
+reedb = box(1.19mm,143mm,2mm) | translate(6mm,113mm,28mm) | material(3)
+diamond = beveled_box(9.8mm,9.8mm,3.8mm,1mm) | rotate(0,0,45deg) | translate(0,94mm,30mm) | material(2)
+cabochon = sphere(3.6mm,16,8) | scale(1,1,0.57) | translate(0,94mm,31.5mm) | material(10)
+end()
+place(pillar,left,root,-91mm,0,0,4)
+place(pillar,right,root,91mm,0,0,4)
+assembly(flank,w)
+strip = beveled_box(13mm,w,59mm,2mm) | translate(0,w/2,0) | material(7)
+top = beveled_box(13.6mm,3.9mm,59.6mm,1mm) | translate(0,w,0) | material(2)
+stripe = box(2mm,w,2mm) | translate(0,w/2,29.4mm) | material(3)
+end()
+place(flank,westa,root,-109mm,29mm,0,102mm)
+place(flank,easta,root,109mm,29mm,0,102mm)
+place(flank,westb,root,-122mm,29mm,0,67mm)
+place(flank,eastb,root,122mm,29mm,0,67mm)
+
+# Turned brass bezel with a recessed blue dial
+case = revolve(120,0,-41mm,109mm,-41mm,116mm,-35mm,116mm,23mm,111mm,29mm,0,29mm)
+    | rotate(90deg,0,0) | translate(0,231mm,0) | material(1)
+flange = revolve(128,112mm,16mm,116mm,16mm,118mm,18mm,118mm,22mm,115mm,24mm,112mm,24mm)
+    | rotate(90deg,0,0) | translate(0,231mm,0) | material(3)
+bezel = revolve(128,102mm,27mm,113mm,23mm,116mm,26mm,115mm,31mm,112mm,34mm,104mm,34mm,102mm,32mm)
+    | rotate(90deg,0,0) | translate(0,231mm,0) | material(2)
+border = torus(110mm,1.25mm,128,8) | rotate(90deg,0,0) | translate(0,231mm,34mm) | material(1)
+rim = torus(104mm,1.3mm,128,8) | rotate(90deg,0,0) | translate(0,231mm,34mm) | material(11)
+dial = cylinder(103mm,3mm,128) | rotate(90deg,0,0) | translate(0,231mm,29.5mm) | material(1)
+field = cylinder(77mm,1mm,120) | rotate(90deg,0,0) | translate(0,231mm,31mm) | material(4)
+track = torus(77mm,0.72mm,112,6) | rotate(90deg,0,0) | translate(0,231mm,31.5mm) | material(2)
+trackinner = torus(72mm,0.354mm,104,6) | rotate(90deg,0,0) | translate(0,231mm,31.5mm) | material(2)
+boss = cylinder(28mm,1mm,80) | rotate(90deg,0,0) | translate(0,231mm,31.67mm) | material(1)
+rosette = torus(27mm,0.7mm,72,7) | rotate(90deg,0,0) | translate(0,231mm,32.2mm) | material(3)
+logo = beveled_box(7.7mm,7.7mm,1.6mm,0.45mm) | rotate(0,0,45deg) | translate(0,278mm,32.4mm) | material(2)
+linel = box(15mm,1mm,1.15mm) | translate(-16mm,278mm,32mm) | material(2)
+liner = box(15mm,1mm,1.15mm) | translate(16mm,278mm,32mm) | material(2)
+
+# Each hand is authored upright. Layers are physically separated along Z.
+hour = extrude(2mm,-5mm,-14mm,5mm,-14mm,5.9mm,49mm,0,64mm,-5.9mm,49mm) | rotate(90deg,0,0) | translate(0,231mm,35mm) | material(2)
+hourinlay = extrude(0.8mm,-2mm,14mm,2mm,14mm,2.7mm,48mm,0,54mm,-2.7mm,48mm) | rotate(90deg,0,0) | translate(0,231mm,36.6mm) | material(5)
+minute = extrude(1.9mm,-3.2mm,-17mm,3.2mm,-17mm,3.5mm,70mm,0,86mm,-3.5mm,70mm) | rotate(90deg,0,0) | translate(0,231mm,39mm) | material(2)
+minuteinlay = extrude(0.71mm,-1.5mm,14mm,1.5mm,14mm,1.5mm,69mm,0,78mm,-1.5mm,69mm) | rotate(90deg,0,0) | translate(0,231mm,40.6mm) | material(5)
+second = box(1.58mm,124mm,1.1mm) | translate(0,262mm,43.6mm) | material(6)
+counter = torus(5.3mm,1.24mm,24,7) | rotate(90deg,0,0) | translate(0,205mm,43.6mm) | material(6)
+spindle = cylinder(7.5mm,14mm,36) | rotate(90deg,0,0) | translate(0,231mm,39mm) | material(3)
+button = sphere(6.5mm,25,10) | scale(1,1,0.5) | translate(0,231mm,46mm) | material(11)
+ruby = sphere(3.6mm,16,8) | scale(1,1,0.61) | translate(0,231mm,48.5mm) | material(6)
+
+# Driven wheels, bearing screws and pendulum
+assembly(bearing,size)
+shaft = cylinder(4mm,37mm,20) | rotate(90deg,0,0) | translate(0,0,-1mm) | material(8)
+hub = cylinder(size,4mm,32) | rotate(90deg,0,0) | translate(0,0,18mm) | material(3)
+pin = cylinder(3.5mm,2mm,24) | rotate(90deg,0,0) | translate(0,0,20mm) | material(8)
+slot = box(4.6mm,0.89mm,0.6mm) | rotate(0,0,30deg) | translate(0,0,21mm) | material(9)
+end()
+place(bearing,big,root,-26mm,80mm,0,7mm)
+place(bearing,small,root,24.32mm,80mm,0,5.6mm)
+hinge = cylinder(3mm,9mm,16) | rotate(90deg,0,0) | translate(0,111mm,21.4mm) | material(3)
+stem = beveled_box(5mm,51mm,4mm,0.65mm) | translate(0,86mm,26mm) | material(2)
+bob = revolve(64,0,22mm,17mm,22mm,20mm,25mm,20mm,32mm,16mm,36mm,0,36mm) | rotate(90deg,0,0) | translate(0,62mm,0) | material(2)
+inset = cylinder(14.1mm,1.2mm,48) | rotate(90deg,0,0) | translate(0,62mm,36mm) | material(4)
+gem = sphere(8mm,32,14) | scale(1,1,0.61) | translate(0,62mm,36mm) | material(11)
+tick0 = box(6mm,17mm,1.8mm) | translate(0,89.5mm,0) | rotate(0,0,0deg) | translate(0,231mm,32.4mm) | material(11)
+stud0 = cylinder(2.31mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,0deg) | translate(0,231mm,32.6mm) | material(2)
+tick1 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-6deg) | translate(0,231mm,32.4mm) | material(5)
+tick2 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-12deg) | translate(0,231mm,32.4mm) | material(5)
+tick3 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-18deg) | translate(0,231mm,32.4mm) | material(5)
+tick4 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-24deg) | translate(0,231mm,32.4mm) | material(5)
+tick5 = box(4mm,13mm,1.8mm) | translate(0,91.5mm,0) | rotate(0,0,-30deg) | translate(0,231mm,32.4mm) | material(11)
+stud5 = cylinder(1.27mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-30deg) | translate(0,231mm,32.6mm) | material(2)
+tick6 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-36deg) | translate(0,231mm,32.4mm) | material(5)
+tick7 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-42deg) | translate(0,231mm,32.4mm) | material(5)
+tick8 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-48deg) | translate(0,231mm,32.4mm) | material(5)
+tick9 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-54deg) | translate(0,231mm,32.4mm) | material(5)
+tick10 = box(4mm,13mm,1.8mm) | translate(0,91.5mm,0) | rotate(0,0,-60deg) | translate(0,231mm,32.4mm) | material(11)
+stud10 = cylinder(1.27mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-60deg) | translate(0,231mm,32.6mm) | material(2)
+tick11 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-66deg) | translate(0,231mm,32.4mm) | material(5)
+tick12 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-72deg) | translate(0,231mm,32.4mm) | material(5)
+tick13 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-78deg) | translate(0,231mm,32.4mm) | material(5)
+tick14 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-84deg) | translate(0,231mm,32.4mm) | material(5)
+tick15 = box(6mm,17mm,1.8mm) | translate(0,89.5mm,0) | rotate(0,0,-90deg) | translate(0,231mm,32.4mm) | material(11)
+stud15 = cylinder(2.31mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-90deg) | translate(0,231mm,32.6mm) | material(2)
+tick16 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-96deg) | translate(0,231mm,32.4mm) | material(5)
+tick17 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-102deg) | translate(0,231mm,32.4mm) | material(5)
+tick18 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-108deg) | translate(0,231mm,32.4mm) | material(5)
+tick19 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-114deg) | translate(0,231mm,32.4mm) | material(5)
+tick20 = box(4mm,13mm,1.8mm) | translate(0,91.5mm,0) | rotate(0,0,-120deg) | translate(0,231mm,32.4mm) | material(11)
+stud20 = cylinder(1.27mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-120deg) | translate(0,231mm,32.6mm) | material(2)
+tick21 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-126deg) | translate(0,231mm,32.4mm) | material(5)
+tick22 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-132deg) | translate(0,231mm,32.4mm) | material(5)
+tick23 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-138deg) | translate(0,231mm,32.4mm) | material(5)
+tick24 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-144deg) | translate(0,231mm,32.4mm) | material(5)
+tick25 = box(4mm,13mm,1.8mm) | translate(0,91.5mm,0) | rotate(0,0,-150deg) | translate(0,231mm,32.4mm) | material(11)
+stud25 = cylinder(1.27mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-150deg) | translate(0,231mm,32.6mm) | material(2)
+tick26 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-156deg) | translate(0,231mm,32.4mm) | material(5)
+tick27 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-162deg) | translate(0,231mm,32.4mm) | material(5)
+tick28 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-168deg) | translate(0,231mm,32.4mm) | material(5)
+tick29 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-174deg) | translate(0,231mm,32.4mm) | material(5)
+tick30 = box(6mm,17mm,1.8mm) | translate(0,89.5mm,0) | rotate(0,0,-180deg) | translate(0,231mm,32.4mm) | material(11)
+stud30 = cylinder(2.31mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-180deg) | translate(0,231mm,32.6mm) | material(2)
+tick31 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-186deg) | translate(0,231mm,32.4mm) | material(5)
+tick32 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-192deg) | translate(0,231mm,32.4mm) | material(5)
+tick33 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-198deg) | translate(0,231mm,32.4mm) | material(5)
+tick34 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-204deg) | translate(0,231mm,32.4mm) | material(5)
+tick35 = box(4mm,13mm,1.8mm) | translate(0,91.5mm,0) | rotate(0,0,-210deg) | translate(0,231mm,32.4mm) | material(11)
+stud35 = cylinder(1.27mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-210deg) | translate(0,231mm,32.6mm) | material(2)
+tick36 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-216deg) | translate(0,231mm,32.4mm) | material(5)
+tick37 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-222deg) | translate(0,231mm,32.4mm) | material(5)
+tick38 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-228deg) | translate(0,231mm,32.4mm) | material(5)
+tick39 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-234deg) | translate(0,231mm,32.4mm) | material(5)
+tick40 = box(4mm,13mm,1.8mm) | translate(0,91.5mm,0) | rotate(0,0,-240deg) | translate(0,231mm,32.4mm) | material(11)
+stud40 = cylinder(1.27mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-240deg) | translate(0,231mm,32.6mm) | material(2)
+tick41 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-246deg) | translate(0,231mm,32.4mm) | material(5)
+tick42 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-252deg) | translate(0,231mm,32.4mm) | material(5)
+tick43 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-258deg) | translate(0,231mm,32.4mm) | material(5)
+tick44 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-264deg) | translate(0,231mm,32.4mm) | material(5)
+tick45 = box(6mm,17mm,1.8mm) | translate(0,89.5mm,0) | rotate(0,0,-270deg) | translate(0,231mm,32.4mm) | material(11)
+stud45 = cylinder(2.31mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-270deg) | translate(0,231mm,32.6mm) | material(2)
+tick46 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-276deg) | translate(0,231mm,32.4mm) | material(5)
+tick47 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-282deg) | translate(0,231mm,32.4mm) | material(5)
+tick48 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-288deg) | translate(0,231mm,32.4mm) | material(5)
+tick49 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-294deg) | translate(0,231mm,32.4mm) | material(5)
+tick50 = box(4mm,13mm,1.8mm) | translate(0,91.5mm,0) | rotate(0,0,-300deg) | translate(0,231mm,32.4mm) | material(11)
+stud50 = cylinder(1.27mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-300deg) | translate(0,231mm,32.6mm) | material(2)
+tick51 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-306deg) | translate(0,231mm,32.4mm) | material(5)
+tick52 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-312deg) | translate(0,231mm,32.4mm) | material(5)
+tick53 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-318deg) | translate(0,231mm,32.4mm) | material(5)
+tick54 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-324deg) | translate(0,231mm,32.4mm) | material(5)
+tick55 = box(4mm,13mm,1.8mm) | translate(0,91.5mm,0) | rotate(0,0,-330deg) | translate(0,231mm,32.4mm) | material(11)
+stud55 = cylinder(1.27mm,1.6mm,12) | rotate(90deg,0,0) | translate(0,67mm,0) | rotate(0,0,-330deg) | translate(0,231mm,32.6mm) | material(2)
+tick56 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-336deg) | translate(0,231mm,32.4mm) | material(5)
+tick57 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-342deg) | translate(0,231mm,32.4mm) | material(5)
+tick58 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-348deg) | translate(0,231mm,32.4mm) | material(5)
+tick59 = box(1.55mm,5mm,1.8mm) | translate(0,95.5mm,0) | rotate(0,0,-354deg) | translate(0,231mm,32.4mm) | material(5)
+wheelBlank = extrude(5mm,
+ 27.4151020mm,-2.1592091mm,
+ 28.1319811mm,-1.8197903mm,
+ 28.2698181mm,-1.8196058mm,
+ 28.6924848mm,-1.7812884mm,
+ 29.4245614mm,-1.6395404mm,
+ 30.5061071mm,-1.3065509mm,
+ 31.9933566mm,-0.6520215mm,
+ 31.9933566mm,0.6520215mm,
+ 30.5061071mm,1.3065509mm,
+ 29.4245614mm,1.6395404mm,
+ 28.6924848mm,1.7812884mm,
+ 28.2698181mm,1.8196058mm,
+ 28.1319811mm,1.8197903mm,
+ 27.4151020mm,2.1592091mm,
+ 27.2649410mm,3.5878950mm,
+ 27.8955855mm,4.0689443mm,
+ 28.0303721mm,4.0977826mm,
+ 28.4358359mm,4.2231400mm,
+ 29.1224438mm,4.5139979mm,
+ 30.1111227mm,5.0645767mm,
+ 31.4297879mm,6.0140196mm,
+ 31.1586621mm,7.2895661mm,
+ 29.5678283mm,7.6205759mm,
+ 28.4406845mm,7.7214228mm,
+ 27.6951345mm,7.7078660mm,
+ 27.2737374mm,7.6574688mm,
+ 27.1388742mm,7.6289912mm,
+ 26.3670914mm,7.8119454mm,
+ 25.9231713mm,9.1781908mm,
+ 26.4400190mm,9.7798464mm,
+ 26.5658643mm,9.8360783mm,
+ 26.9364044mm,10.0429970mm,
+ 27.5475356mm,10.4702527mm,
+ 28.4001377mm,11.2143580mm,
+ 29.4925867mm,12.4172192mm,
+ 28.9621846mm,13.6085218mm,
+ 27.3372935mm,13.6015452mm,
+ 26.2138133mm,13.4658420mm,
+ 25.4873739mm,13.2975729mm,
+ 25.0856636mm,13.1606636mm,
+ 24.9596682mm,13.1047687mm,
+ 24.1667124mm,13.1232622mm,
+ 23.4484347mm,14.3673557mm,
+ 23.8288967mm,15.0633224mm,
+ 23.9403008mm,15.1444901mm,
+ 24.2597229mm,15.4239268mm,
+ 24.7686679mm,15.9689072mm,
+ 25.4479304mm,16.8740180mm,
+ 26.2664178mm,18.2777267mm,
+ 25.4999206mm,19.3327197mm,
+ 23.9119878mm,18.9880617mm,
+ 22.8412726mm,18.6217393mm,
+ 22.1656927mm,18.3061120mm,
+ 21.8012258mm,18.0886742mm,
+ 21.6896050mm,18.0078049mm,
+ 20.9101321mm,17.8610295mm,
+ 19.9488889mm,18.9285982mm,
+ 20.1763373mm,19.6884589mm,
+ 20.2684312mm,19.7910151mm,
+ 20.5227750mm,20.1307570mm,
+ 20.9072905mm,20.7696439mm,
+ 21.3835264mm,21.7962025mm,
+ 21.8922805mm,23.3394099mm,
+ 20.9231877mm,24.2119850mm,
+ 19.4416134mm,23.5447088mm,
+ 18.4704587mm,22.9637772mm,
+ 17.8752645mm,22.5145862mm,
+ 17.5639699mm,22.2261230mm,
+ 17.4716019mm,22.1238136mm,
+ 16.7396787mm,21.8181841mm,
+ 15.5774809mm,22.6625702mm,
+ 15.6419752mm,23.4531152mm,
+ 15.7107339mm,23.5725777mm,
+ 15.8888834mm,23.9577765mm,
+ 16.1321643mm,24.6626475mm,
+ 16.3845598mm,25.7657883mm,
+ 16.5613455mm,27.3810488mm,
+ 15.4320111mm,28.0330703mm,
+ 14.1215473mm,27.0723391mm,
+ 13.2923971mm,26.3021879mm,
+ 12.8036014mm,25.7390650mm,
+ 12.5590842mm,25.3921836mm,
+ 12.4900060mm,25.2729055mm,
+ 11.8376210mm,24.8217793mm,
+ 10.5252623mm,25.4060791mm,
+ 10.4239836mm,26.1927579mm,
+ 10.4664022mm,26.3239056mm,
+ 10.5605714mm,26.7377262mm,
+ 10.6519851mm,27.4777750mm,
+ 10.6695092mm,28.6092855mm,
+ 10.5066002mm,30.2260046mm,
+ 9.2663816mm,30.6289760mm,
+ 8.1843018mm,29.4167784mm,
+ 7.5333940mm,28.4910667mm,
+ 7.1723594mm,27.8386230mm,
+ 7.0053062mm,27.4484839mm,
+ 6.9625369mm,27.3174501mm,
+ 6.4182025mm,26.7405437mm,
+ 5.0130392mm,27.0392204mm,
+ 4.7504140mm,27.7876513mm,
+ 4.7646385mm,27.9247525mm,
+ 4.7707117mm,28.3491090mm,
+ 4.7062630mm,29.0919920mm,
+ 4.4881499mm,30.2024197mm,
+ 3.9926661mm,31.7499389mm,
+ 2.6957667mm,31.8862485mm,
+ 1.8893631mm,30.4755632mm,
+ 1.4451454mm,29.4347492mm,
+ 1.2276510mm,28.7214997mm,
+ 1.1453628mm,28.3051537mm,
+ 1.1307715mm,28.1680911mm,
+ 0.7182777mm,27.4906180mm,
+ -0.7182777mm,27.4906180mm,
+ -1.1307715mm,28.1680911mm,
+ -1.1453628mm,28.3051537mm,
+ -1.2276510mm,28.7214997mm,
+ -1.4451454mm,29.4347492mm,
+ -1.8893631mm,30.4755632mm,
+ -2.6957667mm,31.8862485mm,
+ -3.9926661mm,31.7499389mm,
+ -4.4881499mm,30.2024197mm,
+ -4.7062630mm,29.0919920mm,
+ -4.7707117mm,28.3491090mm,
+ -4.7646385mm,27.9247525mm,
+ -4.7504140mm,27.7876513mm,
+ -5.0130392mm,27.0392204mm,
+ -6.4182025mm,26.7405437mm,
+ -6.9625369mm,27.3174501mm,
+ -7.0053062mm,27.4484839mm,
+ -7.1723594mm,27.8386230mm,
+ -7.5333940mm,28.4910667mm,
+ -8.1843018mm,29.4167784mm,
+ -9.2663816mm,30.6289760mm,
+ -10.5066002mm,30.2260046mm,
+ -10.6695092mm,28.6092855mm,
+ -10.6519851mm,27.4777750mm,
+ -10.5605714mm,26.7377262mm,
+ -10.4664022mm,26.3239056mm,
+ -10.4239836mm,26.1927579mm,
+ -10.5252623mm,25.4060791mm,
+ -11.8376210mm,24.8217793mm,
+ -12.4900060mm,25.2729055mm,
+ -12.5590842mm,25.3921836mm,
+ -12.8036014mm,25.7390650mm,
+ -13.2923971mm,26.3021879mm,
+ -14.1215473mm,27.0723391mm,
+ -15.4320111mm,28.0330703mm,
+ -16.5613455mm,27.3810488mm,
+ -16.3845598mm,25.7657883mm,
+ -16.1321643mm,24.6626475mm,
+ -15.8888834mm,23.9577765mm,
+ -15.7107339mm,23.5725777mm,
+ -15.6419752mm,23.4531152mm,
+ -15.5774809mm,22.6625702mm,
+ -16.7396787mm,21.8181841mm,
+ -17.4716019mm,22.1238136mm,
+ -17.5639699mm,22.2261230mm,
+ -17.8752645mm,22.5145862mm,
+ -18.4704587mm,22.9637772mm,
+ -19.4416134mm,23.5447088mm,
+ -20.9231877mm,24.2119850mm,
+ -21.8922805mm,23.3394099mm,
+ -21.3835264mm,21.7962025mm,
+ -20.9072905mm,20.7696439mm,
+ -20.5227750mm,20.1307570mm,
+ -20.2684312mm,19.7910151mm,
+ -20.1763373mm,19.6884589mm,
+ -19.9488889mm,18.9285982mm,
+ -20.9101321mm,17.8610295mm,
+ -21.6896050mm,18.0078049mm,
+ -21.8012258mm,18.0886742mm,
+ -22.1656927mm,18.3061120mm,
+ -22.8412726mm,18.6217393mm,
+ -23.9119878mm,18.9880617mm,
+ -25.4999206mm,19.3327197mm,
+ -26.2664178mm,18.2777267mm,
+ -25.4479304mm,16.8740180mm,
+ -24.7686679mm,15.9689072mm,
+ -24.2597229mm,15.4239268mm,
+ -23.9403008mm,15.1444901mm,
+ -23.8288967mm,15.0633224mm,
+ -23.4484347mm,14.3673557mm,
+ -24.1667124mm,13.1232622mm,
+ -24.9596682mm,13.1047687mm,
+ -25.0856636mm,13.1606636mm,
+ -25.4873739mm,13.2975729mm,
+ -26.2138133mm,13.4658420mm,
+ -27.3372935mm,13.6015452mm,
+ -28.9621846mm,13.6085218mm,
+ -29.4925867mm,12.4172192mm,
+ -28.4001377mm,11.2143580mm,
+ -27.5475356mm,10.4702527mm,
+ -26.9364044mm,10.0429970mm,
+ -26.5658643mm,9.8360783mm,
+ -26.4400190mm,9.7798464mm,
+ -25.9231713mm,9.1781908mm,
+ -26.3670914mm,7.8119454mm,
+ -27.1388742mm,7.6289912mm,
+ -27.2737374mm,7.6574688mm,
+ -27.6951345mm,7.7078660mm,
+ -28.4406845mm,7.7214228mm,
+ -29.5678283mm,7.6205759mm,
+ -31.1586621mm,7.2895661mm,
+ -31.4297879mm,6.0140196mm,
+ -30.1111227mm,5.0645767mm,
+ -29.1224438mm,4.5139979mm,
+ -28.4358359mm,4.2231400mm,
+ -28.0303721mm,4.0977826mm,
+ -27.8955855mm,4.0689443mm,
+ -27.2649410mm,3.5878950mm,
+ -27.4151020mm,2.1592091mm,
+ -28.1319811mm,1.8197903mm,
+ -28.2698181mm,1.8196058mm,
+ -28.6924848mm,1.7812884mm,
+ -29.4245614mm,1.6395404mm,
+ -30.5061071mm,1.3065509mm,
+ -31.9933566mm,0.6520215mm,
+ -31.9933566mm,-0.6520215mm,
+ -30.5061071mm,-1.3065509mm,
+ -29.4245614mm,-1.6395404mm,
+ -28.6924848mm,-1.7812884mm,
+ -28.2698181mm,-1.8196058mm,
+ -28.1319811mm,-1.8197903mm,
+ -27.4151020mm,-2.1592091mm,
+ -27.2649410mm,-3.5878950mm,
+ -27.8955855mm,-4.0689443mm,
+ -28.0303721mm,-4.0977826mm,
+ -28.4358359mm,-4.2231400mm,
+ -29.1224438mm,-4.5139979mm,
+ -30.1111227mm,-5.0645767mm,
+ -31.4297879mm,-6.0140196mm,
+ -31.1586621mm,-7.2895661mm,
+ -29.5678283mm,-7.6205759mm,
+ -28.4406845mm,-7.7214228mm,
+ -27.6951345mm,-7.7078660mm,
+ -27.2737374mm,-7.6574688mm,
+ -27.1388742mm,-7.6289912mm,
+ -26.3670914mm,-7.8119454mm,
+ -25.9231713mm,-9.1781908mm,
+ -26.4400190mm,-9.7798464mm,
+ -26.5658643mm,-9.8360783mm,
+ -26.9364044mm,-10.0429970mm,
+ -27.5475356mm,-10.4702527mm,
+ -28.4001377mm,-11.2143580mm,
+ -29.4925867mm,-12.4172192mm,
+ -28.9621846mm,-13.6085218mm,
+ -27.3372935mm,-13.6015452mm,
+ -26.2138133mm,-13.4658420mm,
+ -25.4873739mm,-13.2975729mm,
+ -25.0856636mm,-13.1606636mm,
+ -24.9596682mm,-13.1047687mm,
+ -24.1667124mm,-13.1232622mm,
+ -23.4484347mm,-14.3673557mm,
+ -23.8288967mm,-15.0633224mm,
+ -23.9403008mm,-15.1444901mm,
+ -24.2597229mm,-15.4239268mm,
+ -24.7686679mm,-15.9689072mm,
+ -25.4479304mm,-16.8740180mm,
+ -26.2664178mm,-18.2777267mm,
+ -25.4999206mm,-19.3327197mm,
+ -23.9119878mm,-18.9880617mm,
+ -22.8412726mm,-18.6217393mm,
+ -22.1656927mm,-18.3061120mm,
+ -21.8012258mm,-18.0886742mm,
+ -21.6896050mm,-18.0078049mm,
+ -20.9101321mm,-17.8610295mm,
+ -19.9488889mm,-18.9285982mm,
+ -20.1763373mm,-19.6884589mm,
+ -20.2684312mm,-19.7910151mm,
+ -20.5227750mm,-20.1307570mm,
+ -20.9072905mm,-20.7696439mm,
+ -21.3835264mm,-21.7962025mm,
+ -21.8922805mm,-23.3394099mm,
+ -20.9231877mm,-24.2119850mm,
+ -19.4416134mm,-23.5447088mm,
+ -18.4704587mm,-22.9637772mm,
+ -17.8752645mm,-22.5145862mm,
+ -17.5639699mm,-22.2261230mm,
+ -17.4716019mm,-22.1238136mm,
+ -16.7396787mm,-21.8181841mm,
+ -15.5774809mm,-22.6625702mm,
+ -15.6419752mm,-23.4531152mm,
+ -15.7107339mm,-23.5725777mm,
+ -15.8888834mm,-23.9577765mm,
+ -16.1321643mm,-24.6626475mm,
+ -16.3845598mm,-25.7657883mm,
+ -16.5613455mm,-27.3810488mm,
+ -15.4320111mm,-28.0330703mm,
+ -14.1215473mm,-27.0723391mm,
+ -13.2923971mm,-26.3021879mm,
+ -12.8036014mm,-25.7390650mm,
+ -12.5590842mm,-25.3921836mm,
+ -12.4900060mm,-25.2729055mm,
+ -11.8376210mm,-24.8217793mm,
+ -10.5252623mm,-25.4060791mm,
+ -10.4239836mm,-26.1927579mm,
+ -10.4664022mm,-26.3239056mm,
+ -10.5605714mm,-26.7377262mm,
+ -10.6519851mm,-27.4777750mm,
+ -10.6695092mm,-28.6092855mm,
+ -10.5066002mm,-30.2260046mm,
+ -9.2663816mm,-30.6289760mm,
+ -8.1843018mm,-29.4167784mm,
+ -7.5333940mm,-28.4910667mm,
+ -7.1723594mm,-27.8386230mm,
+ -7.0053062mm,-27.4484839mm,
+ -6.9625369mm,-27.3174501mm,
+ -6.4182025mm,-26.7405437mm,
+ -5.0130392mm,-27.0392204mm,
+ -4.7504140mm,-27.7876513mm,
+ -4.7646385mm,-27.9247525mm,
+ -4.7707117mm,-28.3491090mm,
+ -4.7062630mm,-29.0919920mm,
+ -4.4881499mm,-30.2024197mm,
+ -3.9926661mm,-31.7499389mm,
+ -2.6957667mm,-31.8862485mm,
+ -1.8893631mm,-30.4755632mm,
+ -1.4451454mm,-29.4347492mm,
+ -1.2276510mm,-28.7214997mm,
+ -1.1453628mm,-28.3051537mm,
+ -1.1307715mm,-28.1680911mm,
+ -0.7182777mm,-27.4906180mm,
+ 0.7182777mm,-27.4906180mm,
+ 1.1307715mm,-28.1680911mm,
+ 1.1453628mm,-28.3051537mm,
+ 1.2276510mm,-28.7214997mm,
+ 1.4451454mm,-29.4347492mm,
+ 1.8893631mm,-30.4755632mm,
+ 2.6957667mm,-31.8862485mm,
+ 3.9926661mm,-31.7499389mm,
+ 4.4881499mm,-30.2024197mm,
+ 4.7062630mm,-29.0919920mm,
+ 4.7707117mm,-28.3491090mm,
+ 4.7646385mm,-27.9247525mm,
+ 4.7504140mm,-27.7876513mm,
+ 5.0130392mm,-27.0392204mm,
+ 6.4182025mm,-26.7405437mm,
+ 6.9625369mm,-27.3174501mm,
+ 7.0053062mm,-27.4484839mm,
+ 7.1723594mm,-27.8386230mm,
+ 7.5333940mm,-28.4910667mm,
+ 8.1843018mm,-29.4167784mm,
+ 9.2663816mm,-30.6289760mm,
+ 10.5066002mm,-30.2260046mm,
+ 10.6695092mm,-28.6092855mm,
+ 10.6519851mm,-27.4777750mm,
+ 10.5605714mm,-26.7377262mm,
+ 10.4664022mm,-26.3239056mm,
+ 10.4239836mm,-26.1927579mm,
+ 10.5252623mm,-25.4060791mm,
+ 11.8376210mm,-24.8217793mm,
+ 12.4900060mm,-25.2729055mm,
+ 12.5590842mm,-25.3921836mm,
+ 12.8036014mm,-25.7390650mm,
+ 13.2923971mm,-26.3021879mm,
+ 14.1215473mm,-27.0723391mm,
+ 15.4320111mm,-28.0330703mm,
+ 16.5613455mm,-27.3810488mm,
+ 16.3845598mm,-25.7657883mm,
+ 16.1321643mm,-24.6626475mm,
+ 15.8888834mm,-23.9577765mm,
+ 15.7107339mm,-23.5725777mm,
+ 15.6419752mm,-23.4531152mm,
+ 15.5774809mm,-22.6625702mm,
+ 16.7396787mm,-21.8181841mm,
+ 17.4716019mm,-22.1238136mm,
+ 17.5639699mm,-22.2261230mm,
+ 17.8752645mm,-22.5145862mm,
+ 18.4704587mm,-22.9637772mm,
+ 19.4416134mm,-23.5447088mm,
+ 20.9231877mm,-24.2119850mm,
+ 21.8922805mm,-23.3394099mm,
+ 21.3835264mm,-21.7962025mm,
+ 20.9072905mm,-20.7696439mm,
+ 20.5227750mm,-20.1307570mm,
+ 20.2684312mm,-19.7910151mm,
+ 20.1763373mm,-19.6884589mm,
+ 19.9488889mm,-18.9285982mm,
+ 20.9101321mm,-17.8610295mm,
+ 21.6896050mm,-18.0078049mm,
+ 21.8012258mm,-18.0886742mm,
+ 22.1656927mm,-18.3061120mm,
+ 22.8412726mm,-18.6217393mm,
+ 23.9119878mm,-18.9880617mm,
+ 25.4999206mm,-19.3327197mm,
+ 26.2664178mm,-18.2777267mm,
+ 25.4479304mm,-16.8740180mm,
+ 24.7686679mm,-15.9689072mm,
+ 24.2597229mm,-15.4239268mm,
+ 23.9403008mm,-15.1444901mm,
+ 23.8288967mm,-15.0633224mm,
+ 23.4484347mm,-14.3673557mm,
+ 24.1667124mm,-13.1232622mm,
+ 24.9596682mm,-13.1047687mm,
+ 25.0856636mm,-13.1606636mm,
+ 25.4873739mm,-13.2975729mm,
+ 26.2138133mm,-13.4658420mm,
+ 27.3372935mm,-13.6015452mm,
+ 28.9621846mm,-13.6085218mm,
+ 29.4925867mm,-12.4172192mm,
+ 28.4001377mm,-11.2143580mm,
+ 27.5475356mm,-10.4702527mm,
+ 26.9364044mm,-10.0429970mm,
+ 26.5658643mm,-9.8360783mm,
+ 26.4400190mm,-9.7798464mm,
+ 25.9231713mm,-9.1781908mm,
+ 26.3670914mm,-7.8119454mm,
+ 27.1388742mm,-7.6289912mm,
+ 27.2737374mm,-7.6574688mm,
+ 27.6951345mm,-7.7078660mm,
+ 28.4406845mm,-7.7214228mm,
+ 29.5678283mm,-7.6205759mm,
+ 31.1586621mm,-7.2895661mm,
+ 31.4297879mm,-6.0140196mm,
+ 30.1111227mm,-5.0645767mm,
+ 29.1224438mm,-4.5139979mm,
+ 28.4358359mm,-4.2231400mm,
+ 28.0303721mm,-4.0977826mm,
+ 27.8955855mm,-4.0689443mm,
+ 27.2649410mm,-3.5878950mm) | rotate(90deg,0,0)
+wheelBore = cylinder(4.3mm,11mm,25) | rotate(90deg,0,0) | translate(0,0,2.5mm)
+wheelCut0 = cylinder(6.3200000mm,11mm,20) | rotate(90deg,0,0) | translate(17.8200000mm,0.0000000mm,2.5mm)
+wheelCut1 = cylinder(6.3200000mm,11mm,20) | rotate(90deg,0,0) | translate(11.1105883mm,13.9322370mm,2.5mm)
+wheelCut2 = cylinder(6.3200000mm,11mm,20) | rotate(90deg,0,0) | translate(-3.9653230mm,17.3732154mm,2.5mm)
+wheelCut3 = cylinder(6.3200000mm,11mm,20) | rotate(90deg,0,0) | translate(-16.0552652mm,7.7318082mm,2.5mm)
+wheelCut4 = cylinder(6.3200000mm,11mm,20) | rotate(90deg,0,0) | translate(-16.0552652mm,-7.7318082mm,2.5mm)
+wheelCut5 = cylinder(6.3200000mm,11mm,20) | rotate(90deg,0,0) | translate(-3.9653230mm,-17.3732154mm,2.5mm)
+wheelCut6 = cylinder(6.3200000mm,11mm,20) | rotate(90deg,0,0) | translate(11.1105883mm,-13.9322370mm,2.5mm)
+wheel = difference(wheelBlank,wheelBore,wheelCut0,wheelCut1,wheelCut2,wheelCut3,wheelCut4,wheelCut5,wheelCut6) | translate(-26.0000000mm,80mm,10mm) | material(2)
+pinionBlank = extrude(5mm,
+ 17.4748344mm,0.9381701mm,
+ 18.7508821mm,1.2701614mm,
+ 18.8629507mm,1.2860477mm,
+ 19.2035210mm,1.3693829mm,
+ 19.7887948mm,1.5850288mm,
+ 20.6471625mm,2.0263324mm,
+ 21.8158014mm,2.8409166mm,
+ 21.6259516mm,4.0395811mm,
+ 20.2627896mm,4.4531675mm,
+ 19.3100631mm,4.6076220mm,
+ 18.6867963mm,4.6318538mm,
+ 18.3371427mm,4.6058683mm,
+ 18.2256500mm,4.5863459mm,
+ 16.9094656mm,4.5077680mm,
+ 16.3296446mm,6.2922736mm,
+ 17.4406471mm,7.0023365mm,
+ 17.5423216mm,7.0520764mm,
+ 17.8404712mm,7.2365748mm,
+ 18.3304615mm,7.6225258mm,
+ 19.0104473mm,8.3074807mm,
+ 19.8701686mm,9.4433256mm,
+ 19.3192030mm,10.5246565mm,
+ 17.8949537mm,10.4967603mm,
+ 16.9411279mm,10.3492466mm,
+ 16.3408779mm,10.1796924mm,
+ 16.0163675mm,10.0469298mm,
+ 15.9163644mm,9.9939098mm,
+ 14.6888805mm,9.5124544mm,
+ 13.5859954mm,11.0304455mm,
+ 14.4232001mm,12.0490741mm,
+ 14.5045278mm,12.1277987mm,
+ 14.7310718mm,12.3954004mm,
+ 15.0778148mm,12.9138770mm,
+ 15.5128571mm,13.7754350mm,
+ 15.9795052mm,15.1213562mm,
+ 15.1213562mm,15.9795052mm,
+ 13.7754350mm,15.5128571mm,
+ 12.9138770mm,15.0778148mm,
+ 12.3954004mm,14.7310718mm,
+ 12.1277987mm,14.5045278mm,
+ 12.0490741mm,14.4232001mm,
+ 11.0304455mm,13.5859954mm,
+ 9.5124544mm,14.6888805mm,
+ 9.9939098mm,15.9163644mm,
+ 10.0469298mm,16.0163675mm,
+ 10.1796924mm,16.3408779mm,
+ 10.3492466mm,16.9411279mm,
+ 10.4967603mm,17.8949537mm,
+ 10.5246565mm,19.3192030mm,
+ 9.4433256mm,19.8701686mm,
+ 8.3074807mm,19.0104473mm,
+ 7.6225258mm,18.3304615mm,
+ 7.2365748mm,17.8404712mm,
+ 7.0520764mm,17.5423216mm,
+ 7.0023365mm,17.4406471mm,
+ 6.2922736mm,16.3296446mm,
+ 4.5077680mm,16.9094656mm,
+ 4.5863459mm,18.2256500mm,
+ 4.6058683mm,18.3371427mm,
+ 4.6318538mm,18.6867963mm,
+ 4.6076220mm,19.3100631mm,
+ 4.4531675mm,20.2627896mm,
+ 4.0395811mm,21.6259516mm,
+ 2.8409166mm,21.8158014mm,
+ 2.0263324mm,20.6471625mm,
+ 1.5850288mm,19.7887948mm,
+ 1.3693829mm,19.2035210mm,
+ 1.2860477mm,18.8629507mm,
+ 1.2701614mm,18.7508821mm,
+ 0.9381701mm,17.4748344mm,
+ -0.9381701mm,17.4748344mm,
+ -1.2701614mm,18.7508821mm,
+ -1.2860477mm,18.8629507mm,
+ -1.3693829mm,19.2035210mm,
+ -1.5850288mm,19.7887948mm,
+ -2.0263324mm,20.6471625mm,
+ -2.8409166mm,21.8158014mm,
+ -4.0395811mm,21.6259516mm,
+ -4.4531675mm,20.2627896mm,
+ -4.6076220mm,19.3100631mm,
+ -4.6318538mm,18.6867963mm,
+ -4.6058683mm,18.3371427mm,
+ -4.5863459mm,18.2256500mm,
+ -4.5077680mm,16.9094656mm,
+ -6.2922736mm,16.3296446mm,
+ -7.0023365mm,17.4406471mm,
+ -7.0520764mm,17.5423216mm,
+ -7.2365748mm,17.8404712mm,
+ -7.6225258mm,18.3304615mm,
+ -8.3074807mm,19.0104473mm,
+ -9.4433256mm,19.8701686mm,
+ -10.5246565mm,19.3192030mm,
+ -10.4967603mm,17.8949537mm,
+ -10.3492466mm,16.9411279mm,
+ -10.1796924mm,16.3408779mm,
+ -10.0469298mm,16.0163675mm,
+ -9.9939098mm,15.9163644mm,
+ -9.5124544mm,14.6888805mm,
+ -11.0304455mm,13.5859954mm,
+ -12.0490741mm,14.4232001mm,
+ -12.1277987mm,14.5045278mm,
+ -12.3954004mm,14.7310718mm,
+ -12.9138770mm,15.0778148mm,
+ -13.7754350mm,15.5128571mm,
+ -15.1213562mm,15.9795052mm,
+ -15.9795052mm,15.1213562mm,
+ -15.5128571mm,13.7754350mm,
+ -15.0778148mm,12.9138770mm,
+ -14.7310718mm,12.3954004mm,
+ -14.5045278mm,12.1277987mm,
+ -14.4232001mm,12.0490741mm,
+ -13.5859954mm,11.0304455mm,
+ -14.6888805mm,9.5124544mm,
+ -15.9163644mm,9.9939098mm,
+ -16.0163675mm,10.0469298mm,
+ -16.3408779mm,10.1796924mm,
+ -16.9411279mm,10.3492466mm,
+ -17.8949537mm,10.4967603mm,
+ -19.3192030mm,10.5246565mm,
+ -19.8701686mm,9.4433256mm,
+ -19.0104473mm,8.3074807mm,
+ -18.3304615mm,7.6225258mm,
+ -17.8404712mm,7.2365748mm,
+ -17.5423216mm,7.0520764mm,
+ -17.4406471mm,7.0023365mm,
+ -16.3296446mm,6.2922736mm,
+ -16.9094656mm,4.5077680mm,
+ -18.2256500mm,4.5863459mm,
+ -18.3371427mm,4.6058683mm,
+ -18.6867963mm,4.6318538mm,
+ -19.3100631mm,4.6076220mm,
+ -20.2627896mm,4.4531675mm,
+ -21.6259516mm,4.0395811mm,
+ -21.8158014mm,2.8409166mm,
+ -20.6471625mm,2.0263324mm,
+ -19.7887948mm,1.5850288mm,
+ -19.2035210mm,1.3693829mm,
+ -18.8629507mm,1.2860477mm,
+ -18.7508821mm,1.2701614mm,
+ -17.4748344mm,0.9381701mm,
+ -17.4748344mm,-0.9381701mm,
+ -18.7508821mm,-1.2701614mm,
+ -18.8629507mm,-1.2860477mm,
+ -19.2035210mm,-1.3693829mm,
+ -19.7887948mm,-1.5850288mm,
+ -20.6471625mm,-2.0263324mm,
+ -21.8158014mm,-2.8409166mm,
+ -21.6259516mm,-4.0395811mm,
+ -20.2627896mm,-4.4531675mm,
+ -19.3100631mm,-4.6076220mm,
+ -18.6867963mm,-4.6318538mm,
+ -18.3371427mm,-4.6058683mm,
+ -18.2256500mm,-4.5863459mm,
+ -16.9094656mm,-4.5077680mm,
+ -16.3296446mm,-6.2922736mm,
+ -17.4406471mm,-7.0023365mm,
+ -17.5423216mm,-7.0520764mm,
+ -17.8404712mm,-7.2365748mm,
+ -18.3304615mm,-7.6225258mm,
+ -19.0104473mm,-8.3074807mm,
+ -19.8701686mm,-9.4433256mm,
+ -19.3192030mm,-10.5246565mm,
+ -17.8949537mm,-10.4967603mm,
+ -16.9411279mm,-10.3492466mm,
+ -16.3408779mm,-10.1796924mm,
+ -16.0163675mm,-10.0469298mm,
+ -15.9163644mm,-9.9939098mm,
+ -14.6888805mm,-9.5124544mm,
+ -13.5859954mm,-11.0304455mm,
+ -14.4232001mm,-12.0490741mm,
+ -14.5045278mm,-12.1277987mm,
+ -14.7310718mm,-12.3954004mm,
+ -15.0778148mm,-12.9138770mm,
+ -15.5128571mm,-13.7754350mm,
+ -15.9795052mm,-15.1213562mm,
+ -15.1213562mm,-15.9795052mm,
+ -13.7754350mm,-15.5128571mm,
+ -12.9138770mm,-15.0778148mm,
+ -12.3954004mm,-14.7310718mm,
+ -12.1277987mm,-14.5045278mm,
+ -12.0490741mm,-14.4232001mm,
+ -11.0304455mm,-13.5859954mm,
+ -9.5124544mm,-14.6888805mm,
+ -9.9939098mm,-15.9163644mm,
+ -10.0469298mm,-16.0163675mm,
+ -10.1796924mm,-16.3408779mm,
+ -10.3492466mm,-16.9411279mm,
+ -10.4967603mm,-17.8949537mm,
+ -10.5246565mm,-19.3192030mm,
+ -9.4433256mm,-19.8701686mm,
+ -8.3074807mm,-19.0104473mm,
+ -7.6225258mm,-18.3304615mm,
+ -7.2365748mm,-17.8404712mm,
+ -7.0520764mm,-17.5423216mm,
+ -7.0023365mm,-17.4406471mm,
+ -6.2922736mm,-16.3296446mm,
+ -4.5077680mm,-16.9094656mm,
+ -4.5863459mm,-18.2256500mm,
+ -4.6058683mm,-18.3371427mm,
+ -4.6318538mm,-18.6867963mm,
+ -4.6076220mm,-19.3100631mm,
+ -4.4531675mm,-20.2627896mm,
+ -4.0395811mm,-21.6259516mm,
+ -2.8409166mm,-21.8158014mm,
+ -2.0263324mm,-20.6471625mm,
+ -1.5850288mm,-19.7887948mm,
+ -1.3693829mm,-19.2035210mm,
+ -1.2860477mm,-18.8629507mm,
+ -1.2701614mm,-18.7508821mm,
+ -0.9381701mm,-17.4748344mm,
+ 0.9381701mm,-17.4748344mm,
+ 1.2701614mm,-18.7508821mm,
+ 1.2860477mm,-18.8629507mm,
+ 1.3693829mm,-19.2035210mm,
+ 1.5850288mm,-19.7887948mm,
+ 2.0263324mm,-20.6471625mm,
+ 2.8409166mm,-21.8158014mm,
+ 4.0395811mm,-21.6259516mm,
+ 4.4531675mm,-20.2627896mm,
+ 4.6076220mm,-19.3100631mm,
+ 4.6318538mm,-18.6867963mm,
+ 4.6058683mm,-18.3371427mm,
+ 4.5863459mm,-18.2256500mm,
+ 4.5077680mm,-16.9094656mm,
+ 6.2922736mm,-16.3296446mm,
+ 7.0023365mm,-17.4406471mm,
+ 7.0520764mm,-17.5423216mm,
+ 7.2365748mm,-17.8404712mm,
+ 7.6225258mm,-18.3304615mm,
+ 8.3074807mm,-19.0104473mm,
+ 9.4433256mm,-19.8701686mm,
+ 10.5246565mm,-19.3192030mm,
+ 10.4967603mm,-17.8949537mm,
+ 10.3492466mm,-16.9411279mm,
+ 10.1796924mm,-16.3408779mm,
+ 10.0469298mm,-16.0163675mm,
+ 9.9939098mm,-15.9163644mm,
+ 9.5124544mm,-14.6888805mm,
+ 11.0304455mm,-13.5859954mm,
+ 12.0490741mm,-14.4232001mm,
+ 12.1277987mm,-14.5045278mm,
+ 12.3954004mm,-14.7310718mm,
+ 12.9138770mm,-15.0778148mm,
+ 13.7754350mm,-15.5128571mm,
+ 15.1213562mm,-15.9795052mm,
+ 15.9795052mm,-15.1213562mm,
+ 15.5128571mm,-13.7754350mm,
+ 15.0778148mm,-12.9138770mm,
+ 14.7310718mm,-12.3954004mm,
+ 14.5045278mm,-12.1277987mm,
+ 14.4232001mm,-12.0490741mm,
+ 13.5859954mm,-11.0304455mm,
+ 14.6888805mm,-9.5124544mm,
+ 15.9163644mm,-9.9939098mm,
+ 16.0163675mm,-10.0469298mm,
+ 16.3408779mm,-10.1796924mm,
+ 16.9411279mm,-10.3492466mm,
+ 17.8949537mm,-10.4967603mm,
+ 19.3192030mm,-10.5246565mm,
+ 19.8701686mm,-9.4433256mm,
+ 19.0104473mm,-8.3074807mm,
+ 18.3304615mm,-7.6225258mm,
+ 17.8404712mm,-7.2365748mm,
+ 17.5423216mm,-7.0520764mm,
+ 17.4406471mm,-7.0023365mm,
+ 16.3296446mm,-6.2922736mm,
+ 16.9094656mm,-4.5077680mm,
+ 18.2256500mm,-4.5863459mm,
+ 18.3371427mm,-4.6058683mm,
+ 18.6867963mm,-4.6318538mm,
+ 19.3100631mm,-4.6076220mm,
+ 20.2627896mm,-4.4531675mm,
+ 21.6259516mm,-4.0395811mm,
+ 21.8158014mm,-2.8409166mm,
+ 20.6471625mm,-2.0263324mm,
+ 19.7887948mm,-1.5850288mm,
+ 19.2035210mm,-1.3693829mm,
+ 18.8629507mm,-1.2860477mm,
+ 18.7508821mm,-1.2701614mm,
+ 17.4748344mm,-0.9381701mm) | rotate(90deg,0,0)
+pinionBore = cylinder(4.3mm,11mm,25) | rotate(90deg,0,0) | translate(0,0,2.5mm)
+pinionCut0 = cylinder(4.1000000mm,11mm,20) | rotate(90deg,0,0) | translate(11.4176772mm,1.8083824mm,2.5mm)
+pinionCut1 = cylinder(4.1000000mm,11mm,20) | rotate(90deg,0,0) | translate(4.1427335mm,10.7921897mm,2.5mm)
+pinionCut2 = cylinder(4.1000000mm,11mm,20) | rotate(90deg,0,0) | translate(-7.2749437mm,8.9838073mm,2.5mm)
+pinionCut3 = cylinder(4.1000000mm,11mm,20) | rotate(90deg,0,0) | translate(-11.4176772mm,-1.8083824mm,2.5mm)
+pinionCut4 = cylinder(4.1000000mm,11mm,20) | rotate(90deg,0,0) | translate(-4.1427335mm,-10.7921897mm,2.5mm)
+pinionCut5 = cylinder(4.1000000mm,11mm,20) | rotate(90deg,0,0) | translate(7.2749437mm,-8.9838073mm,2.5mm)
+pinion = difference(pinionBlank,pinionBore,pinionCut0,pinionCut1,pinionCut2,pinionCut3,pinionCut4,pinionCut5) | translate(24.3200000mm,80mm,10mm) | material(11)

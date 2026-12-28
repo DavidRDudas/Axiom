@@ -1,0 +1,17 @@
+{
+  "start_s": 0,
+  "end_s": 2,
+  "steps": 64,
+  "max_depth": 2,
+  "groups": [
+    {
+      "left": [
+        "wheel"
+      ],
+      "right": [
+        "pinion"
+      ],
+      "minimum_m": 0.0001
+    }
+  ]
+}

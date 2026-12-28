@@ -1,0 +1,22 @@
+{
+  "root": "bank",
+  "rules": {
+    "bank": { "op": "split", "axis": "x", "percent": 48, "first": "quay", "second": "ridge" },
+    "quay": { "op": "split", "axis": "z", "percent": 48, "first": "village", "second": "landmark" },
+    "ridge": { "op": "repeat", "axis": "z", "count": 2, "rule": "border" },
+    "village": { "op": "choice", "options": [
+      { "weight": 3, "rule": "cottage" }, { "weight": 2, "rule": "hall" }
+    ] },
+    "landmark": { "op": "choice", "options": [
+      { "weight": 2, "rule": "mill" }, { "weight": 2, "rule": "tower" }, { "weight": 1, "rule": "hall" }
+    ] },
+    "border": { "op": "choice", "options": [
+      { "weight": 5, "rule": "green" }, { "weight": 2, "rule": "cottage" }, { "weight": 1, "rule": "hall" }
+    ] },
+    "green": { "op": "leaf", "kind": "green" },
+    "cottage": { "op": "leaf", "kind": "cottage" },
+    "hall": { "op": "leaf", "kind": "hall" },
+    "mill": { "op": "leaf", "kind": "mill" },
+    "tower": { "op": "leaf", "kind": "tower" }
+  }
+}

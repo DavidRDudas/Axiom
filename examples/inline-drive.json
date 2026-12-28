@@ -1,0 +1,5 @@
+{
+  "stroke_mm": 96, "speed_rpm": 250, "slider_kg": 2.4,
+  "resistance_n": 120, "drag_ns_m": 8,
+  "max_torque_nm": 7.55, "max_side_n": 80, "max_rod_mm": 350
+}

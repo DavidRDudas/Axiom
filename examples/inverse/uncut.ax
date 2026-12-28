@@ -1,0 +1,6 @@
+# Same stock and placements as cassette before drilling.
+blank = box(60mm,23mm,49mm)
+part = instance(blank) | rotate(28deg,15deg,-11deg)
+a = instance(part) | translate(-86mm,31mm,8mm)
+b = instance(part) | translate(0,31mm,0)
+c = instance(part) | translate(86mm,31mm,-8mm)

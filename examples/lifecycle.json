@@ -1,0 +1,95 @@
+{
+  "rotor": {
+    "start": {
+      "layout": "between",
+      "diameter_mm": 10,
+      "span_mm": 160,
+      "gap_mm": 0.7
+    },
+    "catalog": {
+      "layouts": [
+        "between",
+        "overhung"
+      ],
+      "diameters_mm": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "spans_mm": [
+        160,
+        180,
+        200,
+        220
+      ],
+      "gaps_mm": [
+        0.25,
+        0.35,
+        0.45,
+        0.55,
+        0.7,
+        0.9,
+        1.2,
+        1.6,
+        2.2,
+        3,
+        4
+      ]
+    },
+    "variation": {
+      "diameter_mm": 0.08,
+      "span_mm": 0.5,
+      "overhang_mm": 0.5,
+      "gap_mm": 0.08,
+      "mass_pct": 3,
+      "unbalance_pct": 20,
+      "support_pct": 10
+    },
+    "material": {
+      "modulus_mpa": 210000,
+      "yield_mpa": 340,
+      "ultimate_mpa": 510,
+      "coefficient_mpa": 600.75,
+      "exponent": 0.066573,
+      "stress_factor": 1.2
+    },
+    "support_n_mm": 10000,
+    "shaft_fraction": 0.48,
+    "overhang_mm": 60,
+    "damping": 0.025,
+    "unbalance_gmm": 26,
+    "min_gap_mm": 0.15,
+    "max_damage": 0.5,
+    "gap_cost_g_per_mm": 55,
+    "duty": [
+      {
+        "rpm": 5800,
+        "radial_n": 425,
+        "cycles": 450000
+      },
+      {
+        "rpm": 7200,
+        "radial_n": 300,
+        "cycles": 1500000
+      }
+    ],
+    "budget": 1024
+  },
+  "service": {
+    "end_rpm": 16000,
+    "ramp_s": 0.55,
+    "hold_s": 0.1,
+    "rate_mm3_nm": 3e-7,
+    "wear_limit_mm": 0.15,
+    "load_pct": 4,
+    "coefficient_pct": 4,
+    "damping_pct": 20,
+    "ramp_pct": 20,
+    "wear_pct": 50
+  }
+}

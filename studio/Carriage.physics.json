@@ -1,0 +1,22 @@
+{
+  "name": "Rail",
+  "gravity": [0, -9.81, 0],
+  "hz": 120,
+  "steps": 360,
+  "bodies": [{
+    "name": "Carriage",
+    "kind": "slider",
+    "members": ["saddle", "topPlate", "slotA", "slotB", "marker", "boltA", "boltB", "boltC", "boltD", "socketA", "socketB", "socketC", "socketD"],
+    "pivot_part": "saddle",
+    "axis": [1, 0, 0],
+    "mass_kg": 0.4,
+    "initial": 0,
+    "velocity": 0.32,
+    "limits": [0, 0.13],
+    "obstacles": ["stop"],
+    "restitution": 0.82,
+    "spring": 1.5,
+    "equilibrium": 0.05,
+    "damping": 0.05
+  }]
+}

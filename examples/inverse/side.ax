@@ -1,0 +1,4 @@
+# Face contact along Z. A narrower stem sits off-centre.
+base = box(106mm,58mm,30mm)
+stem = box(33mm,35mm,70mm) | translate(-20mm,4mm,50mm)
+side = union(base,stem) | rotate(27deg,52deg,-3deg) | translate(0,67mm,0)

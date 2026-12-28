@@ -1,0 +1,335 @@
+{
+  "rpm": 8840,
+  "unit": "g_mm",
+  "signal": "millivolts_rms",
+  "errors": {
+    "amplitude": 0.5,
+    "phase_deg": 0.5
+  },
+  "weight_error": 0,
+  "angle_error_deg": 0,
+  "runs": [
+    {
+      "weights": [
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          91,
+          111
+        ],
+        [
+          88,
+          -72
+        ],
+        [
+          64,
+          -77
+        ],
+        [
+          84,
+          113
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 60,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          93,
+          106
+        ],
+        [
+          97,
+          -72
+        ],
+        [
+          67,
+          -77
+        ],
+        [
+          94,
+          113
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 60,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          85,
+          111
+        ],
+        [
+          86,
+          -70
+        ],
+        [
+          63,
+          -75
+        ],
+        [
+          77,
+          114
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 60,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          86,
+          112
+        ],
+        [
+          96,
+          -70
+        ],
+        [
+          64,
+          -75
+        ],
+        [
+          76,
+          114
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 60,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          103,
+          111
+        ],
+        [
+          98,
+          -73
+        ],
+        [
+          74.3,
+          -76
+        ],
+        [
+          83.5,
+          108
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 60,
+          "phase_deg": 180
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          91,
+          116
+        ],
+        [
+          80,
+          -72
+        ],
+        [
+          61,
+          -77
+        ],
+        [
+          74,
+          114
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 60,
+          "phase_deg": 180
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          101,
+          111
+        ],
+        [
+          92,
+          -74
+        ],
+        [
+          65,
+          -79
+        ],
+        [
+          91,
+          112
+        ]
+      ]
+    },
+    {
+      "weights": [
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 60,
+          "phase_deg": 180
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ],
+      "readings": [
+        [
+          99,
+          111
+        ],
+        [
+          92,
+          -75
+        ],
+        [
+          65,
+          -80
+        ],
+        [
+          92,
+          112
+        ]
+      ]
+    }
+  ],
+  "target": [
+    {
+      "magnitude": 0,
+      "phase_deg": 0
+    },
+    {
+      "magnitude": 0,
+      "phase_deg": 0
+    },
+    {
+      "magnitude": 0,
+      "phase_deg": 0
+    },
+    {
+      "magnitude": 60,
+      "phase_deg": 180
+    }
+  ]
+}

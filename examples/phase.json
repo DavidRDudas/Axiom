@@ -1,0 +1,769 @@
+{
+  "machine_id": "TAMU / TRC-B&C-1-04",
+  "phase": "auto",
+  "probes": [
+    "CX",
+    "CY"
+  ],
+  "disks": [
+    {
+      "label": "drive",
+      "rotation": "infer",
+      "trials": [
+        {
+          "rpm": 1700,
+          "readings": [
+            {
+              "magnitude": 12.4115,
+              "phase_deg": -172.0227
+            },
+            {
+              "magnitude": 6.6176,
+              "phase_deg": -72.4538
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 1900,
+          "readings": [
+            {
+              "magnitude": 15.9338,
+              "phase_deg": -170.7198
+            },
+            {
+              "magnitude": 8.0201,
+              "phase_deg": -68.224
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2100,
+          "readings": [
+            {
+              "magnitude": 18.5615,
+              "phase_deg": -163.0543
+            },
+            {
+              "magnitude": 8.9112,
+              "phase_deg": -63.0003
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2300,
+          "readings": [
+            {
+              "magnitude": 20.4148,
+              "phase_deg": -158.7881
+            },
+            {
+              "magnitude": 9.7213,
+              "phase_deg": -63.7857
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2500,
+          "readings": [
+            {
+              "magnitude": 23.8323,
+              "phase_deg": -158.7881
+            },
+            {
+              "magnitude": 12.3947,
+              "phase_deg": -68.4376
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2700,
+          "readings": [
+            {
+              "magnitude": 27.5693,
+              "phase_deg": -152.4193
+            },
+            {
+              "magnitude": 14.1976,
+              "phase_deg": -61.4061
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2900,
+          "readings": [
+            {
+              "magnitude": 31.8962,
+              "phase_deg": -151.1967
+            },
+            {
+              "magnitude": 17.6201,
+              "phase_deg": -65.2059
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3100,
+          "readings": [
+            {
+              "magnitude": 34.5113,
+              "phase_deg": -148.3812
+            },
+            {
+              "magnitude": 21.3059,
+              "phase_deg": -64.6636
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3300,
+          "readings": [
+            {
+              "magnitude": 39.7355,
+              "phase_deg": -146.8564
+            },
+            {
+              "magnitude": 23.8373,
+              "phase_deg": -61.4061
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3500,
+          "readings": [
+            {
+              "magnitude": 46.7736,
+              "phase_deg": -143.2747
+            },
+            {
+              "magnitude": 29.326,
+              "phase_deg": -61.4061
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3700,
+          "readings": [
+            {
+              "magnitude": 55.9202,
+              "phase_deg": -135.3616
+            },
+            {
+              "magnitude": 34.0852,
+              "phase_deg": -58.7546
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3900,
+          "readings": [
+            {
+              "magnitude": 62.0339,
+              "phase_deg": -126.298
+            },
+            {
+              "magnitude": 39.2155,
+              "phase_deg": -58.3559
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4100,
+          "readings": [
+            {
+              "magnitude": 67.1535,
+              "phase_deg": -119.8436
+            },
+            {
+              "magnitude": 48.0395,
+              "phase_deg": -53.5721
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4300,
+          "readings": [
+            {
+              "magnitude": 72.0407,
+              "phase_deg": -107.177
+            },
+            {
+              "magnitude": 63.1026,
+              "phase_deg": -48.9571
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4500,
+          "readings": [
+            {
+              "magnitude": 83.6034,
+              "phase_deg": -94.6577
+            },
+            {
+              "magnitude": 82.2573,
+              "phase_deg": -44.6487
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4700,
+          "readings": [
+            {
+              "magnitude": 76.647,
+              "phase_deg": -88.9615
+            },
+            {
+              "magnitude": 100.9797,
+              "phase_deg": -28.8005
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4900,
+          "readings": [
+            {
+              "magnitude": 63.8993,
+              "phase_deg": -81.4713
+            },
+            {
+              "magnitude": 103.7238,
+              "phase_deg": -7.094
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "free",
+      "rotation": "infer",
+      "trials": [
+        {
+          "rpm": 1700,
+          "readings": [
+            {
+              "magnitude": 8.8974,
+              "phase_deg": -170.9826
+            },
+            {
+              "magnitude": 5.3225,
+              "phase_deg": -75.1074
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 1900,
+          "readings": [
+            {
+              "magnitude": 10.6451,
+              "phase_deg": -170.8727
+            },
+            {
+              "magnitude": 7.1497,
+              "phase_deg": -72.551
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2100,
+          "readings": [
+            {
+              "magnitude": 13.2499,
+              "phase_deg": -162.2675
+            },
+            {
+              "magnitude": 7.2252,
+              "phase_deg": -67.3852
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2300,
+          "readings": [
+            {
+              "magnitude": 15.0937,
+              "phase_deg": -155.648
+            },
+            {
+              "magnitude": 8.8974,
+              "phase_deg": -67.5823
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2500,
+          "readings": [
+            {
+              "magnitude": 17.7261,
+              "phase_deg": -155.6477
+            },
+            {
+              "magnitude": 10.6451,
+              "phase_deg": -70.4194
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2700,
+          "readings": [
+            {
+              "magnitude": 22.2434,
+              "phase_deg": -148.1819
+            },
+            {
+              "magnitude": 12.4722,
+              "phase_deg": -62.4126
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 2900,
+          "readings": [
+            {
+              "magnitude": 24.8171,
+              "phase_deg": -150.3231
+            },
+            {
+              "magnitude": 14.2199,
+              "phase_deg": -66.923
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3100,
+          "readings": [
+            {
+              "magnitude": 25.8182,
+              "phase_deg": -146.5612
+            },
+            {
+              "magnitude": 17.7398,
+              "phase_deg": -72.6659
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3300,
+          "readings": [
+            {
+              "magnitude": 31.1133,
+              "phase_deg": -143.9541
+            },
+            {
+              "magnitude": 19.7147,
+              "phase_deg": -71.1707
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3500,
+          "readings": [
+            {
+              "magnitude": 37.847,
+              "phase_deg": -140.3731
+            },
+            {
+              "magnitude": 23.6478,
+              "phase_deg": -71.2883
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3700,
+          "readings": [
+            {
+              "magnitude": 45.0448,
+              "phase_deg": -130.5395
+            },
+            {
+              "magnitude": 31.1408,
+              "phase_deg": -67.7111
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 3900,
+          "readings": [
+            {
+              "magnitude": 52.3661,
+              "phase_deg": -121.5052
+            },
+            {
+              "magnitude": 35.3129,
+              "phase_deg": -64.5536
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4100,
+          "readings": [
+            {
+              "magnitude": 57.4296,
+              "phase_deg": -112.2054
+            },
+            {
+              "magnitude": 48.0017,
+              "phase_deg": -58.4311
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4300,
+          "readings": [
+            {
+              "magnitude": 61.2448,
+              "phase_deg": -94.9304
+            },
+            {
+              "magnitude": 67.8837,
+              "phase_deg": -48.4592
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4500,
+          "readings": [
+            {
+              "magnitude": 71.0759,
+              "phase_deg": -83.8691
+            },
+            {
+              "magnitude": 82.1735,
+              "phase_deg": -40.9012
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4700,
+          "readings": [
+            {
+              "magnitude": 66.7302,
+              "phase_deg": -79.8091
+            },
+            {
+              "magnitude": 93.431,
+              "phase_deg": -24.3487
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        },
+        {
+          "rpm": 4900,
+          "readings": [
+            {
+              "magnitude": 55.4408,
+              "phase_deg": -73.3589
+            },
+            {
+              "magnitude": 96.4254,
+              "phase_deg": -1.627
+            }
+          ],
+          "addition": {
+            "magnitude": 271.59999999999997,
+            "phase_deg": 0
+          }
+        }
+      ]
+    }
+  ],
+  "separation_rpm": 100,
+  "max_extension_rpm": 0,
+  "mode_rpm": [
+    2600,
+    2700,
+    2800,
+    2900,
+    3000,
+    3100,
+    3200,
+    3300,
+    3400,
+    3500,
+    3600,
+    3700,
+    3800,
+    3900,
+    4000,
+    4100,
+    4200,
+    4300,
+    4400,
+    4500,
+    4600,
+    4700,
+    4800,
+    4900,
+    5000,
+    5100,
+    5200,
+    5300,
+    5400,
+    5500,
+    5600,
+    5700,
+    5800,
+    5900,
+    6000
+  ],
+  "damping_ratios": [
+    0.02,
+    0.035,
+    0.05,
+    0.07,
+    0.09,
+    0.12,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "targets": [
+    {
+      "id": "7.25-0-1800",
+      "rpm": 1800,
+      "weights": [
+        {
+          "magnitude": 507.5,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "7.25-0-2600",
+      "rpm": 2600,
+      "weights": [
+        {
+          "magnitude": 507.5,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "7.25-0-3400",
+      "rpm": 3400,
+      "weights": [
+        {
+          "magnitude": 507.5,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "7.25-0-4000",
+      "rpm": 4000,
+      "weights": [
+        {
+          "magnitude": 507.5,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "7.25-0-4200",
+      "rpm": 4200,
+      "weights": [
+        {
+          "magnitude": 507.5,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "7.25-0-4400",
+      "rpm": 4400,
+      "weights": [
+        {
+          "magnitude": 507.5,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "7.25-0-4600",
+      "rpm": 4600,
+      "weights": [
+        {
+          "magnitude": 507.5,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "7.25-0-4800",
+      "rpm": 4800,
+      "weights": [
+        {
+          "magnitude": 507.5,
+          "phase_deg": 0
+        },
+        {
+          "magnitude": 0,
+          "phase_deg": 0
+        }
+      ]
+    }
+  ]
+}

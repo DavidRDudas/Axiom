@@ -1,0 +1,4 @@
+# Cross-drilled through X, different aspect ratio and facet count from the fitter.
+blank = box(42mm,63mm,94mm)
+cut = cylinder(15mm,68mm,37) | rotate(0,0,90deg) | translate(0,-6mm,12mm)
+sleeve = difference(blank,cut) | rotate(-4deg,23deg,51deg) | translate(0,55mm,0)

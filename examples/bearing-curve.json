@@ -1,0 +1,38 @@
+{
+  "diameter_mm": 14,
+  "contact": {
+    "kind": "installed",
+    "count": 9,
+    "half_pitch": true,
+    "coefficient": 340000,
+    "gap_mm": 0.0075,
+    "pitch_mm": 29,
+    "interference_um": 3,
+    "inner_minus_outer_k": 10,
+    "expansion_per_k": 0.000012,
+    "race": {
+      "mean_diameter_mm": 39,
+      "width_mm": 13,
+      "thickness_mm": 3,
+      "modulus_mpa": 210000,
+      "backing_n_mm3": 200,
+      "harmonics": 12
+    },
+    "film": {
+      "thickness_um": 0.35,
+      "area_mm2": 0.4,
+      "bulk_mpa": 1800
+    }
+  },
+  "loads_n": [
+    100,
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1400,
+    1600
+  ]
+}

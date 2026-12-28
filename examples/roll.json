@@ -1,0 +1,30 @@
+{
+  "rpm": 1080,
+  "unit": "grams_at_fixed_radius",
+  "reading_unit": "displacement_mm",
+  "absolute_error": 0.004201680672268907,
+  "runs": [
+    {
+      "weight": {
+        "magnitude": 3,
+        "phase_deg": 60
+      },
+      "readings": [
+        0.7478991596638656
+      ]
+    },
+    {
+      "weight": {
+        "magnitude": 7,
+        "phase_deg": 60
+      },
+      "readings": [
+        0.9747899159663865
+      ]
+    }
+  ],
+  "target": {
+    "magnitude": 5,
+    "phase_deg": 60
+  }
+}

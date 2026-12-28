@@ -1,0 +1,50 @@
+{
+  "start_s": 0,
+  "end_s": 12,
+  "steps": 288,
+  "max_depth": 4,
+  "groups": [
+    {
+      "left": [
+        "ne_p01__sail0",
+        "ne_p01__sail1",
+        "ne_p01__sail2",
+        "ne_p01__sail3",
+        "ne_p01__spar0",
+        "ne_p01__spar1",
+        "ne_p01__spar2",
+        "ne_p01__spar3"
+      ],
+      "right": [
+        "ne_p01__body",
+        "ne_p01__cap",
+        "ne_p01__band",
+        "ne_p01__foot",
+        "ne_p01__gate",
+        "ne_p01__step"
+      ],
+      "minimum_m": 0.3
+    },
+    {
+      "left": [
+        "se_p01__sail0",
+        "se_p01__sail1",
+        "se_p01__sail2",
+        "se_p01__sail3",
+        "se_p01__spar0",
+        "se_p01__spar1",
+        "se_p01__spar2",
+        "se_p01__spar3"
+      ],
+      "right": [
+        "se_p01__body",
+        "se_p01__cap",
+        "se_p01__band",
+        "se_p01__foot",
+        "se_p01__gate",
+        "se_p01__step"
+      ],
+      "minimum_m": 0.3
+    }
+  ]
+}

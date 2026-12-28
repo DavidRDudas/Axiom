@@ -1,0 +1,36 @@
+{
+  "kind": "journal",
+  "diameter_mm": 25,
+  "points": [
+    {
+      "rpm": 1500,
+      "load_n": 200,
+      "journal": { "length_mm": 10, "radial_clearance_um": 25, "viscosity_mpa_s": 16 }
+    },
+    {
+      "rpm": 3000,
+      "load_n": 200,
+      "journal": { "length_mm": 10, "radial_clearance_um": 25, "viscosity_mpa_s": 16 }
+    },
+    {
+      "rpm": 4500,
+      "load_n": 200,
+      "journal": { "length_mm": 10, "radial_clearance_um": 25, "viscosity_mpa_s": 16 }
+    },
+    {
+      "rpm": 3000,
+      "load_n": 400,
+      "journal": { "length_mm": 10, "radial_clearance_um": 25, "viscosity_mpa_s": 16 }
+    },
+    {
+      "rpm": 3000,
+      "load_n": 200,
+      "journal": { "length_mm": 10, "radial_clearance_um": 35, "viscosity_mpa_s": 16 }
+    },
+    {
+      "rpm": 3000,
+      "load_n": 200,
+      "journal": { "length_mm": 10, "radial_clearance_um": 25, "viscosity_mpa_s": 8 }
+    }
+  ]
+}

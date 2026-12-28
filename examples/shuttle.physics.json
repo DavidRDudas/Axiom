@@ -1,0 +1,4 @@
+{
+  "name":"Rebound","gravity":[0,-9.81,0],"hz":120,"steps":240,
+  "bodies":[{"name":"Ram","kind":"slider","members":["saddle","label"],"pivot_part":"saddle","axis":[1,0,0],"mass_kg":0.4,"initial":0,"velocity":0.32,"limits":[0,0.23],"obstacles":["stop"],"restitution":0.72,"spring":1.5,"equilibrium":0.05,"damping":0.05}]
+}

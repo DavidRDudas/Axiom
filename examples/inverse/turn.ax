@@ -1,0 +1,3 @@
+# Tilted rectangular solid.
+param roll = 21deg
+p = box(108mm,48mm,70mm) | rotate(roll,-32deg,16deg) | translate(20mm,65mm,-15mm)

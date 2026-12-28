@@ -1,0 +1,54 @@
+# Linear carriage  /  Y up  /  Top plate and saddle travel together.
+param length = 320mm
+param carriage = 84mm
+param start = -65mm
+param lift = 0mm
+param railRadius = 7mm
+param edge = 3mm
+
+finish(1,0.050,0.085,0.140,0.35,0.52)
+finish(2,0.54,0.66,0.80,0.20,0.88)
+finish(3,0.98,0.155,0.018,0.26,0.20)
+finish(4,0.011,0.018,0.031,0.48,0.31)
+finish(5,0.94,0.485,0.068,0.25,0.70)
+finish(6,0.12,0.195,0.31,0.32,0.54)
+
+base = beveled_box(length,22mm,146mm,edge) | translate(0,11mm,0) | material(1)
+railBed = beveled_box(length-16mm,6mm,124mm,2mm) | translate(0,25mm,0) | material(6)
+groove = box(length-40mm,2mm,39mm) | translate(0,29mm,0) | material(4)
+bracket = beveled_box(22mm,60mm,112mm,edge)
+leftSupport = translate(bracket,11mm-length/2+8mm,58mm,0) | material(1)
+rightSupport = translate(bracket,length/2-19mm,58mm,0) | material(1)
+guide = cylinder(railRadius,length-60mm,64) | rotate(0,0,90deg) | material(2)
+frontRail = translate(guide,0,61mm,37mm)
+rearRail = translate(guide,0,61mm,-37mm)
+centerRod = cylinder(8mm,length-60mm,48) | rotate(0,0,90deg) | translate(0,54mm,0) | material(4)
+
+blank = beveled_box(carriage,49mm,114mm,edge)
+bore = cylinder(railRadius+1mm,carriage+10mm,40) | rotate(0,0,90deg)
+passage = cylinder(10mm,carriage+10mm,40) | rotate(0,0,90deg)
+saddle = difference(blank,translate(bore,0,-3mm,37mm),translate(bore,0,-3mm,-37mm),translate(passage,0,-10mm,0))
+    | translate(start,64mm,0) | material(3)
+topPlate = beveled_box(carriage+6mm,12mm,124mm,edge) | translate(start,94.5mm,0) | material(1)
+slot = box(carriage-6mm,1mm,7mm) | material(4)
+slotA = translate(slot,start,101mm,-15mm)
+slotB = translate(slot,start,101mm,15mm)
+marker = beveled_box(29mm,9mm,2mm,0.6mm) | translate(start,64mm,58mm) | material(4)
+bolt = cylinder(6mm,5mm,6) | material(2)
+boltA = translate(bolt,start-carriage/3,103mm,44mm)
+boltB = translate(bolt,start+carriage/3,103mm,44mm)
+boltC = translate(bolt,start-carriage/3,103mm,-44mm)
+boltD = translate(bolt,start+carriage/3,103mm,-44mm)
+socket = cylinder(3mm,0.3mm,6) | material(4)
+socketA = translate(socket,start-carriage/3,105.65mm,44mm)
+socketB = translate(socket,start+carriage/3,105.65mm,44mm)
+socketC = translate(socket,start-carriage/3,105.65mm,-44mm)
+socketD = translate(socket,start+carriage/3,105.65mm,-44mm)
+
+stop = beveled_box(15mm,32mm,15mm,2mm) | translate(length/4,44mm+lift,51mm) | material(5)
+cap = cylinder(11mm,4mm,48) | rotate(0,0,90deg) | material(2)
+capA = translate(cap,length/2-6mm,61mm,37mm)
+capB = translate(cap,length/2-6mm,61mm,-37mm)
+hub = cylinder(20mm,13mm,64) | rotate(0,0,90deg) | translate(length/2-1.5mm,54mm,0) | material(6)
+dial = cylinder(15mm,20mm,12) | rotate(0,0,90deg) | translate(length/2+15mm,54mm,0) | material(3)
+nut = cylinder(7mm,3mm,6) | rotate(0,0,90deg) | translate(length/2+26.5mm,54mm,0) | material(1)

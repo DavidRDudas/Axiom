@@ -1,0 +1,9 @@
+# Repeated tilted pockets, with shared depth and X pitch.
+param cut = 15mm
+param pitch = 74mm
+blank = box(51mm,25mm,45mm)
+mill = cylinder(12mm,2 * cut,48) | translate(4mm,12.5mm,-2mm)
+seat = difference(blank,mill) | rotate(19deg,-12deg,8deg)
+first = instance(seat) | translate(-pitch,37mm,0)
+second = instance(seat) | translate(0,37mm,0)
+third = instance(seat) | translate(pitch,37mm,0)

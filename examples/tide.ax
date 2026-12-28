@@ -1,0 +1,41 @@
+# Tide • a carafe, tumbler and stone fruit on a turned walnut tray
+param neck = 218mm
+param grain = 12mm
+param amber = 0.43
+glass(1,1.51, 0.17,0.79,0.83, 14mm)
+glass(2,1.49, 0.98,amber,0.12, 15mm)
+finish(3, 0.064,0.019,0.010, 0.38,0)
+wood(3,grain, 0.37,0.136,0.042)
+finish(4, 0.81,0.54,0.205, 0.23,0.96)
+finish(5, 0.81,0.74,0.63, 0.29,0)
+marble(5,35mm, 0.132,0.10,0.089)
+finish(6, 0.038,0.046,0.056, 0.64,0)
+stone(6,3mm, 0.134,0.134,0.129)
+
+tray = revolve(144, 0,0, 142mm,0, 145mm,1mm, 149mm,5mm, 150mm,8mm,
+    150mm,19mm,149mm,21mm,147mm,22mm,144mm,22mm,142mm,21mm,140mm,18mm,
+    137mm,16mm,133mm,15mm,0,15mm) | scale(1.47,1,0.95) | material(3)
+inlay = revolve(144,150mm,9mm,150.6mm,9mm,150.6mm,12mm,150mm,12mm)
+    | scale(1.47,1,0.95) | material(4)
+carafe = revolve(128, 0,16mm,44mm,16mm,46mm,15mm,51mm,15mm,55mm,16mm,
+    59mm,19mm,61mm,24mm,62mm,33mm,62mm,111mm,61mm,120mm,58mm,130mm,
+    53mm,139mm,44mm,148mm,32mm,156mm,26mm,162mm,23mm,169mm,
+    22mm,178mm,22mm,neck-6mm,24mm,neck-4mm,24mm,neck-1mm,23mm,neck,
+    19mm,neck,18mm,neck-1mm,18mm,178mm,19mm,169mm,22mm,160mm,
+    30mm,152mm,41mm,145mm,49mm,137mm,54mm,128mm,57mm,119mm,58mm,111mm,
+    58mm,36mm,56mm,31mm,52mm,28mm,46mm,27mm,0,27mm)
+    | translate(-75mm,0,-14mm) | material(1)
+collar = revolve(96,22mm,184mm,22.6mm,184mm,22.6mm,197mm,22mm,197mm)
+    | translate(-75mm,0,-14mm) | material(4)
+stopper = revolve(96,0,-11mm,17mm,-11mm,17.8mm,-10mm,17.8mm,0,24mm,0,26mm,1mm,
+    27mm,3mm,27mm,18mm,26mm,20mm,24mm,21mm,0,21mm)
+    | translate(-75mm,neck,-14mm) | material(3)
+cup = revolve(112, 0,16mm,32mm,16mm,34mm,15mm,37mm,15mm,39mm,16mm,40mm,18mm,
+    41mm,23mm,46mm,108mm,45.5mm,109mm,44mm,109.5mm,43mm,109mm,42.5mm,108mm,
+    37mm,36mm,36mm,32mm,33mm,29mm,29mm,28mm,0,28mm)
+    | translate(34mm,0,53mm) | material(2)
+nest = revolve(88, 0,15mm,40mm,15mm,41mm,16mm,41mm,30mm,40mm,31mm,
+    25mm,31mm,23mm,30mm,20mm,25mm,0,25mm)
+    | translate(116mm,0,-37mm) | material(6)
+fruit = sphere(49mm,96,48) | translate(116mm,74mm,-37mm) | material(5)
+emit(tray,inlay,carafe,collar,stopper,cup,nest,fruit)

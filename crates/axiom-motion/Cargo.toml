@@ -1,0 +1,18 @@
+[package]
+name = "axiom-motion"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axiom-constraints.workspace = true
+axiom-geometry.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+glam.workspace = true

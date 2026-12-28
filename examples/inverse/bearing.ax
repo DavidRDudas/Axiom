@@ -1,0 +1,4 @@
+# Eccentric circular through hole.
+blank = box(104mm,30mm,78mm)
+cutter = cylinder(18mm,60mm,48) | translate(12mm,0,-5mm)
+bearing = difference(blank,cutter) | rotate(-17deg,22deg,14deg) | translate(0,43mm,0)

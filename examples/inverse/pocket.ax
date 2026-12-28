@@ -1,0 +1,4 @@
+# Negative control. The blind circular pocket has an observed bottom.
+stock = box(92mm,36mm,76mm)
+tool = cylinder(21mm,44mm,42) | translate(-8mm,19mm,2mm)
+pocket = difference(stock,tool)

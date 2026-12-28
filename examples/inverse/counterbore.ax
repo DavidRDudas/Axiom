@@ -1,0 +1,12 @@
+# Two concentric cuts. The through hole is made first in this reference.
+param radius = 17mm
+param cut = 14mm
+param pilot = 8mm
+param thick = 36mm
+param roll = 24deg
+param yaw = 33deg
+param tilt = -13deg
+blank = box(88mm,thick,70mm)
+drill = cylinder(pilot,2 * thick,48) | translate(-9mm,0,5mm)
+seat = cylinder(radius,2 * cut,48) | translate(-9mm,thick / 2,5mm)
+bushing = difference(difference(blank,drill),seat) | rotate(roll,yaw,tilt) | translate(0,58mm,0)

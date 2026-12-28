@@ -1,0 +1,4 @@
+Design a reciprocating drive with 80 mm stroke, 180 rpm, 100 N resistance, 2 kg moving mass, 6 Ns/m drag and 10% load variation.
+Limit torque to 5.1 Nm, side force to 32 N, guide moment to 5.2 Nm, width to 390 mm and height to 150 mm.
+Allow 0.25 mm crank tolerance, 0.35 mm rod tolerance, 0.65 mm slot width tolerance, 0.65 mm block width tolerance and 0.5 mm stroke error.
+Minimize width.

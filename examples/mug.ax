@@ -1,0 +1,15 @@
+# Rounded lip and foot, recessed base, integral loop. All lengths in metres or mm.
+param radius = 40mm
+param height = 96mm
+param wall = 4mm
+param inner = radius - wall
+body = revolve(96,
+    0,1mm, 27mm,1mm, 28mm,0, 32mm,0,
+    34mm,0.6mm, 37mm,2.2mm, 39mm,5mm, radius,9mm,
+    radius,height-2mm, radius-0.55mm,height-0.55mm, radius-2mm,height,
+    inner+0.55mm,height-0.55mm, inner,height-2mm,
+    inner,13mm, inner-0.7mm,10mm, inner-3mm,8mm, inner-7mm,7mm, 0,7mm)
+handle = arc_tube(28mm, 6.4mm, 180deg, 48, 24)
+    | scale(1, 1, 1.12)
+    | translate(radius - wall/2, height/2 + 2mm, 0)
+mug = union(body, handle)

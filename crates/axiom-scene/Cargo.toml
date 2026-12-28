@@ -1,0 +1,17 @@
+[package]
+name = "axiom-scene"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+assembly-timing = []
+
+[dependencies]
+axiom-geometry.workspace = true
+axiom-constraints.workspace = true
+serde.workspace = true

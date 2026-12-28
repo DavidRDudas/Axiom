@@ -1,0 +1,30 @@
+{
+  "contact": {
+    "compression": {
+      "free_mm": 24,
+      "bore_mm": 18.5,
+      "length_mm": 44,
+      "static_friction": 0.1,
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.25,
+          1.25
+        ],
+        [
+          0.33,
+          1.25
+        ]
+      ]
+    }
+  },
+  "reference_weight": 0,
+  "references": []
+}

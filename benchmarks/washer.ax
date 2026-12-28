@@ -1,0 +1,2 @@
+# Matches Bob's washer radii, lengths, and polygon counts with Y up.
+washer = cylinder(0.8, 0.12, 64) | difference(cylinder(0.4, 0.3, 64))

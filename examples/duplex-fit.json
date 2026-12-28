@@ -1,0 +1,224 @@
+{
+  "span_mm": 720,
+  "diameter_mm": 22,
+  "modulus_mpa": 205000,
+  "density_kg_m3": 7850,
+  "shaft_loss_s": 0.00018,
+  "gravity_m_s2": 9.80665,
+  "spinning": true,
+  "disks": [
+    {
+      "at_mm": 215,
+      "mass_kg": 1.6,
+      "outer_mm": 120,
+      "thickness_mm": 18,
+      "radial_n": 0
+    },
+    {
+      "at_mm": 505,
+      "mass_kg": 1.25,
+      "outer_mm": 120,
+      "thickness_mm": 18,
+      "radial_n": 0
+    }
+  ],
+  "bearings": [
+    {
+      "radial": {
+        "mass_kg": 0.35,
+        "mount_n_mm": 1200,
+        "damping_ns_m": 100,
+        "gap_um": 18,
+        "hertz_n_mm15": 0
+      },
+      "transverse_n_mm": 1850,
+      "tilt_nm_rad": [
+        0,
+        0
+      ]
+    },
+    {
+      "radial": {
+        "mass_kg": 0.35,
+        "mount_n_mm": 1450,
+        "damping_ns_m": 100,
+        "gap_um": 18,
+        "hertz_n_mm15": 0
+      },
+      "transverse_n_mm": 1650,
+      "tilt_nm_rad": [
+        0,
+        0
+      ]
+    }
+  ],
+  "sources": {
+    "kind": "identify",
+    "observations": [
+      {
+        "rpm": 600,
+        "probe_x": [
+          {
+            "peak_um": 19.947751467937106,
+            "phase_deg": -5.598950459111326
+          },
+          {
+            "peak_um": 5.012360909905431,
+            "phase_deg": 87.09489907059222
+          }
+        ]
+      },
+      {
+        "rpm": 1200,
+        "probe_x": [
+          {
+            "peak_um": 21.46643960497487,
+            "phase_deg": -8.476009331786706
+          },
+          {
+            "peak_um": 4.240467062902169,
+            "phase_deg": 70.68395215849037
+          }
+        ]
+      },
+      {
+        "rpm": 2100,
+        "probe_x": [
+          {
+            "peak_um": 30.4446768032097,
+            "phase_deg": -19.48460806978383
+          },
+          {
+            "peak_um": 8.170510202833903,
+            "phase_deg": -17.643877837565967
+          }
+        ]
+      },
+      {
+        "rpm": 2700,
+        "probe_x": [
+          {
+            "peak_um": 98.5116776714862,
+            "phase_deg": -55.14024001954423
+          },
+          {
+            "peak_um": 78.26598206616266,
+            "phase_deg": -64.64723469306634
+          }
+        ]
+      },
+      {
+        "rpm": 3600,
+        "probe_x": [
+          {
+            "peak_um": 11.883366978879309,
+            "phase_deg": 92.050368471891
+          },
+          {
+            "peak_um": 30.86693475486907,
+            "phase_deg": 140.49904053021996
+          }
+        ]
+      },
+      {
+        "rpm": 4350,
+        "probe_x": [
+          {
+            "peak_um": 11.541363554257408,
+            "phase_deg": 39.680652545407774
+          },
+          {
+            "peak_um": 23.96549209699403,
+            "phase_deg": 138.2568001887746
+          }
+        ]
+      },
+      {
+        "rpm": 5400,
+        "probe_x": [
+          {
+            "peak_um": 15.887591713390641,
+            "phase_deg": 16.95196097260906
+          },
+          {
+            "peak_um": 24.245131230574408,
+            "phase_deg": 141.18977583249404
+          }
+        ]
+      },
+      {
+        "rpm": 7200,
+        "probe_x": [
+          {
+            "peak_um": 32.568621809309725,
+            "phase_deg": -7.592086493342021
+          },
+          {
+            "peak_um": 43.213363387748274,
+            "phase_deg": 146.71926248510508
+          }
+        ]
+      },
+      {
+        "rpm": 9600,
+        "probe_x": [
+          {
+            "peak_um": 42.14357982617115,
+            "phase_deg": -148.82529490815946
+          },
+          {
+            "peak_um": 66.29435435440828,
+            "phase_deg": 41.95542561135119
+          }
+        ]
+      },
+      {
+        "rpm": 12000,
+        "probe_x": [
+          {
+            "peak_um": 11.148499127489732,
+            "phase_deg": 171.98728628504944
+          },
+          {
+            "peak_um": 24.635127323117768,
+            "phase_deg": 37.12914956516688
+          }
+        ]
+      }
+    ]
+  },
+  "weights": [
+    [
+      {
+        "mass_g": 2,
+        "radius_mm": 45,
+        "angle_deg": 40
+      }
+    ],
+    [
+      {
+        "mass_g": 1.4,
+        "radius_mm": 45,
+        "angle_deg": 155
+      }
+    ]
+  ],
+  "second_runout": [
+    {
+      "peak_um": 2,
+      "phase_deg": 20
+    },
+    {
+      "peak_um": 1,
+      "phase_deg": -10
+    }
+  ],
+  "schedule": {
+    "start_rpm": 900,
+    "end_rpm": 5400,
+    "lead_turns": 18,
+    "ramp_turns": 100,
+    "hold_turns": 12,
+    "steps_per_turn": 256
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "rpm": 3000,
+  "unit": "g_mm",
+  "limits": {
+    "reading_um": 0.02,
+    "phase_deg": 0.2,
+    "amount": 0.01,
+    "angle_deg": 0.15
+  },
+  "reference": [
+    {
+      "datum_deg": 0,
+      "readings": [
+        {
+          "peak_to_peak_um": 10,
+          "phase_deg": 0
+        },
+        {
+          "peak_to_peak_um": 4,
+          "phase_deg": 90
+        }
+      ]
+    },
+    {
+      "datum_deg": 120,
+      "readings": [
+        {
+          "peak_to_peak_um": 10.01,
+          "phase_deg": 120
+        },
+        {
+          "peak_to_peak_um": 4.01,
+          "phase_deg": 210
+        }
+      ]
+    },
+    {
+      "datum_deg": -120,
+      "readings": [
+        {
+          "peak_to_peak_um": 9.99,
+          "phase_deg": -120
+        },
+        {
+          "peak_to_peak_um": 3.99,
+          "phase_deg": -30
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "additions": [
+        {
+          "magnitude": 2,
+          "phase_deg": 90
+        }
+      ],
+      "records": [
+        {
+          "datum_deg": 0,
+          "readings": [
+            {
+              "peak_to_peak_um": 10.19803903,
+              "phase_deg": 11.30993247
+            },
+            {
+              "peak_to_peak_um": 4.47213595,
+              "phase_deg": 116.56505118
+            }
+          ]
+        },
+        {
+          "datum_deg": 120,
+          "readings": [
+            {
+              "peak_to_peak_um": 10.20803903,
+              "phase_deg": 131.30993247
+            },
+            {
+              "peak_to_peak_um": 4.48213595,
+              "phase_deg": 236.56505118
+            }
+          ]
+        },
+        {
+          "datum_deg": -120,
+          "readings": [
+            {
+              "peak_to_peak_um": 10.18803903,
+              "phase_deg": -108.69006753
+            },
+            {
+              "peak_to_peak_um": 4.46213595,
+              "phase_deg": -3.43494882
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "change": [
+    {
+      "magnitude": 9.85,
+      "phase_deg": 180
+    }
+  ]
+}

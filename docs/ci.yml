@@ -1,0 +1,31 @@
+name: native
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: cargo +stable fmt --all --check
+      - run: cargo +stable clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo +stable test --locked --workspace --all-targets
+      - run: cargo +stable run --locked --release -- validate examples/mug.ax
+      - run: cargo +stable run --locked --release -- export examples/mug.ax --out target/mug.glb
+      - run: cargo +stable run --locked --release -- export examples/mug.ax --out target/mug.obj
+      - run: cargo +stable run --locked --release --example verify -- target/mug.glb target/mug.obj
+      - run: cargo +stable run --locked --release -- solve examples/table.ax --set width=2m --contacts
+      - run: cargo +stable run --locked --release -- solve examples/chair.ax --contacts
+      - run: cargo +stable run --locked --release -- export examples/chair.ax --out target/chair.glb
+      - run: cargo +stable run --locked --release -- export examples/chair.ax --out target/chair.obj
+      - run: cargo +stable run --locked --release --example verify -- target/chair.glb target/chair.obj
+      - run: cargo +stable run --locked --release -- solve examples/atelier.ax --set sea__bend=-74deg --contacts
+      - run: cargo +stable run --locked --release -- export examples/atelier.ax --out target/atelier.glb
+      - run: cargo +stable run --locked --release -- export examples/atelier.ax --out target/atelier.obj
+      - run: cargo +stable run --locked --release --example verify -- target/atelier.glb target/atelier.obj
+      - run: cargo +stable run --locked --release -- render examples/atelier.ax --view quad --width 256 --height 192 --samples 4 --seed 27 --out target/atelier.png

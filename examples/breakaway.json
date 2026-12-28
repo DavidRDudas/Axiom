@@ -1,0 +1,7 @@
+{
+  "diameter_mm": 17, "outer_mm": 35, "length_mm": 13,
+  "shaft": {"modulus_mpa":207000,"poisson":0.3},
+  "hub": {"modulus_mpa":207000,"poisson":0.3},
+  "effective_um": 16,
+  "loading": "push", "support": "opposite_end", "friction": 0.25
+}

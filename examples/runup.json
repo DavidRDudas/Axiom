@@ -1,0 +1,54 @@
+{
+  "disk_kg": 1.4,
+  "span_fraction": 0.45,
+  "bending_n_mm": 160,
+  "damping_ns_m": 16,
+  "gravity_m_s2": 9.80665,
+  "bearings": [
+    {
+      "mass_kg": 0.18,
+      "mount_n_mm": 180,
+      "damping_ns_m": 22,
+      "gap_um": 35,
+      "hertz_n_mm15": 2400
+    },
+    {
+      "mass_kg": 0.18,
+      "mount_n_mm": 180,
+      "damping_ns_m": 22,
+      "gap_um": 35,
+      "hertz_n_mm15": 2400
+    }
+  ],
+  "residual": {
+    "g_mm": 5,
+    "phase_deg": -10
+  },
+  "weights": [
+    {
+      "mass_g": 2,
+      "radius_mm": 32,
+      "angle_deg": 40
+    }
+  ],
+  "bow": {
+    "peak_um": 18,
+    "phase_deg": -35
+  },
+  "runout": [
+    {
+      "peak_um": 12,
+      "phase_deg": 60
+    },
+    {
+      "peak_um": 4,
+      "phase_deg": -20
+    }
+  ],
+  "start_rpm": 900,
+  "end_rpm": 5400,
+  "lead_turns": 24,
+  "ramp_turns": 90,
+  "hold_turns": 16,
+  "steps_per_turn": 256
+}

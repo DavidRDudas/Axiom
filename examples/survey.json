@@ -1,0 +1,106 @@
+{
+  "calibration": {
+    "rpm": 2287.2,
+    "input_unit": "grams_at_fixed_radius",
+    "output_unit": "mm_per_s",
+    "angle_to_phase": "same",
+    "first_trial": "removed",
+    "baseline": [
+      {
+        "magnitude": 19.32,
+        "phase_deg": 224.26
+      },
+      {
+        "magnitude": 4.717,
+        "phase_deg": 115.71
+      }
+    ],
+    "trials": [
+      {
+        "weight": {
+          "magnitude": 9.67,
+          "phase_deg": 90
+        },
+        "readings": [
+          {
+            "magnitude": 2.85,
+            "phase_deg": 240.56
+          },
+          {
+            "magnitude": 7.98,
+            "phase_deg": 78.81
+          }
+        ]
+      },
+      {
+        "weight": {
+          "magnitude": 5.27,
+          "phase_deg": 135
+        },
+        "readings": [
+          {
+            "magnitude": 19.63,
+            "phase_deg": 212.09
+          },
+          {
+            "magnitude": 0.865,
+            "phase_deg": 326.85
+          }
+        ]
+      }
+    ],
+    "reading_error": null
+  },
+  "targets": [
+    {
+      "id": "Calculated split",
+      "disks": [
+        [
+          {
+            "magnitude": 3.42,
+            "phase_deg": 60
+          },
+          {
+            "magnitude": 6.04,
+            "phase_deg": 90
+          }
+        ],
+        [
+          {
+            "magnitude": 3.81,
+            "phase_deg": 75
+          },
+          {
+            "magnitude": 3.37,
+            "phase_deg": 105
+          }
+        ]
+      ]
+    },
+    {
+      "id": "Bench split",
+      "disks": [
+        [
+          {
+            "magnitude": 3.41,
+            "phase_deg": 60
+          },
+          {
+            "magnitude": 6.04,
+            "phase_deg": 90
+          }
+        ],
+        [
+          {
+            "magnitude": 3.81,
+            "phase_deg": 75
+          },
+          {
+            "magnitude": 3.38,
+            "phase_deg": 105
+          }
+        ]
+      ]
+    }
+  ]
+}

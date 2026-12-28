@@ -1,0 +1,6 @@
+# Rotated fins repeat with an oblique pitch.
+fin = box(26mm,78mm,48mm) | rotate(9deg,27deg,-14deg)
+a = instance(fin) | translate(-96mm,46mm,0)
+b = instance(fin) | translate(-32mm,50mm,-8mm)
+c = instance(fin) | translate(32mm,54mm,-16mm)
+d = instance(fin) | translate(96mm,58mm,-24mm)

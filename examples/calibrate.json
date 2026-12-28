@@ -1,0 +1,11 @@
+{
+  "sensor": "split_n",
+  "target": { "id": "trial", "radial": 110 },
+  "radial_error": 1,
+  "release_error_n": 2,
+  "references": [
+    { "id": "coupon_A", "radial": 90, "release_n": 180 },
+    { "id": "coupon_B", "radial": 100, "release_n": 210 },
+    { "id": "coupon_C", "radial": 120, "release_n": 228 }
+  ]
+}

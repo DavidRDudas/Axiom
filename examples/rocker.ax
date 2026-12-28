@@ -1,0 +1,93 @@
+# Rocker · one input drives two unequal moving links through a full turn.
+# All distances are measured between hole centres. +Z faces the viewer.
+param drive = 115deg
+param branch = 1
+param span = 160mm
+param crank = 42mm
+param barPitch = 144mm
+param arm = 90mm
+param bore = 4.6mm
+barAngle = fourbar_coupler(span, crank, barPitch, arm, drive, branch)
+armAngle = fourbar_rocker(span, crank, barPitch, arm, drive, branch)
+
+finish(2,0.022,0.047,0.088,0.29,0.45)
+finish(3,0.013,0.26,0.24,0.24,0.29)
+finish(4,0.93,0.126,0.028,0.22,0.3)
+finish(5,0.88,0.51,0.18,0.25,0.88)
+finish(6,0.046,0.12,0.31,0.22,0.4)
+
+# Axial layers prevent the coupler from striking the base during the stroke.
+drill = cylinder(bore,12mm,24)
+assembly(rod,pitch,offset,paint)
+r = pitch/2
+stock = bevel(6mm,0.8mm,
+    r,-10mm, r+5mm,-8.66025mm, r+8.66025mm,-5mm, r+10mm,0,
+    r+8.66025mm,5mm, r+5mm,8.66025mm, r,10mm,
+    -r,10mm, -r-5mm,8.66025mm, -r-8.66025mm,5mm, -r-10mm,0,
+    -r-8.66025mm,-5mm, -r-5mm,-8.66025mm, -r,-10mm) | translate(0,-3mm,0)
+link = difference(stock,translate(drill,-r,0,0),translate(drill,r,0,0))
+    | rotate(90deg,0,0) | material(paint)
+anchor(link,heel,-r,0,offset)
+anchor(link,toe,r,0,offset)
+end()
+place(rod,base,root,0,0,0,span,12mm,2)
+place(rod,bar,root,0,0,0,barPitch,-12mm,3)
+place(rod,input,root,0,0,0,crank,0,4)
+place(rod,output,root,0,0,0,arm,0,6)
+orient(base__link,0,0,0)
+pin(base__link,0,0,0)
+# Relative hinge turns close both ends of the connecting rod.
+hinge(bar__link,heel,input__link,toe,z,barAngle-drive)
+hinge(bar__link,toe,output__link,toe,z,barAngle-armAngle)
+hinge(output__link,heel,base__link,toe,z,armAngle)
+hinge(input__link,heel,base__link,heel,z,drive)
+
+# Ground pins sit at z = 6 mm, moving pins at z = 18 mm.
+rivet = revolve(24,0,-12mm,6mm,-12mm,7mm,-11mm,7mm,-10mm,4mm,-10mm,
+    4mm,10mm,7mm,10mm,7mm,11mm,6mm,12mm,0,12mm) | rotate(90deg,0,0) | material(5)
+sw = instance(rivet)
+se = instance(rivet)
+nw = instance(rivet)
+ne = instance(rivet)
+anchor(sw,seat,0,0,6mm)
+anchor(se,seat,0,0,6mm)
+anchor(nw,seat,0,0,-6mm)
+anchor(ne,seat,0,0,-6mm)
+mate(sw,seat,base__link,heel)
+mate(se,seat,base__link,toe)
+mate(nw,seat,bar__link,heel)
+mate(ne,seat,bar__link,toe)
+orient(sw,0,0,0)
+orient(se,0,0,0)
+orient(nw,0,0,0)
+orient(ne,0,0,0)
+
+# Cover every unordered solid pair at f64 and at GLB precision.
+clearance(base__link,bar__link,1.5mm)
+clearance(base__link,input__link,1.5mm)
+clearance(base__link,output__link,1.5mm)
+clearance(base__link,sw,0.45mm)
+clearance(base__link,se,0.45mm)
+clearance(base__link,nw,0.45mm)
+clearance(base__link,ne,0.45mm)
+clearance(bar__link,input__link,1.5mm)
+clearance(bar__link,output__link,1.5mm)
+clearance(bar__link,sw,0.45mm)
+clearance(bar__link,se,0.45mm)
+clearance(bar__link,nw,0.45mm)
+clearance(bar__link,ne,0.45mm)
+clearance(input__link,output__link,1.5mm)
+clearance(input__link,sw,0.45mm)
+clearance(input__link,se,0.45mm)
+clearance(input__link,nw,0.45mm)
+clearance(input__link,ne,0.45mm)
+clearance(output__link,sw,0.45mm)
+clearance(output__link,se,0.45mm)
+clearance(output__link,nw,0.45mm)
+clearance(output__link,ne,0.45mm)
+clearance(sw,se,1.5mm)
+clearance(sw,nw,1.5mm)
+clearance(sw,ne,1.5mm)
+clearance(se,nw,1.5mm)
+clearance(se,ne,1.5mm)
+clearance(nw,ne,1.5mm)

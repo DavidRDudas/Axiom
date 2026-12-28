@@ -1,0 +1,170 @@
+# Relay · two closed loops share the middle rocker and its moving pin.
+# All distances are measured between hole centres. +Z faces the viewer.
+param drive = 115deg
+param branch = 1
+param span = 160mm
+param crank = 42mm
+param barPitch = 144mm
+param arm = 90mm
+param bore = 5mm
+param nextSpan = 146mm
+param reachPitch = 158mm
+param lastArm = 105mm
+param secondBranch = 1
+barAngle = fourbar_coupler(span, crank, barPitch, arm, drive, branch)
+armAngle = fourbar_rocker(span, crank, barPitch, arm, drive, branch)
+reachAngle = fourbar_coupler(nextSpan, arm, reachPitch, lastArm, armAngle, secondBranch)
+lastAngle = fourbar_rocker(nextSpan, arm, reachPitch, lastArm, armAngle, secondBranch)
+
+finish(7,0.34,0.038,0.10,0.26,0.39)
+finish(8,0.04,0.41,0.52,0.29,0.38)
+finish(2,0.022,0.047,0.088,0.29,0.45)
+finish(3,0.013,0.26,0.24,0.24,0.29)
+finish(4,0.93,0.126,0.028,0.22,0.3)
+finish(5,0.88,0.51,0.18,0.25,0.88)
+finish(6,0.046,0.12,0.31,0.22,0.4)
+
+# Axial layers prevent the coupler from striking the base during the stroke.
+drill = cylinder(bore,12mm,24)
+assembly(rod,pitch,offset,paint)
+r = pitch/2
+stock = bevel(6mm,0.8mm,
+    r,-10mm, r+5mm,-8.66025mm, r+8.66025mm,-5mm, r+10mm,0,
+    r+8.66025mm,5mm, r+5mm,8.66025mm, r,10mm,
+    -r,10mm, -r-5mm,8.66025mm, -r-8.66025mm,5mm, -r-10mm,0,
+    -r-8.66025mm,-5mm, -r-5mm,-8.66025mm, -r,-10mm) | translate(0,-3mm,0)
+link = difference(stock,translate(drill,-r,0,0),translate(drill,r,0,0))
+    | rotate(90deg,0,0) | material(paint)
+anchor(link,heel,-r,0,offset)
+anchor(link,toe,r,0,offset)
+end()
+
+# One fixed rail carries all three ground pivots.
+assembly(rail,pitch,split)
+r = pitch/2
+stock = bevel(6mm,0.8mm,
+    r,-10mm, r+5mm,-8.66025mm, r+8.66025mm,-5mm, r+10mm,0,
+    r+8.66025mm,5mm, r+5mm,8.66025mm, r,10mm,
+    -r,10mm, -r-5mm,8.66025mm, -r-8.66025mm,5mm, -r-10mm,0,
+    -r-8.66025mm,-5mm, -r-5mm,-8.66025mm, -r,-10mm) | translate(0,-3mm,0)
+link = difference(stock,translate(drill,-r,0,0),translate(drill,split-r,0,0),translate(drill,r,0,0))
+    | rotate(90deg,0,0) | material(2)
+anchor(link,heel,-r,0,12mm)
+anchor(link,middle,split-r,0,12mm)
+anchor(link,toe,r,0,12mm)
+end()
+place(rail,base,root,0,0,0,span+nextSpan,span)
+place(rod,reach,root,0,0,0,reachPitch,-24mm,8)
+place(rod,endarm,root,0,0,0,lastArm,0,7)
+place(rod,bar,root,0,0,0,barPitch,-12mm,3)
+place(rod,input,root,0,0,0,crank,0,4)
+place(rod,output,root,0,0,0,arm,0,6)
+orient(base__link,0,0,0)
+pin(base__link,0,0,0)
+# Relative hinge turns close both ends of the connecting rod.
+hinge(bar__link,heel,input__link,toe,z,barAngle-drive)
+hinge(bar__link,toe,output__link,toe,z,barAngle-armAngle)
+hinge(output__link,heel,base__link,middle,z,armAngle)
+hinge(input__link,heel,base__link,heel,z,drive)
+
+hinge(reach__link,heel,output__link,toe,z,reachAngle-armAngle)
+hinge(reach__link,toe,endarm__link,toe,z,reachAngle-lastAngle)
+hinge(endarm__link,heel,base__link,toe,z,lastAngle)
+
+# Longer pins span the upper tier of the second loop.
+rivet = revolve(24,0,-12mm,6mm,-12mm,7mm,-11mm,7mm,-10mm,4mm,-10mm,
+    4mm,10mm,7mm,10mm,7mm,11mm,6mm,12mm,0,12mm) | rotate(90deg,0,0) | material(5)
+longPin = revolve(24,0,-18mm,6mm,-18mm,7mm,-17mm,7mm,-16mm,4mm,-16mm,
+    4mm,16mm,7mm,16mm,7mm,17mm,6mm,18mm,0,18mm) | rotate(90deg,0,0) | material(5)
+sw = instance(rivet)
+se = instance(rivet)
+foot = instance(rivet)
+nw = instance(rivet)
+ne = instance(longPin)
+tip = instance(longPin)
+anchor(sw,seat,0,0,6mm)
+anchor(se,seat,0,0,6mm)
+anchor(foot,seat,0,0,6mm)
+anchor(nw,seat,0,0,-6mm)
+anchor(ne,seat,0,0,-12mm)
+anchor(tip,seat,0,0,-12mm)
+mate(sw,seat,base__link,heel)
+mate(se,seat,base__link,middle)
+mate(foot,seat,base__link,toe)
+mate(nw,seat,bar__link,heel)
+mate(ne,seat,output__link,toe)
+mate(tip,seat,endarm__link,toe)
+orient(sw,0,0,0)
+orient(se,0,0,0)
+orient(foot,0,0,0)
+orient(nw,0,0,0)
+orient(ne,0,0,0)
+orient(tip,0,0,0)
+
+# All 66 unordered pairs.
+clearance(base__link,bar__link,1.5mm)
+clearance(base__link,input__link,1.5mm)
+clearance(base__link,output__link,1.5mm)
+clearance(base__link,reach__link,1.5mm)
+clearance(base__link,endarm__link,1.5mm)
+clearance(base__link,sw,0.45mm)
+clearance(base__link,se,0.45mm)
+clearance(base__link,foot,0.45mm)
+clearance(base__link,nw,0.45mm)
+clearance(base__link,ne,0.45mm)
+clearance(base__link,tip,0.45mm)
+clearance(bar__link,input__link,1.5mm)
+clearance(bar__link,output__link,1.5mm)
+clearance(bar__link,reach__link,1.5mm)
+clearance(bar__link,endarm__link,1.5mm)
+clearance(bar__link,sw,0.45mm)
+clearance(bar__link,se,0.45mm)
+clearance(bar__link,foot,0.45mm)
+clearance(bar__link,nw,0.45mm)
+clearance(bar__link,ne,0.45mm)
+clearance(bar__link,tip,0.45mm)
+clearance(input__link,output__link,1.5mm)
+clearance(input__link,reach__link,1.5mm)
+clearance(input__link,endarm__link,1.5mm)
+clearance(input__link,sw,0.45mm)
+clearance(input__link,se,0.45mm)
+clearance(input__link,foot,0.45mm)
+clearance(input__link,nw,0.45mm)
+clearance(input__link,ne,0.45mm)
+clearance(input__link,tip,0.45mm)
+clearance(output__link,reach__link,1.5mm)
+clearance(output__link,endarm__link,1.5mm)
+clearance(output__link,sw,0.45mm)
+clearance(output__link,se,0.45mm)
+clearance(output__link,foot,0.45mm)
+clearance(output__link,nw,0.45mm)
+clearance(output__link,ne,0.45mm)
+clearance(output__link,tip,0.45mm)
+clearance(reach__link,endarm__link,1.5mm)
+clearance(reach__link,sw,0.45mm)
+clearance(reach__link,se,0.45mm)
+clearance(reach__link,foot,0.45mm)
+clearance(reach__link,nw,0.45mm)
+clearance(reach__link,ne,0.45mm)
+clearance(reach__link,tip,0.45mm)
+clearance(endarm__link,sw,0.45mm)
+clearance(endarm__link,se,0.45mm)
+clearance(endarm__link,foot,0.45mm)
+clearance(endarm__link,nw,0.45mm)
+clearance(endarm__link,ne,0.45mm)
+clearance(endarm__link,tip,0.45mm)
+clearance(sw,se,1.5mm)
+clearance(sw,foot,1.5mm)
+clearance(sw,nw,1.5mm)
+clearance(sw,ne,1.5mm)
+clearance(sw,tip,1.5mm)
+clearance(se,foot,1.5mm)
+clearance(se,nw,1.5mm)
+clearance(se,ne,1.5mm)
+clearance(se,tip,1.5mm)
+clearance(foot,nw,1.5mm)
+clearance(foot,ne,1.5mm)
+clearance(foot,tip,1.5mm)
+clearance(nw,ne,1.5mm)
+clearance(nw,tip,1.5mm)
+clearance(ne,tip,1.5mm)

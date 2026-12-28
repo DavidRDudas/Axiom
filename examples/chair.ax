@@ -1,0 +1,90 @@
+# Slatted chair, measured from ground to top of seat.
+param width = 468mm
+param depth = 438mm
+param height = 455mm
+param back_height = 402mm
+param seat_t = 36mm
+param post_w = 38mm
+param x = width/2 - 40mm
+param z = depth/2 - 39mm
+param hw = post_w/2
+param leg_h = height - seat_t
+param rail_h = 44mm
+param span = 2*x - post_w
+param slat_h = back_height - 2*rail_h - 52mm
+param pitch = span/4
+param shift = 0m
+param wood = 1
+
+# The lower rings make feet narrower than the shoulders.
+leg = loft(4, 0,-13mm,-13mm, 13mm,-13mm, 13mm,13mm, -13mm,13mm,
+    leg_h-80mm,-hw,-hw, hw,-hw, hw,hw, -hw,hw,
+    leg_h,-hw,-hw, hw,-hw, hw,hw, -hw,hw) | material(wood)
+seat = beveled_box(width,seat_t,depth,7mm) | material(2)
+fl = instance(leg)
+fr = instance(leg)
+bl = instance(leg)
+br = instance(leg)
+apron = beveled_box(span,60mm,20mm,2mm) | material(wood)
+front_rail = instance(apron)
+rear_rail = instance(apron)
+side = beveled_box(20mm,60mm,2*z-post_w,2mm) | material(wood)
+left_rail = instance(side)
+right_rail = instance(side)
+upright = beveled_box(post_w,back_height,post_w,4mm) | material(wood)
+left_post = instance(upright)
+right_post = instance(upright)
+crossbar = beveled_box(span,rail_h,29mm,4mm) | material(wood)
+crest = instance(crossbar)
+lower = instance(crossbar)
+slat = beveled_box(pitch*0.54,slat_h,16mm,3mm) | material(wood)
+a = instance(slat)
+b = instance(slat)
+c = instance(slat)
+
+group(chair,root,shift,0,0)
+group(base,chair,0,0,0)
+group(backrest,chair,0,0,0)
+part(seat,seat_panel,chair)
+part(fl,leg,base)
+part(fr,leg,base)
+part(bl,leg,base)
+part(br,leg,base)
+part(front_rail,apron,base)
+part(rear_rail,apron,base)
+part(left_rail,apron,base)
+part(right_rail,apron,base)
+part(left_post,stile,backrest)
+part(right_post,stile,backrest)
+part(crest,crossbar,backrest)
+part(lower,crossbar,backrest)
+part(a,slat,backrest)
+part(b,slat,backrest)
+part(c,slat,backrest)
+
+pin(seat,0,height-seat_t/2,0)
+mate(fl,top,seat,bottom,-x,0,z)
+mate(fr,top,seat,bottom,x,0,z)
+mate(bl,top,seat,bottom,-x,0,-z)
+mate(br,top,seat,bottom,x,0,-z)
+ground(fl)
+ground(fr)
+ground(bl)
+ground(br)
+mate(front_rail,top,seat,bottom,0,0,z)
+mate(rear_rail,top,seat,bottom,0,0,-z)
+mate(left_rail,top,seat,bottom,-x,0,0)
+mate(right_rail,top,seat,bottom,x,0,0)
+mate(left_post,bottom,seat,top,-x,0,-z)
+mate(right_post,bottom,seat,top,x,0,-z)
+mate(crest,top,left_post,top,x,-10mm,0)
+mate(lower,bottom,left_post,bottom,x,42mm,0)
+mate(a,bottom,lower,top,-pitch,0,0)
+mate(c,bottom,lower,top,pitch,0,0)
+midpoint(b,a,c,x)
+align(b,bottom,lower,top,y)
+align(b,center,lower,center,z)
+gap(b,crest,y,0)
+min_gap(a,b,x,15mm)
+min_gap(b,c,x,15mm)
+min_gap(bl,fl,z,0)

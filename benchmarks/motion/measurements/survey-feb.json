@@ -1,0 +1,81 @@
+{
+  "calibration": {
+    "rpm": 6300,
+    "input_unit": "removal_shots",
+    "output_unit": "peak_to_peak_um",
+    "angle_to_phase": "same",
+    "first_trial": "retained",
+    "baseline": [
+      {
+        "magnitude": 38.7604,
+        "phase_deg": 115.4976
+      },
+      {
+        "magnitude": 41.68902,
+        "phase_deg": 135.9435
+      }
+    ],
+    "trials": [
+      {
+        "weight": {
+          "magnitude": 60,
+          "phase_deg": 40
+        },
+        "readings": [
+          {
+            "magnitude": 37.06622,
+            "phase_deg": 112.1158
+          },
+          {
+            "magnitude": 36.86048,
+            "phase_deg": 134.8513
+          }
+        ]
+      },
+      {
+        "weight": {
+          "magnitude": 60,
+          "phase_deg": 200
+        },
+        "readings": [
+          {
+            "magnitude": 35.4838,
+            "phase_deg": 103.2195
+          },
+          {
+            "magnitude": 35.37458,
+            "phase_deg": 126.899
+          }
+        ]
+      }
+    ],
+    "reading_error": null
+  },
+  "targets": [
+    {
+      "id": "Feb correction",
+      "disks": [
+        [
+          {
+            "magnitude": 60,
+            "phase_deg": 40
+          },
+          {
+            "magnitude": 127,
+            "phase_deg": 33.33
+          }
+        ],
+        [
+          {
+            "magnitude": 60,
+            "phase_deg": 200
+          },
+          {
+            "magnitude": 80,
+            "phase_deg": 168.12
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[package]
+name = "axiom-cli"
+default-run = "axiom"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axiom-inverse.workspace = true
+axiom-motion.workspace = true
+axiom-world.workspace = true
+axiom-game.workspace = true
+axiom-gpu = { workspace = true, optional = true }
+axiom-agent = { workspace = true, optional = true }
+axiom-render.workspace = true
+axiom-geometry.workspace = true
+axiom-language.workspace = true
+axiom-export.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[features]
+default = ["desktop"]
+assembly-timing = ["axiom-language/assembly-timing"]
+desktop = ["dep:axiom-gpu", "dep:axiom-agent"]
+musl-allocator = ["dep:dlmalloc"]
+
+[target.'cfg(all(target_os = "linux", target_env = "musl", target_arch = "x86_64"))'.dependencies]
+dlmalloc = { version = "0.2.14", features = ["global"], optional = true }
+
+[[bin]]
+name = "axiom"
+path = "src/main.rs"
+
+[[bin]]
+name = "axiom-model"
+path = "src/model.rs"
+required-features = ["desktop"]

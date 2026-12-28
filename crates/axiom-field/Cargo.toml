@@ -1,0 +1,14 @@
+[package]
+name = "axiom-field"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axiom-geometry.workspace = true
+glam.workspace = true
+serde.workspace = true

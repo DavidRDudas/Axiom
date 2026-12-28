@@ -1,0 +1,122 @@
+{
+  "span_mm": 720,
+  "diameter_mm": 22,
+  "modulus_mpa": 205000,
+  "density_kg_m3": 7850,
+  "shaft_loss_s": 0.00018,
+  "gravity_m_s2": 9.80665,
+  "spinning": true,
+  "disks": [
+    {
+      "at_mm": 215,
+      "mass_kg": 1.6,
+      "outer_mm": 120,
+      "thickness_mm": 18,
+      "radial_n": 0
+    },
+    {
+      "at_mm": 505,
+      "mass_kg": 1.25,
+      "outer_mm": 120,
+      "thickness_mm": 18,
+      "radial_n": 0
+    }
+  ],
+  "bearings": [
+    {
+      "radial": {
+        "mass_kg": 0.35,
+        "mount_n_mm": 1200,
+        "damping_ns_m": 100,
+        "gap_um": 18,
+        "hertz_n_mm15": 9000
+      },
+      "transverse_n_mm": 1850,
+      "tilt_nm_rad": [
+        0,
+        0
+      ]
+    },
+    {
+      "radial": {
+        "mass_kg": 0.35,
+        "mount_n_mm": 1450,
+        "damping_ns_m": 100,
+        "gap_um": 18,
+        "hertz_n_mm15": 9000
+      },
+      "transverse_n_mm": 1650,
+      "tilt_nm_rad": [
+        0,
+        0
+      ]
+    }
+  ],
+  "sources": {
+    "kind": "known",
+    "residual": [
+      {
+        "g_mm": 25,
+        "phase_deg": 15
+      },
+      {
+        "g_mm": 38,
+        "phase_deg": -115
+      }
+    ],
+    "bow": [
+      {
+        "peak_um": 16,
+        "phase_deg": -35
+      },
+      {
+        "peak_um": 12,
+        "phase_deg": 105
+      }
+    ],
+    "runout": [
+      {
+        "peak_um": 10,
+        "phase_deg": 50
+      },
+      {
+        "peak_um": 7,
+        "phase_deg": -65
+      }
+    ]
+  },
+  "weights": [
+    [
+      {
+        "mass_g": 2,
+        "radius_mm": 45,
+        "angle_deg": 40
+      }
+    ],
+    [
+      {
+        "mass_g": 1.4,
+        "radius_mm": 45,
+        "angle_deg": 155
+      }
+    ]
+  ],
+  "second_runout": [
+    {
+      "peak_um": 2,
+      "phase_deg": 20
+    },
+    {
+      "peak_um": 1,
+      "phase_deg": -10
+    }
+  ],
+  "schedule": {
+    "start_rpm": 900,
+    "end_rpm": 5400,
+    "lead_turns": 18,
+    "ramp_turns": 100,
+    "hold_turns": 12,
+    "steps_per_turn": 256
+  }
+}

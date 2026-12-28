@@ -1,0 +1,47 @@
+{
+  "method": "press",
+  "diameter_mm": 110,
+  "inner_mm": 95.905,
+  "outer_mm": 150,
+  "length_mm": 27,
+  "bore_min_mm": 109.87,
+  "bore_max_mm": 109.97,
+  "taper_um": 0,
+  "shaft": {
+    "modulus_mpa": 210000,
+    "poisson": 0.3
+  },
+  "hub": {
+    "modulus_mpa": 3300,
+    "poisson": 0.39,
+    "yield_mpa": 78
+  },
+  "initial_ra_um": 9.723,
+  "floor_ra_um": 2.5,
+  "flatten_mm": 12,
+  "loss_factor": 1.2,
+  "friction_initial": 0.3,
+  "friction_run_in": 0.25,
+  "run_in_mm": 15,
+  "breakaway_multiplier": 1.15,
+  "gain_per_log_hour": 0,
+  "relaxation_per_log_hour": 0,
+  "pressure_exponent": 1,
+  "slices": 32,
+  "sectors": 64,
+  "cycles": [
+    {
+      "dwell_hours": 0,
+      "measured_press_n": 8190
+    },
+    {
+      "dwell_hours": 0
+    },
+    {
+      "dwell_hours": 0
+    },
+    {
+      "dwell_hours": 0
+    }
+  ]
+}

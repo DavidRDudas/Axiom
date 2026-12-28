@@ -1,0 +1,35 @@
+# Kiln • three hollow profiles. All dimensions are in millimetres.
+param accuracy = 0.14mm
+param lip = 18mm
+finish(1,0.029,0.145,0.13,0.24,0.04)
+finish(2,0.74,0.61,0.43,0.36,0)
+stone(2,1.1mm,0.41,0.31,0.20)
+finish(3,0.51,0.088,0.032,0.32,0.03)
+
+# Open uniform cubic B-spline. The last control returns to the axis.
+bottle = bspline_lathe(accuracy,3,
+    0,0, 31mm,0, 46mm,0, 52mm,14mm, 55mm,74mm, 52mm,111mm,
+    16mm,132mm, lip,164mm, lip,185mm,
+    lip-4mm,185mm, lip-4mm,164mm, 12mm,130mm,
+    48mm,109mm, 51mm,74mm, 48mm,14mm, 42mm,5mm, 28mm,5mm, 0,5mm)
+    | translate(-85mm,0,-32mm) | material(1)
+
+# Two circular fillets and a semicircular lip using quadratic rational arcs.
+w = 0.7071067811865476
+bowl = nurbs_lathe(accuracy,2,17,
+    0,0,1,        24mm,0,1,     29mm,0,1,
+    63mm,0,w,     63mm,34mm,1,  63mm,42mm,1,  63mm,50mm,1,
+    63mm,53mm,w,  60mm,53mm,1,  57mm,53mm,w,  57mm,50mm,1,
+    57mm,42mm,1,  57mm,34mm,1,  57mm,6mm,w,   29mm,6mm,1,
+    24mm,6mm,1,   0,6mm,1,
+    0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8)
+    | translate(12mm,0,59mm) | material(2)
+
+# Uniform Catmull-Rom interpolation through each listed point.
+jar = catmull_lathe(accuracy,
+    0,3mm, 23mm,3mm, 31mm,0, 42mm,3mm, 48mm,11mm, 59mm,44mm, 57mm,76mm,
+    35mm,100mm, 34mm,107mm, 37mm,113mm, 36mm,115mm, 32mm,115mm,
+    30mm,107mm, 31mm,98mm, 53mm,74mm, 55mm,46mm, 42mm,13mm,
+    29mm,6mm, 19mm,8mm, 0,8mm)
+    | translate(65mm,0,-58mm) | material(3)
+emit(bottle,bowl,jar)

@@ -1,0 +1,14 @@
+# Cadence. Ground truth for the first inverse experiment.
+param pitch = 84mm
+param radius = 24mm
+block = box(48mm,34mm,48mm)
+bead = sphere(radius,24,12)
+base_a = instance(block) | translate(-126mm,17mm,0)
+base_b = instance(block) | translate(-126mm+pitch,17mm,0)
+base_c = instance(block) | translate(-126mm+2*pitch,17mm,0)
+base_d = instance(block) | translate(-126mm+3*pitch,17mm,0)
+ball_a = instance(bead) | translate(-126mm,82mm,0)
+ball_b = instance(bead) | translate(-126mm+pitch,82mm,0)
+ball_c = instance(bead) | translate(-126mm+2*pitch,82mm,0)
+ball_d = instance(bead) | translate(-126mm+3*pitch,82mm,0)
+gauge = cylinder(23mm,60mm,24) | translate(228mm,30mm,0)

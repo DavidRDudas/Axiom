@@ -1,0 +1,17 @@
+[package]
+name = "axiom-geometry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+robust = "1.2"
+glam.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["alloc", "no_std"] }
