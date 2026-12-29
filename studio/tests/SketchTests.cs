@@ -56,7 +56,10 @@ partial class Studio {
         await Shot("selected-face");
         var old=Active;
         Pick(Project(new Point3D(0,.004,.026),Stage.ActualWidth,Stage.ActualHeight));
-        Assert(surface!=null&&!EndFace()&&Math.Abs(surface.Normal.Z-1)<1e-8,"side face measured without offering a side extrusion");
+        Assert(surface!=null&&EndFace()&&Math.Abs(surface.Normal.Z-1)<1e-8,"side face accepts a sketch");
+        var side=DraftSketch(1,true);
+        Assert(side.Items[1].Add&&side.Items[1].Face==SketchFace.Front&&side.Items[1].Y==4,
+            "front pick maps to an outward pad in the X Y plane");
         Select(null);
         Assert(surface==null&&old.Display.Geometry==old.Mesh,"clearing face restores original geometry");
         Assert(await ApplySketch(design)&&ClosedPart(scene.Find("part"),"2"),"two through cuts after repair");

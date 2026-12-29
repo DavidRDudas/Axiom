@@ -1,5 +1,22 @@
 # Verification history
 
+## v0.3.0-dev.2 · Side sketches on Windows x64
+
+The [Studio suite](studio/tests/Smoke.cs) passed 697 assertions, including 72 [feature checks](studio/tests/FeatureTests.cs). It picked each of the six faces on offset stock, built a raised pad, picked its end, cut through the stack and checked undo. Other cases covered dependent edits, corner and entry treatments, clearance failures, contradictory constraints, hand-edited source and reopening the [seven-feature block](examples/mounting-block.ax). Increasing the base height to 28 mm raised the top to 43 mm and moved the front slot center to 14 mm. Changing the lower boss center from −20 to −16 mm moved the attached bore with it. A failed fillet kept both the source and undo depth unchanged.
+
+The unsigned ZIP, administratively extracted MSI and staging directory matched across 81 files. Both SHA-256 sums matched the manifest. Windows Installer reported the preview product, version 0.3.0, a per-user shortcut and the embedded MIT license. The [offscreen driver](studio/tests/InstalledGuide.cs) exercised the extracted application, including the guided project, stock repair and a centered side pad with filleted corners and a chamfered rim. This did not exercise installation, upgrade or uninstall.
+
+Independent GLB and OBJ readers accepted 13 Studio pairs and the 5,440-triangle mug. The block had 4,486 triangles, paired directed edges and Euler characteristic −2. Studio and the packaged CLI produced identical 224,384-byte binary STL files. The reported maximum position error was 2.05 × 10⁻⁹ m or less. In Blender 4.5.3 LTS the [block check](studio/tests/verify-block.py) found a closed 100 × 68 × 39 mm mesh with volume 145,654.45845 mm³. All 13 probes passed, including the slot, blind port and normals on both edge treatments. The earlier plate also passed its import check at 100 × 52 × 8 mm with a 5 mm pocket floor. These are mesh checks. Slicing and physical printing remain untested.
+
+```sh
+cargo run --locked --release -- export examples/mounting-block.ax --out target/new-block.stl --json
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio/tests/verify-block.py -- target/new-block.stl
+```
+
+The Windows GNU workspace passed formatting, Clippy with warnings denied, 480 tests per profile in debug and release, and the locked release build with binaries and examples. Table at 2 m, chair and atelier at −74° reported complete coverage of 10, 120 and 946 contact pairs. Maximum hard translation residual was below 5.56 × 10⁻¹⁷ m and maximum rotation residual was zero. The stdio exchange completed 14 calls. The 320 × 196 atelier PNG with four samples and seed 27 matched the dev.1 file byte for byte.
+
+On an NVIDIA GeForce RTX 3080 Ti using Vulkan, the 386 × 254 comparison passed its tolerances with setup times of 0.281–0.417 s. The 640 × 480 orbit reported 0.328 s setup and 1.949 s for 120 frames. These timings describe one local run.
+
 ## v0.3.0-dev.1 · Local Windows preview
 
 The Windows x64 GNU workspace passed formatting, Clippy with warnings denied, 480 debug tests, 480 release tests and the locked release build including examples. A concurrent invocation held the CLI executable open during the first optimized build. Rerunning after it exited completed successfully. Table at 2 m, chair and atelier at −74° had complete contact queries for 10, 120 and 946 pairs. Maximum hard translation residual was 5.56 × 10⁻¹⁷ m or less. Maximum rotation residual was zero. The stdio benchmark completed 14 calls.

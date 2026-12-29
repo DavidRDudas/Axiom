@@ -6,12 +6,10 @@ using System.Windows;
 
 namespace AxiomStudio {
 
-// A single extruded profile followed by an ordered list of cuts. Local (U,V)
-// corresponds to model (X,-Z). Lengths in the editor are always millimetres.
-sealed class SketchFeature {
+// All dimensions and local sketch coordinates are in millimetres.
+sealed partial class SketchFeature {
     public string Shape;
     public double X,Y,W,H,Depth;
-    public bool Bottom;
     public List<Point> Nodes=new List<Point>();
     public bool Round {get{return Shape=="Circle";}}
     public bool Polygon {get{return Shape=="Polygon";}}
@@ -26,26 +24,23 @@ sealed class SketchFeature {
             new Point(X+W/2,Y+HalfV),new Point(X-W/2,Y+HalfV)};
     }
     public string Description(int index){
-        return index==0?"Extrude  ·  "+Data.F(Depth)+" mm":
-            (Depth==0?"Through cut":(Bottom?"Bottom pocket":"Top pocket")+"  ·  "+Data.F(Depth)+" mm");
+        if(index==0)return "Extrude  ·  "+Data.F(Depth)+" mm";
+        return Face+"  ·  "+(Add?"Pad":Depth==0?"Through cut":"Pocket")+(Depth==0?"":"  ·  "+Data.F(Depth)+" mm");
     }
     public static string Length(double x){return Data.F(x)+"mm";}
-    public string Solid(double height,double low){
+    public string Solid(double height,double low,bool cutter=false){
+        if(Lip>0)return RimSolid(height,low,cutter);
         string size=Length(height);
         if(Round)return "cylinder("+Length(W/2)+", "+size+", 96) | translate("+
             Length(X)+", "+Length(low+height/2)+", "+Length(-Y)+")";
-        var pts=Corners().ToArray();
-        double twiceArea=0;
-        for(int i=0;i<pts.Length;i++)
-            twiceArea+=Vector.CrossProduct((Vector)pts[i],(Vector)pts[(i+1)%pts.Length]);
-        if(twiceArea<0)Array.Reverse(pts);
-        return "extrude("+size+", "+String.Join(", ",pts.Select(p=>Length(p.X)+", "+Length(p.Y)))+")"+
+        return "extrude("+size+", "+Coordinates(Outline())+")"+
             (low==0?"":" | translate(0, "+Length(low)+", 0)");
     }
 }
 
-sealed class SketchPlan {
+sealed partial class SketchPlan {
     const string Mark="# Studio sketch v1 ";
+    const string Mark2="# Studio sketch v2 ";
     public const int MaxCuts=32, MaxNodes=64;
     public double Margin=3;
     public List<SketchFeature> Items=new List<SketchFeature>();
@@ -61,7 +56,8 @@ sealed class SketchPlan {
     // Rebuild the complete program and require an exact match before enabling
     // graphical rewrites. A hand-edited expression or comment remains intact.
     public static SketchPlan Read(string body){
-        if(!body.StartsWith(Mark,StringComparison.Ordinal))return null;
+        bool extended=body.StartsWith(Mark2,StringComparison.Ordinal);
+        if(!extended&&!body.StartsWith(Mark,StringComparison.Ordinal))return null;
         var lines=body.Replace("\r\n","\n").Split('\n');
         try{
             var p=new SketchPlan{Margin=Data.Parse(lines[0].Substring(Mark.Length))};
@@ -74,29 +70,33 @@ sealed class SketchPlan {
                 for(int i=9;i<a.Length;i+=2)f.Nodes.Add(new Point(Data.Parse(a[i]),Data.Parse(a[i+1])));
                 p.Items.Add(f);
             }
+            if(extended){
+                if(lines.Length<1+p.Items.Count*2)return null;
+                for(int i=0;i<p.Items.Count;i++)if(!p.Items[i].LoadRule(lines[1+p.Items.Count+i]))return null;
+            }
             SketchFeature fix;
             return p.Check(out fix)==null&&p.Program()==body.Replace("\r\n","\n")?p:null;
         }catch(ArgumentException){return null;}
     }
     public string Program(){
-        var s=new StringBuilder(Mark+Data.F(Margin)+"\n");
+        bool extended=Items.Any(f=>f.Extended)||Items.Skip(1).Any(f=>f.Polygon);
+        var s=new StringBuilder((extended?Mark2:Mark)+Data.F(Margin)+"\n");
         foreach(var f in Items){
             s.Append("# feature "+f.Shape+" "+String.Join(" ",new[]{f.X,f.Y,f.W,f.H,f.Depth}.Select(Data.F))+
-                (f.Bottom?" bottom":" top"));
+                " "+f.Face.ToString().ToLowerInvariant());
             foreach(var pt in f.Nodes)s.Append(" "+Data.F(pt.X)+" "+Data.F(pt.Y));
             s.Append("\n");
         }
+        if(extended)foreach(var f in Items)s.Append(f.RuleLine(f==Stock));
         s.Append("finish(1,0.03,0.45,0.46,0.32,0.32)\n");
         s.Append("base = "+Stock.Solid(Stock.Depth,0)+"\n");
         string previous="base";
         for(int i=1;i<Items.Count;i++){
             var f=Items[i];
-            // Extend beyond the stock to avoid coincident cutting caps.
-            double low=f.Depth==0||f.Bottom?-1:Stock.Depth-f.Depth;
-            double high=f.Depth==0||!f.Bottom?Stock.Depth+1:f.Depth;
-            s.Append("tool"+i+" = "+f.Solid(high-low,low)+"\n");
-            s.Append("cut"+i+" = difference("+previous+", tool"+i+")\n");
-            previous="cut"+i;
+            s.Append("tool"+i+" = "+Tool(f)+"\n");
+            string next=(f.Add?"pad":"cut")+i;
+            s.Append(next+" = "+(f.Add?"union":"difference")+"("+previous+", tool"+i+")\n");
+            previous=next;
         }
         return s.Append("part = material("+previous+", 1)\n").ToString();
     }
@@ -117,6 +117,9 @@ sealed class SketchPlan {
     static bool Crosses(Point a,Point b,Point c,Point d){
         if(Side(a,b,c)*Side(a,b,d)<0&&Side(c,d,a)*Side(c,d,b)<0)return true;
         return Math.Min(Math.Min(Distance(a,c,d),Distance(b,c,d)),Math.Min(Distance(c,a,b),Distance(d,a,b)))<1e-8;
+    }
+    public static bool Contains(SketchFeature f,Point p){
+        return Fits(f.Outline(f.Lip),new SketchFeature{Shape="Circle",X=p.X,Y=p.Y},0);
     }
     static bool Fits(List<Point> pts,SketchFeature f,double margin){
         bool inside=false;
@@ -142,18 +145,42 @@ sealed class SketchPlan {
         return Math.Abs(value)<=10000&&Math.Abs(value-Math.Round(value,3))<1e-9;
     }
     public string Check(out SketchFeature repair){
+        try{return Validate(out repair);}
+        catch(ArgumentException e){repair=null;return e.Message;}
+    }
+    string Validate(out SketchFeature repair){
         repair=null;
-        if(Items.Count==0||Items.Count>MaxCuts+1)return "Start with one profile and use at most 32 cuts.";
+        if(Items.Count==0||Items.Count>MaxCuts+1)return "Start with one profile and use at most 32 additional features.";
         if(!Valid(Margin)||Margin<.01)return "Enter a minimum edge margin from 0.01 to 10,000 mm.";
-        var s=Stock;var larger=s.Copy();
+        var s=Stock;
+        if(s.Add||s.Face!=SketchFace.Top||s.Parent!=0)return "The base must start on the horizontal plane.";
+        SketchFeature larger=null;
         for(int i=0;i<Items.Count;i++){
             var f=Items[i];
+            if(i>0&&(f.Parent<0||f.Parent>=i||f.Parent!=0&&(!Items[f.Parent].Add||Items[f.Parent].Face!=f.Face)))
+                return "Choose an earlier extrusion with the same face direction.";
+            if(f.SideWall&&(s.Round||s.Polygon))return "Side features require a rectangular base with a flat wall.";
+            var constraint=f.CheckRules();
+            if(constraint!=null)return constraint;
+            var support=i==0?null:Support(f);
+            var center=i==0?new Point():support.Bounds().Center;
+            if(f.CenterU)f.X=Math.Round(center.X,3);
+            if(f.CenterV)f.Y=Math.Round(center.Y,3);
+            if(f.Square)f.H=f.W;
             if((!f.Round&&!f.Polygon&&f.Shape!="Rectangle")||
-                !new[]{f.W,f.H,f.X,f.Y,f.Depth}.All(Valid)||f.Nodes.Any(v=>!Valid(v.X)||!Valid(v.Y)))
+                !new[]{f.W,f.H,f.X,f.Y,f.Depth,f.CornerSize,f.RimSize}.All(Valid)||f.Nodes.Any(v=>!Valid(v.X)||!Valid(v.Y)))
                 return "Use finite dimensions up to 10,000 mm with at most three decimal places.";
-            if(i==0&&f.Depth<.01)return "Extrusion height must be at least 0.01 mm.";
+            if((i==0||f.Add)&&f.Depth<.01)return "Extrusion height must be at least 0.01 mm.";
+            if(f.CornerAt<0||f.CornerAt>(f.Polygon?f.Nodes.Count:4)||
+                f.Corner!=EdgeFinish.Sharp&&(f.Round||f.CornerSize<.01))
+                return "Choose a valid corner and a size of at least 0.01 mm.";
+            bool cut=i>0&&!f.Add;
+            double axial=cut&&f.Depth==0?Span(f):f.Depth;
+            if(f.Rim!=EdgeFinish.Sharp&&(f.Polygon||f.Lip<.01||f.Lip>=axial-.001||
+                !cut&&f.Lip>=Math.Min(f.W/2,f.HalfV)-.001))
+                return "Reduce the rim to fit the available depth and profile.";
             if(f.Polygon){
-                if(i!=0||f.Nodes.Count<3||f.Nodes.Count>MaxNodes)return "Draw 3 to 64 corners to close the outline.";
+                if(f.Nodes.Count<3||f.Nodes.Count>MaxNodes)return "Draw 3 to 64 corners to close the outline.";
                 int count=f.Nodes.Count;
                 for(int j=0;j<count;j++){
                     var a=f.Nodes[j];var b=f.Nodes[(j+1)%count];var c=f.Nodes[(j+2)%count];
@@ -164,27 +191,34 @@ sealed class SketchPlan {
                     }
                 }
             }else if(f.Nodes.Count!=0||f.W<.01||(!f.Round&&f.H<.01))return "Enter positive dimensions of at least 0.01 mm.";
-            if(i==0)continue;
-            if(f.Depth<0||f.Depth>0&&(f.Depth<.01||s.Depth-f.Depth<.01))
+            if(f.Dressed){
+                f.Outline();
+                if(f.Lip>0)f.Outline(cut?-f.Lip:f.Lip);
+            }
+            if(i==0){larger=s.Copy();continue;}
+            if(!f.Add&&(f.Depth<0||f.Depth>0&&(f.Depth<.01||Span(f)-f.Depth<.01)))
                 return "Cut "+i+" needs a shallower pocket. Use zero for a through cut.";
             for(int j=1;j<i;j++){
-                if(Gap(f,Items[j])+1e-9<Margin)
-                    return "Cuts "+j+" and "+i+" are too close. Move them apart to leave "+Data.F(Margin)+" mm.";
+                if(Interferes(i,j))
+                    return "Features "+(j+1)+" and "+(i+1)+" are too close. Separate them by "+Data.F(Margin)+" mm or select the supporting pad.";
             }
-            if(s.Polygon){
-                if(!Fits(s.Nodes,f,Margin))return "Move cut "+i+" inside the outline with "+Data.F(Margin)+" mm to spare.";
+            var footprint=f.Footprint();
+            if(f.Parent!=0||f.SideWall||s.Polygon||s.Corner!=EdgeFinish.Sharp){
+                if(support.W<=0&&!support.Polygon||!Fits(support.Outline(support.Lip),footprint,Margin))
+                    return "Move feature "+(i+1)+" inside the flat face. Leave "+Data.F(Margin)+" mm or reduce the margin.";
             }else if(s.Round){
-                double r=f.Round?(f.Center-s.Center).Length+f.W/2:f.Corners().Max(pt=>(pt-s.Center).Length);
-                larger.W=Grow(larger.W,2*(r+Margin)/Math.Cos(Math.PI/96));
+                double r=f.Round?(f.Center-s.Center).Length+footprint.W/2:footprint.Corners().Max(pt=>(pt-s.Center).Length);
+                larger.W=Grow(larger.W,2*((r+Margin)/Math.Cos(Math.PI/96)+s.Lip));
             }else{
-                larger.W=Grow(larger.W,2*(Math.Abs(f.X-s.X)+f.W/2+Margin));
-                larger.H=Grow(larger.H,2*(Math.Abs(f.Y-s.Y)+f.HalfV+Margin));
+                larger.W=Grow(larger.W,2*(Math.Abs(footprint.X-s.X)+footprint.W/2+Margin+s.Lip));
+                larger.H=Grow(larger.H,2*(Math.Abs(footprint.Y-s.Y)+footprint.HalfV+Margin+s.Lip));
             }
         }
+        if(s.Square)larger.W=larger.H=Math.Max(larger.W,larger.H);
         if(larger.W!=s.W||larger.H!=s.H){
             if(!Valid(larger.W)||!Valid(larger.H))return "The required stock exceeds 10,000 mm. Move the cuts inward.";
             repair=larger;
-            return "To leave "+Data.F(Margin)+" mm around the cuts, grow the base to "+
+            return "To leave "+Data.F(Margin)+" mm around the features, grow the base to "+
                 (s.Round?"Ø"+Data.F(larger.W):Data.F(larger.W)+" × "+Data.F(larger.H))+" mm. Hole positions stay fixed.";
         }
         return null;

@@ -6,7 +6,7 @@ The release includes the parametric modeler, assembly solver, CPU renderer, inte
 
 ## v0.3.0 preview
 
-[Sketch modeling](studio/README.md#from-sketch-to-stl) introduces one extruded base, editable cuts, planar face selection and suggested stock enlargement for insufficient edge margins. The CLI and Windows editor export binary STL in millimetres. Next, test the full workflow in slicers and extend feature placement to side faces with an explicit local coordinate frame.
+[Sketch modeling](studio/README.md#side-faces-and-stacked-extrusions) now supports all six faces of rectangular stock, dependent pads and cuts, geometric relations, corner and rim treatments and suggested stock enlargement. The CLI and Windows editor export binary STL in millimetres. Next, extend the support frame to a selected straight edge of a polygonal base and test the mounting block layer by layer in two slicers.
 
 ## v0.2.0
 

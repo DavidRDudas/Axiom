@@ -156,17 +156,16 @@ partial class Studio {
     }
     void Pick(Point pt){
         ClearSurface();
-        int vertex=-1;var at=new Point3D();
+        if(pickFaces&&clip==null&&mode=="Model"){PickRestFace(pt);return;}
         var view=N<Viewport3D>("Viewport");Part hit=null;
         VisualTreeHelper.HitTest(view,null,r=>{
             var ray=r as RayMeshGeometry3DHitTestResult;
             if(ray==null)return HitTestResultBehavior.Continue;
             var p=scene.Parts.FirstOrDefault(x=>x.Display==ray.ModelHit&&!hidden.Contains(x.Name));
             if(p==null)return HitTestResultBehavior.Continue;
-            hit=p;vertex=ray.VertexIndex1;at=ray.PointHit;return HitTestResultBehavior.Stop;
+            hit=p;return HitTestResultBehavior.Stop;
         },new PointHitTestParameters(pt));
-        if(hit!=null&&pickFaces&&clip==null&&mode=="Model")SelectSurface(hit,vertex,at);
-        else Select(hit==null?null:hit.Name);
+        Select(hit==null?null:hit.Name);
     }
     void SetupViewport(){
         var vp=N<Viewport3D>("Viewport");

@@ -1,10 +1,10 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-dev.1 · MIT
+Windows x64 · v0.3.0-dev.2 · MIT
 
 Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
-The preview uses a separate folder and shortcut from stable **Axiom Studio**. A newer preview can replace an older preview.
+The preview uses a separate folder and shortcut from stable **Axiom Studio**. If a previous 0.3.0 preview is already installed, save your projects outside that folder and uninstall only the older preview before installing the MSI. The portable ZIP needs no installation.
 
 ## From sketch to STL
 
@@ -16,9 +16,24 @@ Choose **Example library → Mounting plate** to open the [finished example](../
 4. Click **01 Extrude** in **Feature history** to change the height and rebuild all cuts. Select any cut to edit or remove it. **Save** preserves the ordered features in an editable `.ax` program. A hand-edited program that no longer matches the history opens as ordinary source.
 5. Choose **Export → 3D print**. Set your slicer to millimetres and check the dimensions and orientation. Binary STL stores triangles with Z up. It carries no standard units, material or editable history. Preview the sliced layers before printing.
 
-In the sketch, U follows X and V follows −Z. The extrusion grows along Y. Scroll to zoom, use **Fit** to reframe and choose a grid step for snapping. For a circle, drag from center to rim. For a polygon, click corners in order and drag dots to adjust them. The last segment closes automatically. Use the corner list for precise coordinates.
+In the base sketch, U follows X and V follows −Z. The extrusion grows along Y. Scroll to zoom, use **Fit** to reframe and choose a grid step for snapping. For a circle, drag from center to rim. For a polygon, click corners in order and drag dots to adjust them. The last segment closes automatically. Use the corner list for precise coordinates.
 
-One sketch supports a base with up to 64 polygon vertices and 32 cuts. Circles use 96 segments. **Faces** measures connected planar regions on rest models. Cuts start on the original top or underside of a sketch extrusion. Set depth to zero for through cuts or enter a positive pocket depth. The minimum margin is shared by all cuts and checked in the top view. Automatic repair expands rectangular or circular stock around its existing center. For polygon edge conflicts or cuts too close to each other, reposition the cuts. Thickness, supports, printer tolerances and strength need separate checks.
+## Side faces and stacked extrusions
+
+Open **Example library → Mounting block**. The [seven-feature example](../examples/mounting-block.ax) includes a rounded base, stacked pads, a concentric bore, a front flange with a rounded slot, and a blind side port. Pick a numbered feature on the left to edit it. Increase **01 Extrude → Height** from 24 to 28 mm. The top reaches 43 mm and the centered front slot moves from 12 to 14 mm above the bottom. Undo restores the previous shape.
+
+To add a feature yourself, start with **New → Sketch**, make a rectangle 96 × 56 mm and set **Height** to 24. Click **Extrude**.
+
+1. Turn on **Faces** and select a flat side of the base. Choose **Extrude on face**. You can also choose a plane or an earlier pad from **Support** inside the dialog.
+2. Choose **Rectangle**, set width to 24, length to 14 and height to 6 mm. Under **Constraints**, choose **Center both**. Open **Edges**, choose **Fillet** for **Corners** with a 3 mm radius and **Chamfer** for **Outer rim** with a 1 mm setback. Choose **Apply pad**.
+3. Pick the new pad's flat end. Choose **Sketch cut on face**, select a circle of diameter 4 mm, center it on both axes and set depth to zero. The hole goes through the pad and the base. For a pocket enter a positive depth measured from the selected face. **Entry rim** expands the mouth of a cut. Check the proposed clearance and choose **Apply cut**.
+4. Select the pad in the history to edit its height or finish. To remove it, remove or reattach any children first. A rejected rebuild leaves the last applied model intact.
+
+The base and its underside use the same top-view coordinates. On front, back, right and left faces, U follows X, −X, −Z and Z respectively. Side V is the height above the bottom. The top-left label shows the active axes. **Support** changes the attachment and recenters the profile unless a polygon has fixed points. Center constraints track the midpoint of the support bounds, rounded to 0.001 mm. **Sides → Equal** makes rectangle length follow width.
+
+For a polygon choose a point and set **Next edge** to **Horizontal** or **Vertical**. This also works on the closing segment. **Point → Fixed** pins the point. Moving another point updates all linked coordinates. Incompatible fixed points block the new relation. **Corners** can finish all corners or one numbered corner. The original dots remain visible for editing. Fillets use circular arcs with 12 segments per quarter turn. Chamfer size is measured along the adjacent edges.
+
+A project supports one base, up to 32 additional pads or cuts and up to 64 control points per polygon. Circles use 96 segments. Side planes require a rectangular base. Pads accept further sketches on their outward end, including stacked pads. Profiles on arbitrary angled faces, direct editing of Boolean intersection edges and a general constraint solver are outside this preview. Outer and entry rims apply to circles and rectangles. Edge treatments must leave a valid profile. The minimum margin checks footprints on shared faces and conservative bounds across planes. Some close shapes may need more space. Automatic resizing is limited to plain rectangular and round stock. Check strength, tolerances, slicer settings and print supports separately.
 
 ## First project
 

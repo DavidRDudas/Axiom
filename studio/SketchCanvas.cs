@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -53,7 +54,7 @@ partial class Studio {
                     }
                 }
                 if(nodes.Count>=SketchPlan.MaxNodes){status.Text="Limit of 64 points reached.";return false;}
-                node=nodes.Count;nodes.Add(start);
+                node=nodes.Count;Current.AppendNode(start);
                 movingNode=true;RebuildFields();return true;
             }
             Stroke(screen);return true;
@@ -81,9 +82,19 @@ partial class Studio {
             return Math.Abs(f.X)<=10000&&Math.Abs(f.Y)<=10000&&f.W>=0&&f.W<=10000&&f.H>=0&&f.H<=10000&&
                 f.Nodes.All(p=>Math.Abs(p.X)<=10000&&Math.Abs(p.Y)<=10000);
         }
+        IEnumerable<SketchFeature> VisibleProfiles(){
+            var f=Current;
+            if(index>0)yield return Model.Support(f);
+            foreach(var p in Model.Items.Skip(1)){
+                if(p==f||p.Face!=f.Face)continue;
+                if(index==0||p.Parent==f.Parent)yield return p;
+            }
+            if(index>0)yield return f;
+        }
         void FitSheet(){
             var bounds=Rect.Empty;
-            foreach(var f in Model.Items.Where(Drawable))foreach(var p in f.Corners())bounds.Union(p);
+            foreach(var f in VisibleProfiles().Concat(index==0?new[]{Current}:new SketchFeature[0]).Where(Drawable))
+                foreach(var p in f.Corners())bounds.Union(p);
             if(bounds.IsEmpty)bounds=new Rect(-48,-28,96,56);
             center=new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2);
             pixels=Math.Max(.005,Math.Min(sheet.ActualWidth/Math.Max(10,bounds.Width),sheet.ActualHeight/Math.Max(10,bounds.Height))*.70);
@@ -101,23 +112,31 @@ partial class Studio {
             var pt=Screen(f.Center);
             var color=ghost?"#FFCE81":selected?"#76FFDF":"#99B8CD";
             Shape path;
-            if(f.Round){
-                double r=f.W*pixels/2;
-                path=new Ellipse{Width=r*2,Height=r*2};
-                Mark(path,pt.X-r,pt.Y-r);
-            }else{
-                path=new Polygon{Points=new PointCollection(f.Corners().Select(Screen))};
-                Mark(path,0,0);
-            }
+            IEnumerable<Point> outline;
+            try{outline=f.Outline();}catch(ArgumentException){outline=f.Corners();color="#FF906F";}
+            path=new Polygon{Points=new PointCollection(outline.Select(Screen))};
+            Mark(path,0,0);
             path.Stroke=B(color);path.StrokeThickness=selected?2:1.5;
             if(ghost)path.StrokeDashArray=new DoubleCollection{5,4};
-            else path.Fill=B(f==Model.Stock?"#3040CDAC":f.Depth==0?"#14283A":"#985D513F");
+            else path.Fill=B(f==Model.Stock||f.Add||f.Depth==0&&!Model.Items.Contains(f)?"#3040CDAC":f.Depth==0?"#14283A":"#985D513F");
+            if(f.Lip>0&&f.Lip<=10000&&!ghost){
+                try{
+                    bool flared=f!=Model.Stock&&!f.Add;
+                    var lip=new Polygon{Points=new PointCollection(f.Outline(flared?-f.Lip:f.Lip).Select(Screen)),
+                        Stroke=B("#FFCA73"),StrokeThickness=1.5,StrokeDashArray=new DoubleCollection{3,2}};
+                    Mark(lip,0,0);
+                }catch(ArgumentException){/* The dimensions panel reports the invalid inset. */}
+            }
             if(!selected)return;
             if(f.Polygon){
                 for(int i=0;i<f.Nodes.Count;i++){
                     var p=Screen(f.Nodes[i]);
                     Mark(new Ellipse{Width=10,Height=10,Fill=B(i==node?"#FFCA73":"#76FFDF")},p.X-5,p.Y-5);
-                    Mark(T((i+1).ToString(),11,"#D2F5F4"),p.X+8,p.Y+6);
+                    Mark(T((i+1)+(f.Pins.Length>i&&f.Pins[i]=='L'?" fixed":""),11,"#D2F5F4"),p.X+8,p.Y+6);
+                    if(f.Edges.Length>i&&f.Edges[i]!='-'){
+                        var q=Screen(f.Nodes[(i+1)%f.Nodes.Count]);
+                        Mark(T(f.Edges[i].ToString(),12,"#FFCE81",true),(p.X+q.X)/2+6,(p.Y+q.Y)/2-19);
+                    }
                 }
             }else{
                 LineAt(new Point(pt.X-6,pt.Y),new Point(pt.X+6,pt.Y),color);
@@ -139,9 +158,11 @@ partial class Studio {
             for(double y=zero.Y%step;y<h;y+=step)LineAt(new Point(0,y),new Point(w,y),"#233C50");
             LineAt(new Point(zero.X,0),new Point(zero.X,h),"#467888");
             LineAt(new Point(0,zero.Y),new Point(w,zero.Y),"#467888");
-            foreach(var f in Model.Items)Contour(f,f==Current,false);
+            if(index==0)Contour(Current,true,false);
+            foreach(var f in VisibleProfiles())Contour(f,f==Current,false);
             if(repair!=null)Contour(repair,false,true);
-            Mark(T("TOP VIEW    /    U = X     V = −Z",11,"#9BBACD",true),16,14);
+            var axes=new[]{"X     V = −Z","X     V = −Z","X     V = Y","−X     V = Y","−Z     V = Y","Z     V = Y"};
+            Mark(T(Current.Face.ToString().ToUpperInvariant()+" VIEW    /    U = "+axes[(int)Current.Face],11,"#9BBACD",true),16,14);
             Mark(T("Grid   "+Data.F(unit)+" mm",12,"#B9D1DE"),16,h-32);
         }
     }

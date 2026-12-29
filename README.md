@@ -10,7 +10,13 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
-## Studio Preview · v0.3.0-dev.1
+## Studio Preview · v0.3.0-dev.2
+
+Open **Example library → Mounting block**. Change the base height from 24 to 28 mm. The front slot stays centered and both pads rise with the top face. The [seven features](examples/mounting-block.ax) stay editable when you save and reopen the program.
+
+[![Axiom Studio shows a mounting block with stacked circular pads, a slotted front flange and a side port. The history lists three pads and three cuts.](docs/gallery/mounting-block.png)](studio/README.md#side-faces-and-stacked-extrusions)
+
+[Sketch on a side face](studio/README.md#side-faces-and-stacked-extrusions), extrude a pad and add a hole through the stack. Round corners, chamfer a rim or pin a polygon point. A horizontal or vertical constraint keeps linked edges aligned while you drag.
 
 Draw a profile, extrude it and select a face to place holes or pockets. The [mounting plate](examples/plate-sketch.ax) keeps every cut editable. Try reducing its width to 86 mm. Studio previews a 100 mm plate that preserves the hole positions and leaves 5 mm at the edges. See [From sketch to STL](studio/README.md#from-sketch-to-stl).
 

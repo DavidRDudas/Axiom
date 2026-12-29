@@ -1,5 +1,13 @@
 # Release status
 
+## v0.3.0-dev.2 · Local preview
+
+[Studio Preview](studio/README.md#side-faces-and-stacked-extrusions) can sketch on all six flat faces of a rectangular base and attach pads and cuts to previous pad ends. The [mounting block](examples/mounting-block.ax) combines seven editable features. Raising the base from 24 to 28 mm moves the slot center from 12 to 14 mm and the top from 39 to 43 mm. Corner and rim fillets, chamfers, centered profiles, equal rectangle sides and fixed or aligned polygon points survive a save and reopen.
+
+[Windows verification](BENCHMARKS.md) covered 697 Studio assertions, 480 Rust tests in each profile, the packaged UI walkthrough, matching ZIP and MSI payloads, and a closed 100 × 68 × 39 mm STL in Blender. The preview is unsigned. The MSI was extracted for testing. A fresh install, upgrade from dev.1, hosted cross-platform run, slicing and physical print remain unverified. The public release remains v0.2.0.
+
+Side sketches require rectangular stock and blends are limited to profile corners and supported rims. Next, attach a sketch to a straight wall of a polygonal base, then test its local axes and clearance after moving either endpoint and after undo.
+
 ## v0.3.0-dev.1 · Local preview
 
 [Studio Preview](studio/README.md#from-sketch-to-stl) can start with a rectangle, circle or closed polygon, extrude it and place circular or rectangular cuts from either end face. Feature history survives reopening an unmodified generated program. The [mounting plate](examples/plate-sketch.ax) demonstrates two through holes and one pocket. A proposed repair expands rectangular or round stock to maintain the requested edge margin. Applying the repair and cut creates one undo step.

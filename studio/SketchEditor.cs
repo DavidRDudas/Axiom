@@ -22,20 +22,36 @@ partial class Studio {
         readonly TextBlock instructions=T("",12,"#B9CDDD");
         readonly Button accept,fix;
         readonly ComboBox shape,snap;
+        readonly ScrollViewer scroller=new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
+        FrameworkElement relations,finishes;
         bool rebuilding;
         int node;
         public SketchEditor(Window owner,SketchPlan model,int at,int ownerSketchCount){
             Model=model;index=at;
             var root=new DockPanel{Background=Brushes.White};
-            Dialog=new Window{Title=index==0?"Sketch and extrude":"Sketch cut "+index,
+            Dialog=new Window{Title=index==0?"Sketch and extrude":(Current.Add?"Extrude pad ":"Sketch cut ")+(index+1),
                 Owner=owner,Resources=owner.Resources,Content=root,Width=990,Height=714,MinWidth=790,MinHeight=540,
                 WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Brushes.White,
                 FontFamily=new FontFamily("Segoe UI"),FontSize=13,UseLayoutRounding=true};
             var bar=new DockPanel{Margin=new Thickness(20,12,16,12)};
             var heading=new Border{Background=B("#0D1B2B"),Child=bar};
             DockPanel.SetDock(heading,Dock.Top);root.Children.Add(heading);
-            var title=T(index==0?"Sketch   /   Extrude":"Sketch   /   Cut "+index,17,"White",true);
+            var title=T(index==0?"Sketch   /   Extrude":"Sketch   /   "+(Current.Add?"Pad ":"Cut ")+(index+1),17,"White",true);
             bar.Children.Add(title);
+            title.Margin=new Thickness(0,0,20,0);
+            foreach(string label in new[]{"Profile","Constraints","Edges"}){
+                var jump=Btn(label,()=>{
+                    if(label=="Profile"){scroller.ScrollToTop();return;}
+                    scroller.UpdateLayout();
+                    if(label=="Edges"&&finishes!=null)scroller.ScrollToEnd();
+                    else if(label=="Constraints"&&relations!=null)
+                        scroller.ScrollToVerticalOffset(relations.TranslatePoint(new Point(),(UIElement)scroller.Content).Y);
+                    else status.Text=label=="Edges"?"For a round cut, edit its diameter instead.":"Add polygon points to constrain an edge.";
+                });
+                StyleButton(jump,"#233A4C","#B6F6E8","#30495C");
+                jump.Margin=new Thickness(0,0,5,0);bar.Children.Add(jump);
+            }
             var snapPanel=new StackPanel{Orientation=Orientation.Horizontal};
             DockPanel.SetDock(snapPanel,Dock.Right);
             bar.LastChildFill=false;bar.Children.Add(snapPanel);
@@ -45,7 +61,7 @@ partial class Studio {
             var frame=Btn("Fit",FitSheet,"fit");Frame(frame);
             frame.Margin=new Thickness(12,0,0,0);snapPanel.Children.Add(frame);
 
-            var panel=new DockPanel{Margin=new Thickness(19,18,19,14),Width=260};
+            var panel=new DockPanel{Margin=new Thickness(18,18,14,14),Width=288};
             DockPanel.SetDock(panel,Dock.Right);root.Children.Add(panel);
             var footer=new StackPanel();DockPanel.SetDock(footer,Dock.Bottom);panel.Children.Add(footer);
             status.Margin=new Thickness(0,12,0,10);footer.Children.Add(status);
@@ -54,33 +70,33 @@ partial class Studio {
             var commit=new DockPanel();
             var cancel=Btn("Cancel",()=>Dialog.DialogResult=false);cancel.IsCancel=true;
             Frame(cancel);cancel.Margin=new Thickness(0,0,8,0);commit.Children.Add(cancel);
-            accept=Btn(index==0?"Extrude":"Apply cut",()=>{
+            accept=Btn(index==0?"Extrude":Current.Add?"Apply pad":"Apply cut",()=>{
                 if(Refresh())Dialog.DialogResult=true;
             },"check");
             Accent(accept);accept.IsDefault=true;commit.Children.Add(accept);footer.Children.Add(commit);
-            var prop=new StackPanel();
-            panel.Children.Add(new ScrollViewer{Content=prop,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,
-                HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});
-            prop.Children.Add(Caption(index==0?"BASE PROFILE   /   mm":"CUT PROFILE   /   mm"));
-            var choices=index==0?new[]{"Rectangle","Circle","Polygon"}:new[]{"Circle","Rectangle"};
+            var prop=new StackPanel{Margin=new Thickness(0,0,8,0)};
+            scroller.Content=prop;panel.Children.Add(scroller);
+            prop.Children.Add(Caption(index==0?"BASE PROFILE   /   mm":Current.Add?"ADD MATERIAL   /   mm":"REMOVE MATERIAL   /   mm"));
+            if(index!=0)SupportList(prop);
+            var choices=new[]{"Rectangle","Circle","Polygon"};
             shape=Options(prop,"Shape",choices,Array.IndexOf(choices,Current.Shape));
             AutomationProperties.SetName(shape,"Profile shape");
             shape.SelectionChanged+=(s,e)=>{
                 if(rebuilding)return;
                 Current.Shape=(string)shape.SelectedItem;
-                if(!Current.Polygon)Current.Nodes.Clear();
+                Current.Nodes.Clear();Current.Edges=Current.Pins="";
+                Current.Corner=Current.Rim=EdgeFinish.Sharp;
+                Current.CornerAt=0;Current.CornerSize=Current.RimSize=0;
+                Current.Square=false;Current.Alignment=CenterRule.Free;
                 node=0;RebuildFields();
             };
             prop.Children.Add(fields);
             if(at>0){
-                var side=Options(prop,"Start face",new[]{"Top","Bottom"},Current.Bottom?1:0);
-                AutomationProperties.SetName(side,"Cut start face");
-                side.SelectionChanged+=(s,e)=>{Current.Bottom=side.SelectedIndex==1;Refresh();};
-                prop.Children.Add(T("Set depth to 0 for a through cut.",12,"#577087"));
+                if(!Current.Add)prop.Children.Add(T("Set depth to 0 for a through cut.",12,"#577087"));
                 if(at<ownerSketchCount){
-                    var remove=Btn("Remove cut",()=>{
-                        var next=Model.Copy();next.Items.RemoveAt(index);
-                        SketchFeature unused;var reason=next.Check(out unused);
+                    var remove=Btn(Current.Add?"Remove pad":"Remove cut",()=>{
+                        var next=Model.Copy();
+                        SketchFeature unused;var reason=next.Remove(index)??next.Check(out unused);
                         if(reason!=null){status.Text=reason;return;}
                         Model=next;Dialog.DialogResult=true;
                     });
@@ -104,15 +120,15 @@ partial class Studio {
             box.TextChanged+=(s,e)=>{if(!rebuilding)Refresh();};
         }
         void RebuildFields(){
-            rebuilding=true;fields.Children.Clear();inputs.Clear();
+            rebuilding=true;fields.Children.Clear();inputs.Clear();relations=finishes=null;
             var f=Current;
             if(f.Polygon){
                 instructions.Text="Click to add corners. Drag a node to move it. The last segment closes automatically.";
                 var row=new DockPanel{Margin=new Thickness(0,12,0,4)};
-                var clear=Btn("Clear",()=>{f.Nodes.Clear();node=0;RebuildFields();});
+                var clear=Btn("Clear",()=>{f.Nodes.Clear();f.Edges=f.Pins="";f.CornerAt=0;node=0;RebuildFields();});
                 Frame(clear);DockPanel.SetDock(clear,Dock.Right);row.Children.Add(clear);
                 var back=Btn("Remove node",()=>{
-                    f.Nodes.RemoveAt(node);node=Math.Max(0,node-1);RebuildFields();
+                    f.RemoveNode(node);node=Math.Max(0,node-1);RebuildFields();
                 });
                 Frame(back);back.IsEnabled=f.Nodes.Count!=0;row.Children.Add(back);fields.Children.Add(row);
                 if(f.Nodes.Count!=0){
@@ -121,6 +137,7 @@ partial class Studio {
                         if(!rebuilding&&picker.SelectedIndex>=0){node=picker.SelectedIndex;RebuildFields();}
                     };
                     Field("U",f.Nodes[node].X);Field("V",f.Nodes[node].Y);
+                    EdgeControls(f);
                 }
             }else{
                 instructions.Text=(f.Round?"Drag from the center to the rim.":"Drag between opposite corners.")+"   Click to place. Scroll to zoom.";
@@ -129,9 +146,10 @@ partial class Studio {
                 if(!f.Round)Field("Length",f.H);
             }
             fields.Children.Add(Divider());
-            fields.Children.Add(Caption(index==0?"EXTRUSION":"CUT SETTINGS"));
-            Field(index==0?"Height":"Depth",f.Depth);
+            fields.Children.Add(Caption(index==0||f.Add?"EXTRUSION":"CUT SETTINGS"));
+            Field(index==0||f.Add?"Height":"Depth",f.Depth);
             Field("Min. margin",Model.Margin);
+            FeatureControls(f);
             rebuilding=false;Refresh();
         }
         double Read(string label){return Data.Parse(inputs[label].Text);}
@@ -140,17 +158,26 @@ partial class Studio {
             repair=null;
             string problem;
             try{
-                double depth=Read(index==0?"Height":"Depth"), margin=Read("Min. margin");
+                double depth=Read(index==0||f.Add?"Height":"Depth"), margin=Read("Min. margin");
                 if(f.Polygon){
-                    if(f.Nodes.Count>0)f.Nodes[node]=new Point(Read("U"),Read("V"));
+                    if(f.Nodes.Count>0){
+                        f.Constrain(node,new Point(Read("U"),Read("V")),Edge(f),IsFixed(f));
+                        Sync("U",f.Nodes[node].X);Sync("V",f.Nodes[node].Y);
+                    }
                 }else{
                     f.X=Read("Center U");f.Y=Read("Center V");
                     f.W=Read(f.Round?"Diameter":"Width");f.H=f.Round?f.W:Read("Length");
                 }
+                if(f.Corner!=EdgeFinish.Sharp)f.CornerSize=Read("Corner size");
+                if(f.Rim!=EdgeFinish.Sharp)f.RimSize=Read("Rim size");
                 Model.Margin=margin;f.Depth=depth;
                 problem=Model.Check(out repair);
+                if(f.CenterU)Sync("Center U",f.X);
+                if(f.CenterV)Sync("Center V",f.Y);
+                if(f.Square)Sync("Length",f.H);
             }catch(ArgumentException e){problem=e.Message;}
-            status.Text=problem??(index==0?"Extrudes upward along Y.":"Cuts from the "+(f.Bottom?"underside.":"top face."));
+            status.Text=problem??(index==0?"Extrudes upward along Y.":(f.Add?"Extrudes from ":"Cuts from ")+f.Face+
+                (f.Parent==0?" on the base.":" on pad "+(f.Parent+1)+"."));
             status.Foreground=B(problem==null?"#087564":"#A34620");
             accept.IsEnabled=problem==null;
             StyleButton(accept,problem==null?"#087F75":"#DCE5EB",problem==null?"White":"#5C7182");
@@ -161,7 +188,7 @@ partial class Studio {
         void Repair(){
             if(repair==null)return;
             Model.Items[0]=repair;RebuildFields();FitSheet();
-            status.Text="Base resized. Apply to rebuild all features or cancel to discard.";
+            if(accept.IsEnabled)status.Text="Base resized. Apply to rebuild all features or cancel to discard.";
         }
     }
 }

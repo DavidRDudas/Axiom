@@ -53,6 +53,9 @@ public sealed class InstalledGuide : MarshalByRefObject {
         foreach(var child in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>())
             foreach(var item in Controls(child))yield return item;
     }
+    static T EditorControl<T>(Window dialog,string label) where T:DependencyObject {
+        return Controls(dialog).OfType<T>().Single(c=>AutomationProperties.GetName(c)==label);
+    }
     void SketchDialog(Button launch,string action,bool repair){
         Exception failure=null;
         bool done=false;
@@ -64,6 +67,17 @@ public sealed class InstalledGuide : MarshalByRefObject {
                 if(repair){
                     controls.OfType<TextBox>().Single(t=>AutomationProperties.GetName(t)=="Center U mm").Text="45";
                     Click(controls.OfType<Button>().Single(b=>AutomationProperties.GetName(b)=="Apply repair"));
+                }
+                if(action=="Apply pad"){
+                    EditorControl<ComboBox>(dialog,"Support").SelectedItem="Front  ·  Base";
+                    EditorControl<ComboBox>(dialog,"Profile shape").SelectedItem="Rectangle";
+                    EditorControl<TextBox>(dialog,"Width mm").Text="12";
+                    EditorControl<TextBox>(dialog,"Length mm").Text="4";
+                    EditorControl<TextBox>(dialog,"Min. margin mm").Text="1";
+                    EditorControl<ComboBox>(dialog,"On support").SelectedItem="Center both";
+                    EditorControl<ComboBox>(dialog,"Corners").SelectedItem="Fillet";
+                    EditorControl<ComboBox>(dialog,"Outer rim").SelectedItem="Chamfer";
+                    EditorControl<TextBox>(dialog,"Rim size mm").Text="0.5";
                 }
                 Click(controls.OfType<Button>().Single(b=>AutomationProperties.GetName(b)==action));
                 done=true;
@@ -108,6 +122,12 @@ public sealed class InstalledGuide : MarshalByRefObject {
             Click(undo);
             await Wait(()=>tools.IsEnabled&&Controls(Find<StackPanel>("Fields")).OfType<TextBlock>()
                 .Any(t=>t.Text.Contains("96 × 8 × 56 mm")),"single undo restored stock and removed cut");
+            SketchDialog(Named(Find<StackPanel>("Actions"),"Add top extrusion"),"Apply pad",false);
+            await Wait(()=>tools.IsEnabled&&Controls(Find<StackPanel>("Fields")).OfType<TextBlock>()
+                .Any(t=>t.Text.Contains("96 × 8 × 62 mm")),"centered side pad with fillet and chamfer");
+            Click(undo);
+            await Wait(()=>tools.IsEnabled&&Controls(Find<StackPanel>("Fields")).OfType<TextBlock>()
+                .Any(t=>t.Text.Contains("96 × 8 × 56 mm")),"undo side pad");
             Click(undo);
             await Wait(()=>tools.IsEnabled&&!undo.IsEnabled&&!window.Title.StartsWith("*"),"undo extrusion");
             Console.WriteLine("Installed sketch dialogs verified.");
