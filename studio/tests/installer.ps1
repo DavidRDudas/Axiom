@@ -3,9 +3,11 @@ $ErrorActionPreference='Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:AXIOM_RUNNER_CLASS -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows') {
     throw 'Run this installation test on a disposable hosted Windows runner.'
 }
-$folder=Join-Path $env:LOCALAPPDATA 'Axiom Studio'
-$shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'Axiom Studio.lnk'
-$key='HKCU:\Software\Axiom\Studio'
+$preview=(& ./target/release/axiom.exe --version) -match '-dev\.'
+$title=if($preview){'Axiom Studio Preview'}else{'Axiom Studio'}
+$folder=Join-Path $env:LOCALAPPDATA $title
+$shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) "$title.lnk"
+$key=if($preview){'HKCU:\Software\Axiom\StudioPreview'}else{'HKCU:\Software\Axiom\Studio'}
 foreach($item in $folder,$shortcut,$key) {
     if (Test-Path -LiteralPath $item) {throw "Existing installation path $item"}
 }

@@ -1,4 +1,7 @@
 //! Portable export of evaluated triangle meshes.
+mod stl;
+pub use stl::stl;
+
 pub const GLB_MAGIC: &[u8; 4] = b"glTF";
 use axiom_geometry::{Bounds, FaceLabel, MAX_TRIANGLES, Part, Point, Result};
 use serde::{Serialize, Serializer, ser::SerializeMap};

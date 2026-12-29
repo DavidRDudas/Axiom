@@ -150,6 +150,7 @@ partial class Studio {
     void ChangeMode(string name){
         if(busy)return;
         if(!LeaveFields())return;
+        if(mode!=name)ClearSurface();
         mode=name;DrawHandles();
         foreach(var p in modes)StyleButton(p.Value,p.Key==name?"#30475D":"Transparent",p.Key==name?"#82F0DB":"#D2DDEA");
         StyleButton(renderButton,name=="Render"?"#A4FAE7":"#59D9C1","#102B36");
@@ -176,8 +177,11 @@ partial class Studio {
         tools.Children.Add(saveButton);sep();
         back=Btn("",async()=>await History(true),"undo");back.ToolTip="Undo   Ctrl+Z";tools.Children.Add(back);
         next=Btn("",async()=>await History(false),"redo");next.ToolTip="Redo   Ctrl+Y";tools.Children.Add(next);sep();
-        foreach(var s in new[]{"Box","Cylinder","Sphere"})tools.Children.Add(Btn(s,async()=>await AddShape(s),s.ToLowerInvariant()));
-        addMenu=Btn("More  ▾",()=>Menu(addMenu,new[]{"Beveled box","Cone","Torus"},async k=>await AddShape(new[]{"Bevel","Cone","Torus"}[k])),"plus");
+        var sketchButton=Btn("Sketch",()=>EditSketch(0),"layers");
+        StyleButton(sketchButton,"#D1F6EB","#00685F","#A3DFD3");
+        tools.Children.Add(sketchButton);
+        foreach(var s in new[]{"Box","Cylinder"})tools.Children.Add(Btn(s,async()=>await AddShape(s),s.ToLowerInvariant()));
+        addMenu=Btn("More  ▾",()=>Menu(addMenu,new[]{"Sphere","Beveled box","Cone","Torus"},async k=>await AddShape(new[]{"Sphere","Bevel","Cone","Torus"}[k])),"plus");
         tools.Children.Add(addMenu);sep();
         combine=Btn("Combine",Combine,"combine");tools.Children.Add(combine);
         var redesign=Btn("Redesign",Redesign,"travel");
@@ -196,7 +200,7 @@ partial class Studio {
         var empty=Stack("Empty");
         empty.Children.Add(T("Start a model",23,"#FFFFFF",true));
         empty.Children.Add(T("Add a solid above or pick an example.",14,"#D7E8F5"));
-        var box=Btn("Add a box",async()=>await AddShape("Box"),"box");Accent(box);box.Margin=new Thickness(0,18,0,6);empty.Children.Add(box);
+        var box=Btn("Start a sketch",()=>EditSketch(0),"layers");Accent(box);box.Margin=new Thickness(0,18,0,6);empty.Children.Add(box);
         var example=Btn("Example library",Library,"folder");Frame(example);empty.Children.Add(example);
         N<TextBox>("Search").TextChanged+=(s,e)=>Tree();
         N<Button>("Cancel").Click+=(s,e)=>engine.Cancel();
@@ -225,7 +229,7 @@ partial class Studio {
         if(proposal!=null&&Confirm())await LoadModel(proposal,titleText,null);
     }
     void Help(){
-        MessageBox.Show(window,"First project opens a guided bearing mount. Drag a parameter label or use the arrow keys in its field. Shift steps faster, Ctrl gives finer control. Escape discards a draft. Ctrl+D duplicates a generated solid, Delete removes it.\n\nNew starts an empty model. Choose a solid, edit its fields, then press Enter or Apply. Select two parts in Combine to cut, unite or intersect them.\n\nDrag to orbit   ·   Right drag to pan   ·   Wheel to zoom\nF fits the model   ·   R resets   ·   G toggles grid\nSpace plays or pauses a simulation. Esc clears selection.\n\nCtrl+N new   ·   Ctrl+O open   ·   Ctrl+S save   ·   Ctrl+Shift+S save as\nCtrl+Z undo   ·   Ctrl+Y redo   ·   F1 help\n\nThe working view uses flat shading and each part’s main material. Eye icons only affect this view. Render and Export use the full model at the displayed time. Inspect reports the rest model.\n\nOn Linear carriage, choose Redesign to set a travel goal, compare stops and play the result. Ctrl+Z restores the original.\n\nUse Source for Axiom expressions. Simulation plans are saved in a comment in the .ax file. Re-run after edits.","Axiom Studio   /   Quick guide");
+        MessageBox.Show(window,"First project opens a guided bearing mount. Drag a parameter label or use the arrow keys in its field. Shift steps faster, Ctrl gives finer control. Escape discards a draft. Ctrl+D duplicates a generated solid, Delete removes it.\n\nSketch draws a profile in millimetres. Pick Faces to inspect a surface. Use the feature history to revise the profile or its cuts.\n\nNew starts an empty model. Choose a solid, edit its fields, then press Enter or Apply. Select two parts in Combine to cut, unite or intersect them.\n\nDrag to orbit   ·   Right drag to pan   ·   Wheel to zoom\nF fits the model   ·   R resets   ·   G toggles grid\nSpace plays or pauses a simulation. Esc clears selection.\n\nCtrl+N new   ·   Ctrl+O open   ·   Ctrl+S save   ·   Ctrl+Shift+S save as\nCtrl+Z undo   ·   Ctrl+Y redo   ·   F1 help\n\nThe working view uses flat shading and each part’s main material. Eye icons only affect this view. Render and Export use the full model at the displayed time. Inspect reports the rest model.\n\nOn Linear carriage, choose Redesign to set a travel goal, compare stops and play the result. Ctrl+Z restores the original.\n\nUse Source for Axiom expressions. Simulation plans are saved in a comment in the .ax file. Re-run after edits.","Axiom Studio   /   Quick guide");
     }
 
     const string Meta="# @studio-physics ";
@@ -260,6 +264,9 @@ partial class Studio {
         if(commit!=null)commit();
         else if(before!=after){Push(undo,before);redo.Clear();}
         draft=false;source=body;plan=physics;scene=value;selected=pick;
+        bool wasSketch=sketch!=null;
+        sketch=physics==null?SketchPlan.Read(body):null;
+        if(reset||wasSketch!=(sketch!=null))FaceMode(sketch!=null);
         contacts=null;InvalidateMotion();ClosePicture();
         if(reset){hidden.Clear();N<TextBox>("Search").Text="";}
         Mount(reset);Tree();RefreshTitle();Panel();
@@ -318,7 +325,7 @@ partial class Studio {
                 Editor(body,path);
         }catch(Exception e){Error(e.Message);}
     }
-    static readonly string[] examples={"Carriage","Shuttle","Meridian","Rocker","Press","Atelier","Mug","Table","Chair","Tide","HiddenPin","Crossfeed","HiddenBore","IndexConflict","RackDrive","TwinIndex","PilotDrive"};
+    static readonly string[] examples={"Carriage","plate-sketch","Shuttle","Meridian","Rocker","Press","Atelier","Mug","Table","Chair","Tide","HiddenPin","Crossfeed","HiddenBore","IndexConflict","RackDrive","TwinIndex","PilotDrive"};
     static string Sample(string name,string ext){return Data.Local(Path.Combine("Examples",name+ext));}
     async Task Example(string name){
         try{
@@ -328,7 +335,7 @@ partial class Studio {
         }catch(Exception e){Error(e.Message);}
     }
     void Library(){
-        Menu(libraryButton,new[]{"Linear carriage","Rebound shuttle","Pendulum clock","Four-bar rocker","Mechanical press",
+        Menu(libraryButton,new[]{"Linear carriage","Mounting plate   ·   editable sketch","Rebound shuttle","Pendulum clock","Four-bar rocker","Mechanical press",
             "Atelier lamps","Ceramic mug","Table","Chair","Tide still life","Hidden pin   ·   tolerance test","Crossfeed   ·   three joints","Hidden bore   ·   edge test","Free indexer   ·   collision","Rack drive   ·   linked","Twin indexers   ·   phase","Pilot drive   ·   backlash & fit"},async k=>{if(Confirm())await Example(examples[k]);});
     }
     Window Dialog(string heading,double w,double h,UIElement content){

@@ -36,6 +36,7 @@ partial class Studio {
             if(part.Name==selected)row.Background=B("#DEF3F0");
             var eye=Btn("",()=>{
                 if(!hidden.Remove(part.Name))hidden.Add(part.Name);
+                if(surface!=null){ClearSurface();Panel();}
                 Highlight();Tree();DrawDimension();
                 Message("Visibility applies only to this viewport. Outputs include all parts.");
             },isHidden?"hidden":"eye");
@@ -54,10 +55,11 @@ partial class Studio {
             row.Children.Add(button);panel.Children.Add(row);
             if(part.Name==selected)row.Loaded+=(s,e)=>row.BringIntoView();
         }
+        SketchHistory(panel);
     }
     void Select(string name){
         if(!LeaveFields())return;
-        selected=name;Highlight();Tree();
+        ClearSurface();selected=name;Highlight();Tree();
         if(mode=="Render")ChangeMode("Model");else Panel();
     }
     static Border Divider(){return new Border{Height=1,Background=B("#E3E9F0"),Margin=new Thickness(0,13,0,12)};}
@@ -120,7 +122,8 @@ partial class Studio {
         units.ToolTip="World bounds   X × Y × Z   /   Rest pose";Fields.Children.Add(units);
     }
     void Properties(){
-        Dimensions();
+        Dimensions();SurfacePanel();
+        if(sketch!=null){SketchProperties();return;}
         var parameters=NumberLine.Matches(source).Cast<Match>().ToList();
         var ids=SolidLine.Matches(source).Cast<Match>().Select(m=>m.Groups[1].Value+"_").ToArray();
         var inputs=new Dictionary<string,TextBox>();
@@ -242,6 +245,7 @@ partial class Studio {
         if(Regex.IsMatch(s,@"(?m)^[ \t]*emit\s*\("))throw new ArgumentException("This source lists its outputs explicitly. Edit its emit(...) list in Source before using this tool.");
     }
     async Task AddShape(string kind){
+        if(sketch!=null){Error("Use Add top cut to edit this sketch or New for a separate solids project.");return;}
         if(!LeaveFields())return;
         try{
             CheckOutputs(source);int n=Available();

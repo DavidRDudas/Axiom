@@ -1,10 +1,24 @@
 # Axiom Studio
 
-Windows x64 · v0.2.0 · MIT
+Windows x64 · v0.3.0-dev.1 · MIT
 
-Run the MSI to install **Axiom Studio** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
+Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
-If you installed **Axiom Studio Preview**, the release can coexist with it. Launch **Axiom Studio** for version 0.2.0. You can remove the preview separately.
+The preview uses a separate folder and shortcut from stable **Axiom Studio**. A newer preview can replace an older preview.
+
+## From sketch to STL
+
+Choose **Example library → Mounting plate** to open the [finished example](../examples/plate-sketch.ax). To build it yourself, start with **New → Sketch**.
+
+1. Select **Rectangle**. Drag opposite corners or use the fields to make an 86 × 52 mm plate at U = 0 and V = 0. Set **Height** to 8 and **Min. margin** to 5. Choose **Extrude**.
+2. With **Faces** active, click the top surface. Choose **Sketch cut on face**, set **Center U** to −40, **Center V** to 0, **Diameter** to 10 and **Depth** to 0. The dashed outline shows the proposed 100 mm width. Choose **Apply repair**, then **Apply cut**. Undo reverses both changes together.
+3. Choose **Add top cut** and repeat at U = 40, V = 0. Add a final rectangular cut at the origin with width 38, length 24 and depth 3. The pocket leaves a 5 mm floor.
+4. Click **01 Extrude** in **Feature history** to change the height and rebuild all cuts. Select any cut to edit or remove it. **Save** preserves the ordered features in an editable `.ax` program. A hand-edited program that no longer matches the history opens as ordinary source.
+5. Choose **Export → 3D print**. Set your slicer to millimetres and check the dimensions and orientation. Binary STL stores triangles with Z up. It carries no standard units, material or editable history. Preview the sliced layers before printing.
+
+In the sketch, U follows X and V follows −Z. The extrusion grows along Y. Scroll to zoom, use **Fit** to reframe and choose a grid step for snapping. For a circle, drag from center to rim. For a polygon, click corners in order and drag dots to adjust them. The last segment closes automatically. Use the corner list for precise coordinates.
+
+One sketch supports a base with up to 64 polygon vertices and 32 cuts. Circles use 96 segments. **Faces** measures connected planar regions on rest models. Cuts start on the original top or underside of a sketch extrusion. Set depth to zero for through cuts or enter a positive pocket depth. The minimum margin is shared by all cuts and checked in the top view. Automatic repair expands rectangular or circular stock around its existing center. For polygon edge conflicts or cuts too close to each other, reposition the cuts. Thickness, supports, printer tolerances and strength need separate checks.
 
 ## First project
 
@@ -57,7 +71,7 @@ Studio-generated parts have axis handles. Drag a letter to move a part and hold 
 
 ## Scope
 
-- Use **Source** for expressions, assemblies and programs with an explicit emit list. Native models are .ax files. GLB and OBJ are export formats. Opening a model from the library creates an untitled copy. Opening an existing file and saving updates it. Use Save as to keep the original.
+- Use **Source** for expressions, assemblies and programs with an explicit emit list. Native models are .ax files. GLB, OBJ and STL are export formats. Opening a model from the library creates an untitled copy. Opening an existing file and saving updates it. Use Save as to keep the original.
 - The working view uses the evaluated triangle mesh, flat shading, the dominant material per part, selection tint and a visual ground cue. The separate GPU viewer provides additional modes. Final PNGs use Axiom's CPU renderer with the model's finishes. Save a rendered image before closing its preview.
 - Simulation computes fixed-step world sliders and hinges. Sliders only test named obstacles and limits. A hinge uses the pivot part's bounds center. Velocities use m/s or degrees/s. Press Run after editing settings. The applied plan is saved in an Axiom comment. Re-run to regenerate playback after reopening. Use Motion options to load a JSON plan, play native clips or save the baked motion and report.
 - Models are limited to 1 MiB, 350,000 viewport triangles and 1,500 parts. Diagnostics and contact checks are engineering aids. Verify fit, loads and safety independently before fabrication. This local Windows build is unsigned.

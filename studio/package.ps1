@@ -11,10 +11,11 @@ try {
     }
     $enginePath=(Resolve-Path -LiteralPath $Engine).Path
     $version=(& $enginePath --version)
-    if ($LASTEXITCODE -or $version -notmatch '^(\d+\.\d+\.\d+)$') {
-        throw 'Use a stable engine version for the Axiom Studio release installer.'
+    if ($LASTEXITCODE -or $version -notmatch '^(\d+\.\d+\.\d+)(-dev\.\d+)?$') {
+        throw 'Expected a stable or numbered development engine build.'
     }
     $numeric=$Matches[1]
+    $channel=if ($Matches[2]) {'Preview'} else {'Stable'}
     $name="AxiomStudio-v$version-windows-x64"
     if (Test-Path -LiteralPath $Output) {throw 'Choose a fresh package directory.'}
     $dest=(New-Item -ItemType Directory -Path $Output).FullName
@@ -43,7 +44,7 @@ try {
         [IO.File]::WriteAllLines("$work/$group.wxi",[string[]]$lines,$utf8)
     }
     $extensions=@('-ext',"$wix/WixUIExtension.dll",'-ext',"$wix/WixNetFxExtension.dll")
-    & "$wix/candle.exe" -nologo -arch x64 @extensions "-I$work" "-dSource=$source" "-dVersion=$numeric" "-dLicense=$work/License.rtf" -out "$work/Studio.wixobj" "$PSScriptRoot/installer/Studio.wxs"
+    & "$wix/candle.exe" -nologo -arch x64 @extensions "-I$work" "-dChannel=$channel" "-dSource=$source" "-dVersion=$numeric" "-dLicense=$work/License.rtf" -out "$work/Studio.wixobj" "$PSScriptRoot/installer/Studio.wxs"
     if ($LASTEXITCODE) {throw 'Failed to compile Studio installer.'}
     # ICE91 checks whether a package also supports per-machine installation. This MSI is per-user only.
     & "$wix/light.exe" -nologo @extensions -sice:ICE91 -cultures:en-us -pdbout "$work/Studio.wixpdb" -out "$dest/$name.msi" "$work/Studio.wixobj"

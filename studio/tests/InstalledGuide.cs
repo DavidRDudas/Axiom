@@ -4,6 +4,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
@@ -44,6 +45,34 @@ public sealed class InstalledGuide : MarshalByRefObject {
         if(!button.IsEnabled)throw new Exception("Button disabled");
         button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
     }
+    static Button Named(StackPanel panel,string label){
+        return panel.Children.OfType<Button>().Single(b=>AutomationProperties.GetName(b)==label);
+    }
+    static IEnumerable<DependencyObject> Controls(DependencyObject root){
+        yield return root;
+        foreach(var child in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>())
+            foreach(var item in Controls(child))yield return item;
+    }
+    void SketchDialog(Button launch,string action,bool repair){
+        Exception failure=null;
+        bool done=false;
+        window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
+            var dialog=window.OwnedWindows.Cast<Window>().Single();
+            try{
+                dialog.ShowInTaskbar=false;dialog.Left=-20000;dialog.Top=-20000;
+                var controls=Controls(dialog).ToArray();
+                if(repair){
+                    controls.OfType<TextBox>().Single(t=>AutomationProperties.GetName(t)=="Center U mm").Text="45";
+                    Click(controls.OfType<Button>().Single(b=>AutomationProperties.GetName(b)=="Apply repair"));
+                }
+                Click(controls.OfType<Button>().Single(b=>AutomationProperties.GetName(b)==action));
+                done=true;
+            }catch(Exception e){failure=e;dialog.Close();}
+        }));
+        Click(launch);
+        if(failure!=null)throw failure;
+        if(!done)throw new Exception("Missing sketch dialog");
+    }
     async void Exercise(){
         try{
             await Wait(()=>Application.Current!=null&&Application.Current.MainWindow!=null,"shipping application startup");
@@ -68,6 +97,20 @@ public sealed class InstalledGuide : MarshalByRefObject {
             Click(undo);await StepReady(0);
             if(window.Title.StartsWith("*")||undo.IsEnabled)throw new Exception("Undo did not restore the original document");
             Console.WriteLine("Installed Studio guide verified.");
+            var tools=Find<StackPanel>("Tools");
+            Click(Named(tools,"New"));
+            await Wait(()=>tools.IsEnabled&&window.Title.Contains("Untitled"),"new document");
+            SketchDialog(Named(tools,"Sketch"),"Extrude",false);
+            await Wait(()=>tools.IsEnabled&&undo.IsEnabled,"extrusion");
+            SketchDialog(Named(Find<StackPanel>("Actions"),"Add top cut"),"Apply cut",true);
+            await Wait(()=>tools.IsEnabled&&Controls(Find<StackPanel>("Fields")).OfType<TextBlock>()
+                .Any(t=>t.Text.Contains("106 × 8 × 56 mm")),"automatic stock repair and cut");
+            Click(undo);
+            await Wait(()=>tools.IsEnabled&&Controls(Find<StackPanel>("Fields")).OfType<TextBlock>()
+                .Any(t=>t.Text.Contains("96 × 8 × 56 mm")),"single undo restored stock and removed cut");
+            Click(undo);
+            await Wait(()=>tools.IsEnabled&&!undo.IsEnabled&&!window.Title.StartsWith("*"),"undo extrusion");
+            Console.WriteLine("Installed sketch dialogs verified.");
             window.Close();
         }catch(Exception e){
             Console.Error.WriteLine(e);

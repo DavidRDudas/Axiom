@@ -1,0 +1,149 @@
+using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Shapes;
+
+namespace AxiomStudio {
+partial class Studio {
+    sealed partial class SketchEditor {
+        Point center,start;
+        double pixels=4;
+        bool movingNode,drag;
+        Point Screen(Point p){
+            return new Point(sheet.ActualWidth/2+(p.X-center.X)*pixels,sheet.ActualHeight/2-(p.Y-center.Y)*pixels);
+        }
+        Point Plane(Point p){
+            return new Point(center.X+(p.X-sheet.ActualWidth/2)/pixels,center.Y-(p.Y-sheet.ActualHeight/2)/pixels);
+        }
+        Point Snap(Point v){
+            double q=new[]{1.0,5.0,.1,.001}[snap.SelectedIndex];
+            return new Point(Math.Round(q*Math.Round(v.X/q),3),Math.Round(q*Math.Round(v.Y/q),3));
+        }
+        void SetupSheet(){
+            sheet.Cursor=Cursors.Cross;
+            sheet.Loaded+=(s,e)=>FitSheet();sheet.SizeChanged+=(s,e)=>Draw();
+            sheet.MouseWheel+=(s,e)=>{
+                Point p=e.GetPosition(sheet),before=Plane(p);
+                pixels=Math.Min(10000,Math.Max(.005,pixels*Math.Pow(1.2,e.Delta/120.0)));
+                center+=before-Plane(p);Draw();
+            };
+            sheet.MouseLeftButtonDown+=(s,e)=>{
+                if(Begin(e.GetPosition(sheet)))sheet.CaptureMouse();
+            };
+            sheet.MouseMove+=(s,e)=>{
+                var p=e.GetPosition(sheet);var v=Snap(Plane(p));
+                cursor.Text=Data.F(v.X)+" , "+Data.F(v.Y)+" mm";
+                if(sheet.IsMouseCaptured)Stroke(p);
+            };
+            sheet.MouseLeftButtonUp+=(s,e)=>{
+                if(!sheet.IsMouseCaptured)return;
+                Stroke(e.GetPosition(sheet));sheet.ReleaseMouseCapture();
+            };
+        }
+        bool Begin(Point screen){
+            start=Snap(Plane(screen));drag=false;movingNode=false;
+            if(Current.Polygon){
+                var nodes=Current.Nodes;
+                for(int i=0;i<nodes.Count;i++){
+                    if((Screen(nodes[i])-screen).Length<10){
+                        movingNode=true;node=i;RebuildFields();return true;
+                    }
+                }
+                if(nodes.Count>=SketchPlan.MaxNodes){status.Text="Limit of 64 points reached.";return false;}
+                node=nodes.Count;nodes.Add(start);
+                movingNode=true;RebuildFields();return true;
+            }
+            Stroke(screen);return true;
+        }
+        void Stroke(Point screen){
+            Point v=Snap(Plane(screen));
+            if((v-start).Length*pixels>=2)drag=true;
+            var f=Current;
+            rebuilding=true;
+            if(movingNode){
+                if(drag){inputs["U"].Text=Data.F(v.X);inputs["V"].Text=Data.F(v.Y);}
+            }else{
+                Point c=start;
+                if(drag&&f.Round)inputs["Diameter"].Text=Data.F(Math.Round(2*(v-start).Length,3));
+                if(drag&&!f.Round){
+                    c=start+(v-start)*.5;
+                    inputs["Width"].Text=Data.F(Math.Abs(v.X-start.X));
+                    inputs["Length"].Text=Data.F(Math.Abs(v.Y-start.Y));
+                }
+                inputs["Center U"].Text=Data.F(Math.Round(c.X,3));inputs["Center V"].Text=Data.F(Math.Round(c.Y,3));
+            }
+            rebuilding=false;Refresh();
+        }
+        static bool Drawable(SketchFeature f){
+            return Math.Abs(f.X)<=10000&&Math.Abs(f.Y)<=10000&&f.W>=0&&f.W<=10000&&f.H>=0&&f.H<=10000&&
+                f.Nodes.All(p=>Math.Abs(p.X)<=10000&&Math.Abs(p.Y)<=10000);
+        }
+        void FitSheet(){
+            var bounds=Rect.Empty;
+            foreach(var f in Model.Items.Where(Drawable))foreach(var p in f.Corners())bounds.Union(p);
+            if(bounds.IsEmpty)bounds=new Rect(-48,-28,96,56);
+            center=new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2);
+            pixels=Math.Max(.005,Math.Min(sheet.ActualWidth/Math.Max(10,bounds.Width),sheet.ActualHeight/Math.Max(10,bounds.Height))*.70);
+            Draw();
+        }
+        void LineAt(Point a,Point b,string color){
+            sheet.Children.Add(new Line{X1=a.X,Y1=a.Y,X2=b.X,Y2=b.Y,Stroke=B(color),StrokeThickness=1});
+        }
+        void Mark(FrameworkElement item,double x,double y){
+            item.IsHitTestVisible=false;
+            Canvas.SetLeft(item,x);Canvas.SetTop(item,y);sheet.Children.Add(item);
+        }
+        void Contour(SketchFeature f,bool selected,bool ghost){
+            if(!Drawable(f))return;
+            var pt=Screen(f.Center);
+            var color=ghost?"#FFCE81":selected?"#76FFDF":"#99B8CD";
+            Shape path;
+            if(f.Round){
+                double r=f.W*pixels/2;
+                path=new Ellipse{Width=r*2,Height=r*2};
+                Mark(path,pt.X-r,pt.Y-r);
+            }else{
+                path=new Polygon{Points=new PointCollection(f.Corners().Select(Screen))};
+                Mark(path,0,0);
+            }
+            path.Stroke=B(color);path.StrokeThickness=selected?2:1.5;
+            if(ghost)path.StrokeDashArray=new DoubleCollection{5,4};
+            else path.Fill=B(f==Model.Stock?"#3040CDAC":f.Depth==0?"#14283A":"#985D513F");
+            if(!selected)return;
+            if(f.Polygon){
+                for(int i=0;i<f.Nodes.Count;i++){
+                    var p=Screen(f.Nodes[i]);
+                    Mark(new Ellipse{Width=10,Height=10,Fill=B(i==node?"#FFCA73":"#76FFDF")},p.X-5,p.Y-5);
+                    Mark(T((i+1).ToString(),11,"#D2F5F4"),p.X+8,p.Y+6);
+                }
+            }else{
+                LineAt(new Point(pt.X-6,pt.Y),new Point(pt.X+6,pt.Y),color);
+                LineAt(new Point(pt.X,pt.Y-6),new Point(pt.X,pt.Y+6),color);
+                var caption=T((f.Round?"Ø ":"")+Data.F(f.W)+(f.Round?"":" × "+Data.F(f.H))+" mm",13,"#AAFFED",true);
+                caption.Measure(new Size(double.PositiveInfinity,double.PositiveInfinity));
+                Mark(caption,pt.X-caption.DesiredSize.Width/2,pt.Y-f.HalfV*pixels-25);
+            }
+        }
+        void Draw(){
+            sheet.Children.Clear();
+            double w=sheet.ActualWidth,h=sheet.ActualHeight;
+            if(w<1||h<1)return;
+            double unit=Math.Pow(10,Math.Floor(Math.Log10(60/pixels)));
+            if(unit*pixels<15)unit*=5;else if(unit*pixels<30)unit*=2;
+            double step=unit*pixels;
+            var zero=Screen(new Point());
+            for(double x=zero.X%step;x<w;x+=step)LineAt(new Point(x,0),new Point(x,h),"#233C50");
+            for(double y=zero.Y%step;y<h;y+=step)LineAt(new Point(0,y),new Point(w,y),"#233C50");
+            LineAt(new Point(zero.X,0),new Point(zero.X,h),"#467888");
+            LineAt(new Point(0,zero.Y),new Point(w,zero.Y),"#467888");
+            foreach(var f in Model.Items)Contour(f,f==Current,false);
+            if(repair!=null)Contour(repair,false,true);
+            Mark(T("TOP VIEW    /    U = X     V = −Z",11,"#9BBACD",true),16,14);
+            Mark(T("Grid   "+Data.F(unit)+" mm",12,"#B9D1DE"),16,h-32);
+        }
+    }
+}
+}

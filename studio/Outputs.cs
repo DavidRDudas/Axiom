@@ -44,11 +44,11 @@ partial class Studio {
     void ShowExport(){
         if(draft){Error("Apply your property changes before exporting.");return;}
         if(scene.Parts.Count==0){Message("Create a model before exporting.",true);return;}
-        Menu(exportButton,new[]{"3D model   ·   GLB","Mesh   ·   OBJ","Render   ·   PNG","Model report   ·   JSON"},async k=>{
+        Menu(exportButton,new[]{"3D model   ·   GLB","Mesh   ·   OBJ","Render   ·   PNG","Model report   ·   JSON","3D print   ·   STL (mm, Z up)"},async k=>{
             Stop();
             if(k==2){ChangeMode("Render");return;}
             if(k==3){SaveText(Data.Stringify(scene.Report),title+"-rest.json");return;}
-            var file=Destination(title+(k==0?".glb":".obj"));
+            var file=Destination(title+(k==0?".glb":k==4?".stl":".obj"));
             if(file!=null)await Export(file);
         });
     }

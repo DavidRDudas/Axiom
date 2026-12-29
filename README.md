@@ -10,6 +10,18 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
+## Studio Preview · v0.3.0-dev.1
+
+Draw a profile, extrude it and select a face to place holes or pockets. The [mounting plate](examples/plate-sketch.ax) keeps every cut editable. Try reducing its width to 86 mm. Studio previews a 100 mm plate that preserves the hole positions and leaves 5 mm at the edges. See [From sketch to STL](studio/README.md#from-sketch-to-stl).
+
+[![Studio shows how an 86 mm plate can grow to 100 mm around two fixed holes](docs/gallery/sketch-repair.png)](studio/README.md#from-sketch-to-stl)
+
+Build the preview from this branch. The published v0.2.0 installer below remains the stable version. To export the plate from a preview checkout, use a fresh filename.
+
+```sh
+cargo run --locked --release -- export examples/plate-sketch.ax --out target/plate.stl --json
+```
+
 ## Try it in Studio
 
 **[Axiom v0.2.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.2.0)** · [Portable ZIP](https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/AxiomStudio-v0.2.0-windows-x64.zip) · [Checksums](https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/SHA256SUMS.txt) · [Native tests](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml)

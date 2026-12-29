@@ -23,7 +23,7 @@ use std::{
     process::ExitCode,
 };
 
-const HELP: &str = "axiom spec [geometry|constraints|render|game|world|motion|dynamics|design|retention|breakaway|manufacture|removal|calibrate|preload|fitplan|resonator|rotor|lifecycle|spindle|inverse] | capabilities | retention REQUEST.json | breakaway REQUEST.json | manufacture REQUEST.json | removal REQUEST.json | calibrate REQUEST.json | preload REQUEST.json | fitplan REQUEST.json | resonator REQUEST.json | rotor REQUEST.json | lifecycle REQUEST.json | spindle REQUEST.json | design BRIEF --out NEW_DIRECTORY | eval FILE | inspect FILE | solve FILE | validate FILE | export FILE --out FILE.glb|FILE.obj | motion FILE --motion CLIP --check PLAN | simulate|flight|ik FILE --plan PLAN --out CLIP.json | transmit FILE --motion CLIP --plan LOADS | sweep FILE --motion CLIP --pair A:B | segment VIEWS.json | infer-housing VIEWS.json --out MODEL.ax [--side-views SIDES.json [--details] [--oblique-views ANGLES.json] [--expect-side-count N]] [--check-views EXTRA.json] | infer-plate VIEWS.json --out MODEL.ax [--expect-count N] | infer-recess VIEWS.json --out TOOL.ax [--multiple [--expect-count N]] [--min-confidence Q] | infer CLOUD.json --out MODEL.ax [--max-gap-mm N] | world --out scene.ax | build FILE --target game --out FILE.glb | render FILE --out IMAGE.png | preview FILE [--out IMAGE.png] | serve\nUse --stdin in place of FILE for a model from standard input.\nOptions: --json, --set name=value (repeatable), --contacts, --budget work_units";
+const HELP: &str = "axiom spec [geometry|constraints|render|game|world|motion|dynamics|design|retention|breakaway|manufacture|removal|calibrate|preload|fitplan|resonator|rotor|lifecycle|spindle|inverse] | capabilities | retention REQUEST.json | breakaway REQUEST.json | manufacture REQUEST.json | removal REQUEST.json | calibrate REQUEST.json | preload REQUEST.json | fitplan REQUEST.json | resonator REQUEST.json | rotor REQUEST.json | lifecycle REQUEST.json | spindle REQUEST.json | design BRIEF --out NEW_DIRECTORY | eval FILE | inspect FILE | solve FILE | validate FILE | export FILE --out FILE.glb|FILE.obj|FILE.stl | motion FILE --motion CLIP --check PLAN | simulate|flight|ik FILE --plan PLAN --out CLIP.json | transmit FILE --motion CLIP --plan LOADS | sweep FILE --motion CLIP --pair A:B | segment VIEWS.json | infer-housing VIEWS.json --out MODEL.ax [--side-views SIDES.json [--details] [--oblique-views ANGLES.json] [--expect-side-count N]] [--check-views EXTRA.json] | infer-plate VIEWS.json --out MODEL.ax [--expect-count N] | infer-recess VIEWS.json --out TOOL.ax [--multiple [--expect-count N]] [--min-confidence Q] | infer CLOUD.json --out MODEL.ax [--max-gap-mm N] | world --out scene.ax | build FILE --target game --out FILE.glb | render FILE --out IMAGE.png | preview FILE [--out IMAGE.png] | serve\nUse --stdin in place of FILE for a model from standard input.\nOptions: --json, --set name=value (repeatable), --contacts, --budget work_units";
 const MOTION:&str="axiom motion FILE.ax --motion CLIP.json --check PLAN.json [--budget N] [--json]
 CLIP has name and tracks. Tracks contain name, members, pivot_part, axis, keys and optional parent, kind, limits.
 Hinge keys are [seconds, degrees] and slider keys [seconds, metres]. Parent tracks precede children.
@@ -563,7 +563,7 @@ fn run(
             ));
         }
         ["capabilities"] => {
-            let c = json!({"version":env!("CARGO_PKG_VERSION"),"commands":["spec","eval","inspect","solve","validate","export","build","world","design","retention","breakaway","manufacture","removal","calibrate","preload","fitplan","resonator","rotor","lifecycle","spindle","infer","infer-recess","infer-plate","infer-housing","segment","motion","simulate","flight","ik","transmit","sweep","render","preview","serve"],"formats":["glb","obj","png","pfm"],"design":design::SPEC,"retention":retention::SPEC,"breakaway":breakaway::SPEC,"manufacture":manufacturing::SPEC,"removal":removal::SPEC,"calibrate":calibrate::SPEC,"preload":preload::SPEC,"fitplan":fitplan::SPEC,"resonator":resonator::SPEC,"rotor":rotor::SPEC,"lifecycle":rotor::LIFE_SPEC,"spindle":rotor::SPINDLE,"game":axiom_game::SPEC,"world":axiom_world::SPEC,"motion":MOTION,"dynamics":motion::SPEC,"inverse":infer::SPEC,"renderer":RENDER,"validation":["topology","adaptive_intersections","shell_orientation","pair_proximity"],"spec":SPEC,"constraints":axiom_language::CONSTRAINTS,"options":["--set","--json","--contacts","--budget"]});
+            let c = json!({"version":env!("CARGO_PKG_VERSION"),"commands":["spec","eval","inspect","solve","validate","export","build","world","design","retention","breakaway","manufacture","removal","calibrate","preload","fitplan","resonator","rotor","lifecycle","spindle","infer","infer-recess","infer-plate","infer-housing","segment","motion","simulate","flight","ik","transmit","sweep","render","preview","serve"],"formats":["glb","obj","stl","png","pfm"],"design":design::SPEC,"retention":retention::SPEC,"breakaway":breakaway::SPEC,"manufacture":manufacturing::SPEC,"removal":removal::SPEC,"calibrate":calibrate::SPEC,"preload":preload::SPEC,"fitplan":fitplan::SPEC,"resonator":resonator::SPEC,"rotor":rotor::SPEC,"lifecycle":rotor::LIFE_SPEC,"spindle":rotor::SPINDLE,"game":axiom_game::SPEC,"world":axiom_world::SPEC,"motion":MOTION,"dynamics":motion::SPEC,"inverse":infer::SPEC,"renderer":RENDER,"validation":["topology","adaptive_intersections","shell_orientation","pair_proximity"],"spec":SPEC,"constraints":axiom_language::CONSTRAINTS,"options":["--set","--json","--contacts","--budget"]});
             #[cfg(not(feature = "desktop"))]
             let c = {
                 let mut c = c;
@@ -1025,7 +1025,8 @@ fn run(
                     axiom_export::glb_with_finishes(parts, &evaluation.finishes)
                 }
                 Some("obj") => axiom_export::obj(parts),
-                _ => return Err(error("FORMAT", "use .glb or .obj")),
+                Some("stl") => axiom_export::stl(parts),
+                _ => return Err(error("FORMAT", "use .glb, .obj or .stl")),
             }
             .map_err(|e| error("EXPORT", e))?;
             (encoded.bytes, Some(encoded.max_position_error_m))
@@ -1034,6 +1035,14 @@ fn run(
         result["output"] = json!({"path":path,"bytes":bytes.len()});
         if !structured {
             summary += &format!("Wrote {} ({} bytes)\n", path.display(), bytes.len());
+        }
+        if cmd == "export" && ext == Some("stl") {
+            result["output"]["units"] = json!("mm");
+            result["output"]["axis_up"] = json!("Z");
+            result["output"]["format"] = json!("binary_stl");
+            if !structured {
+                summary += "Binary STL in millimetres, Z up. Set the slicer to mm.\n";
+            }
         }
         if let Some(d) = deviation {
             result["output"]["max_position_error_m"] = json!(d);

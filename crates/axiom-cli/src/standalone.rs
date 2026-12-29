@@ -81,7 +81,7 @@ pub(super) fn evaluate(
                 axiom_export::glb(parts)
             }
             Some("obj") => axiom_export::obj(parts),
-            _ => return Err(error("FORMAT", "use .glb or .obj")),
+            _ => return Err(error("FORMAT", "use .glb, .obj or .stl")),
         }
         .map_err(|e| error("EXPORT", e))?;
         write_new(path, &encoded.bytes)?;
@@ -168,6 +168,13 @@ pub(super) fn request(
         }
         _ => return Ok(None),
     };
+    // STL uses the shared scene export path and reports printer units and axes.
+    if out
+        .and_then(Path::extension)
+        .is_some_and(|ext| ext == "stl")
+    {
+        return Ok(None);
+    }
     if file.starts_with("--") && file != "--stdin" {
         return Ok(None);
     }

@@ -1,5 +1,20 @@
 # Verification history
 
+## v0.3.0-dev.1 · Local Windows preview
+
+The Windows x64 GNU workspace passed formatting, Clippy with warnings denied, 480 debug tests, 480 release tests and the locked release build including examples. A concurrent invocation held the CLI executable open during the first optimized build. Rerunning after it exited completed successfully. Table at 2 m, chair and atelier at −74° had complete contact queries for 10, 120 and 946 pairs. Maximum hard translation residual was 5.56 × 10⁻¹⁷ m or less. Maximum rotation residual was zero. The stdio benchmark completed 14 calls.
+
+The WPF suite passed 623 assertions, including 31 [sketch tests](studio/tests/SketchTests.cs). The [production driver](studio/tests/InstalledGuide.cs) exercised the bearing mount and the new extrusion and cut dialogs offscreen. With a 3 mm margin and 10 mm hole centered 45 mm from the origin, repair expanded the default width from 96 to 106 mm. A single undo restored the original width and removed the cut. In the [second example](docs/gallery/sketch-repair.png), two 10 mm holes centered 80 mm apart and a 5 mm margin required a 100 mm plate. All 80 files matched between administrative extraction of the preview MSI and the ZIP. This check did not change the user's installed applications.
+
+Independent GLB and OBJ readers accepted all 12 Studio pairs and the 5,440-triangle mug. Studio, the packaged CLI and the final CLI emitted byte-identical binary STL for [the plate](examples/plate-sketch.ax). It contains 804 triangles and 40,284 bytes, with a maximum vertex rounding error of 1.81 × 10⁻⁹ m or less. The [Blender reader](studio/tests/verify-plate.py) in Blender 4.5.3 LTS found consistent winding and manifold edges, dimensions of 100 × 52 × 8 mm and a signed volume of 37,608.25991 mm³. Both bores were clear and the pocket floor was 5 mm above the bottom. The volume comparison uses 96 facets per bore. No slicing or physical print was measured.
+
+```sh
+cargo run --locked --release -- export examples/plate-sketch.ax --out target/new-plate.stl --json
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio/tests/verify-plate.py -- target/new-plate.stl
+```
+
+The 320 × 196 CPU Atelier PNG at four samples and seed 27 matched v0.2.0 byte for byte. On an NVIDIA GeForce RTX 3080 Ti with Vulkan the 386 × 254 GPU comparison passed tolerance. Setup ranged from 0.272 to 0.412 s across its passes. The 640 × 480 preview orbit reported 0.286 s of setup and 1.953 s for 120 frames. These are local single-run checks.
+
 ## v0.2.0
 
 The local Windows x64 Studio suite passed 591 assertions, including 41 focused editing checks. The production executable from the MSI extraction also completed the guided project through its WPF controls, both with and without the example files. Independent GLB and OBJ readers accepted 11 export pairs. The mount and bushing retained 1,080 and 1,120 triangles respectively. Their maximum position difference was 1.88 × 10⁻⁹ m.

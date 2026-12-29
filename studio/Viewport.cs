@@ -57,7 +57,7 @@ partial class Studio {
         }
     }
     void Mount(bool reset){
-        Populate(world,scene);
+        ClearSurface();Populate(world,scene);
         hidden.RemoveWhere(k=>scene.Find(k)==null);
         if(Active==null)selected=null;
         Rect3D b=scene.Box;
@@ -72,7 +72,7 @@ partial class Studio {
     void Highlight(){
         DrawHandles();
         foreach(var p in scene.Parts){
-            p.Display.Material=hidden.Contains(p.Name)?null:p.Name==selected?Paint(p.Color,.3,true):p.Paint;
+            p.Display.Material=hidden.Contains(p.Name)?null:p.Name==selected&&sketch==null?Paint(p.Color,.3,true):p.Paint;
         }
     }
     void Home(){ azimuth=32;elevation=26;Fit(); }
@@ -155,15 +155,18 @@ partial class Studio {
         }
     }
     void Pick(Point pt){
+        ClearSurface();
+        int vertex=-1;var at=new Point3D();
         var view=N<Viewport3D>("Viewport");Part hit=null;
         VisualTreeHelper.HitTest(view,null,r=>{
             var ray=r as RayMeshGeometry3DHitTestResult;
             if(ray==null)return HitTestResultBehavior.Continue;
             var p=scene.Parts.FirstOrDefault(x=>x.Display==ray.ModelHit&&!hidden.Contains(x.Name));
             if(p==null)return HitTestResultBehavior.Continue;
-            hit=p;return HitTestResultBehavior.Stop;
+            hit=p;vertex=ray.VertexIndex1;at=ray.PointHit;return HitTestResultBehavior.Stop;
         },new PointHitTestParameters(pt));
-        Select(hit==null?null:hit.Name);
+        if(hit!=null&&pickFaces&&clip==null&&mode=="Model")SelectSurface(hit,vertex,at);
+        else Select(hit==null?null:hit.Name);
     }
     void SetupViewport(){
         var vp=N<Viewport3D>("Viewport");
@@ -197,6 +200,16 @@ partial class Studio {
             azimuth=x==0?32:x==2?90:x==3?-90:x==5?180:0;elevation=x==0?26:x==4?89.9:0;Fit();
         }),"camera");
         Frame(viewButton);views.Children.Add(viewButton);
+        faceToggle=Btn("Faces",()=>{
+            if(clip!=null){Message("Return to the rest pose to pick a face.",true);return;}
+            if(!LeaveFields())return;
+            if(mode!="Model")ChangeMode("Model");
+            ClearSurface();FaceMode(!pickFaces);Panel();
+            Message(pickFaces?"Click a flat face to highlight and measure it.":"Part selection active.");
+        });
+        faceToggle.ToolTip="Switch between part and planar face selection";
+        faceToggle.Margin=new Thickness(6,0,0,0);faceToggle.Padding=new Thickness(9,5,9,5);
+        FaceMode(false);views.Children.Add(faceToggle);
         var gizmos=N<StackPanel>("Gizmos");
         Action<string,string,Action> tool=(i,h,f)=>{
             var b=Btn("",f,i);b.ToolTip=h;Frame(b);b.Margin=new Thickness(0,0,0,6);gizmos.Children.Add(b);

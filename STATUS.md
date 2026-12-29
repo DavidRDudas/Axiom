@@ -1,5 +1,13 @@
 # Release status
 
+## v0.3.0-dev.1 · Local preview
+
+[Studio Preview](studio/README.md#from-sketch-to-stl) can start with a rectangle, circle or closed polygon, extrude it and place circular or rectangular cuts from either end face. Feature history survives reopening an unmodified generated program. The [mounting plate](examples/plate-sketch.ax) demonstrates two through holes and one pocket. A proposed repair expands rectangular or round stock to maintain the requested edge margin. Applying the repair and cut creates one undo step.
+
+The [local checks](BENCHMARKS.md) cover 480 Rust tests in each profile, 623 Studio assertions, both packaged walkthroughs, independent Blender import, GLB and OBJ comparison and MSI extraction. A clean Windows install and uninstall, a new hosted cross-platform run and a physical print remain unverified for this preview. The public release is still v0.2.0.
+
+Side faces can be measured. Sketch cuts currently start on the original top or underside only. A sketch uses one base and up to 32 non-overlapping cuts. The edge check is a projected distance test. Next, compare the STL in two slicers with millimetres selected, check the pocket floor and bores layer by layer, and add side-face placement with a persistent local coordinate frame.
+
 ## v0.2.0 · Guided modeling
 
 The [release](docs/release-v0.2.0.md) includes per-user Windows installation and a portable ZIP. The stable app and Studio Preview have separate shortcuts, registration and folders. The guided project now verifies support contact and part heights as well as mesh closure. Its built-in starting model is independent of the editable example file.
