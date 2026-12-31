@@ -10,7 +10,9 @@ The release includes the parametric modeler, assembly solver, CPU renderer, inte
 
 [Swept rail](examples/swept-rail.ax) and [Curved flange](examples/curved-flange.ax) follow open and closed creases on tessellated surfaces. The [window housing](examples/window-housing.ax) ends three branches on a shelf and one at a side opening.
 
-Next, trim across multiple triangle rows on curved supports and measure deviation between sections against the original surface. Compare the elbow, bracket and mounting block layer by layer in two slicers.
+The [Contour wheel](examples/contour-wheel.ax) carries a changing radius over multiple rows on both flanks. [Section and layer checks](BENCHMARKS.md#contour-wheel) measure the wheel against circular profiles and compare four parts in two slicers.
+
+Before promoting v0.3.0, run the updated native checks on Windows, macOS and Linux. Verify the preview alongside v0.2.0, then test the stable installer upgrading v0.2.0 on a disposable runner. Review reproducible beta reports, especially edits that invalidate earlier features. A measured print of the bracket and wheel would establish a separate physical baseline.
 
 ## v0.2.0
 

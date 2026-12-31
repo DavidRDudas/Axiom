@@ -26,6 +26,8 @@ part = blend_path(stock, 2mm,5mm,2mm, 30mm,18mm,0mm, 29.8555418mm,18mm,-2.940514
 
 The middle station is at half the sum of the segment lengths. Radius varies by cubic smoothstep on each half. Each radius must lie between 0.01 and 10,000 mm. On the [swept rail](../examples/swept-rail.ax) the crease bends out of plane. See [the selection limits](../studio/README.md#preview-limits). A missing segment, ambiguous continuation, folding strip or incompatible seam returns an `OPERATION` diagnostic.
 
+The [Contour wheel](../examples/contour-wheel.ax) uses the same operation to cross several curved strips. If the original trim would fold a strip, the kernel looks for compatible rows on both sides and fits a circle to each pair of section profiles. A plane may replace one curved side. The circle needs room on both profiles at every station. On the wheel a 6 mm middle radius fits and 10 mm runs past the support. Reduce the radius or widen the support if the diagnostic reports a failing section. [Measured continuity](../BENCHMARKS.md#contour-wheel) depends on tessellation.
+
 ## Variable rim blends
 
 `blend_rim(mesh, count, start, mid, end, junction, foot, x0, y0, z0, ...)` rounds an outer cap and its perpendicular walls. Supply the complete outer cap as 3 to 32 XYZ points, counterclockwise as seen from outside. Omit the repeated closing point. The first `count` consecutive edges are active, starting at the first point. Choose at least two. Lengths share the coordinates of the input mesh. The operation derives the cap normal and follows each shared upright to the first break in the wall pair. A rounded foot needs a common planar support parallel to the cap. See [the shelf and side opening example](../examples/window-housing.ax).

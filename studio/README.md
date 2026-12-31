@@ -1,12 +1,10 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-beta.1 · MIT
+Windows x64 · v0.3.0-beta.2 · MIT
 
 This beta installs separately from stable Studio. Remove any earlier 0.3.0 preview before running the MSI, or use the portable ZIP. Work on copies of your projects. To [report a problem](https://github.com/DavidRDudas/Axiom/issues/new), include the version, the steps you took, the expected result and what happened. Share only project data you can make public.
 
 Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
-
-The preview uses a separate folder and shortcut from stable **Axiom Studio**. If a previous 0.3.0 preview is already installed, save your projects outside that folder and uninstall only the older preview before installing the MSI. The portable ZIP needs no installation.
 
 ## From sketch to STL
 
@@ -100,6 +98,14 @@ Open **Example library → Swept rail**. Select **02 Curve fillet** in history. 
 3. Choose **Variable** under **Radius**. **Size** controls Start, **Midpoint radius** applies halfway along the measured path and **End radius** controls the other end. The [curved flange](../examples/curved-flange.ax) closes into a loop. Its two ends share the radius at Seam.
 4. Apply the finish and inspect both sides. If the surface would fold or the path forks, choose a smaller radius or a different crease. An inside root adds material.
 
+## Fillets across curved supports
+
+Open **Example library → Contour wheel → 02 Curve fillet**. The [wheel](../examples/contour-wheel.ax) has two curved sides meeting at a sharp rim. The radius grows from 2 mm at the seam to 6 mm halfway around, crossing several rows of the original mesh on each side.
+
+Change **Midpoint radius** to 4 mm and choose **Apply finish**. Both contacts move toward the rim. Undo restores the original wheel. Try 10 mm to see the limit on this part. The contacts would run past the available supports, so Studio keeps the previous solid.
+
+Use **Follow curve** as usual. When the first strip is too narrow, the engine looks for matching rows of triangles along the entire crease. It fits a circle against the two local profiles and reconnects the surface to the untouched mesh. A runout error identifies the section where the fit failed. Try a smaller radius or extend the support. Inspect the neighboring surfaces and the sliced layers.
+
 ## Shelves and side openings
 
 Open **Example library → Window housing → 02 Blend × 4**. Set **Foot radius** to 6 mm and apply. Look underneath the projecting corner. The short upright ends on the roof of the side opening, 9.5 mm below the top. The other three reach the shelf 21.5 mm below the top. The tunnel through the [housing](../examples/window-housing.ax) stays open. The sharp corner below the side opening is a separate edge.
@@ -116,7 +122,7 @@ A locally redundant rule adds no independent constraint at this solution. A part
 
 Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. A single edge finish supports a straight boundary or a regular circular loop meeting a cylinder or cone. Connected runs use up to 32 sides on one outer cap. Connected rim fillets need perpendicular planar walls. Openings can interrupt a wall if the finish clears them. Each rounded upright must reach a flat face parallel to the cap. Affected planar patches each need one material. The older constant convex tool still uses its original cutting mask.
 
-**Follow curve** works on tessellated surfaces with a sharp crease. The adjacent normals must differ by more than 25°, and turns along the path can be at most 38° per segment. The traced path needs a single continuation with the same inside or outside sense. Open ends require transverse planar faces. The engine uses up to 2,048 crease vertices and 4,096 section intervals, with 24 chords per arc. The blend can reshape the adjacent strips of triangles. Smooth patches with no edge, blends that reach across several rows of curved faces and branching networks on curved surfaces remain unsupported.
+**Follow curve** works on tessellated surfaces with a sharp crease. The adjacent normals must differ by more than 25°, and turns along the path can be at most 38° per segment. The traced path needs a single continuation with the same inside or outside sense. Open ends require transverse planar faces. The engine uses up to 2,048 crease vertices and 4,096 section intervals. The original single strip uses 24 chords per arc. The multi-row construction uses 64, follows up to 32 aligned rows on each side and limits new vertices to 250,000. It requires compatible planar cross sections with consistent triangle diagonals along each strip. A curved side can also meet a plane. The rebuilt flanks may change between the contacts and the retained boundary. Smooth faces without a crease, irregular triangulation across the selected strip, twisted sections and forks along the curve remain unsupported. Adjacent triangles share positions, but their normals can differ.
 
 The editor samples arcs and cubic spans into at most 512 contour points. Its 0.025 mm chord tolerance applies to individual sketch spans. A single variable fillet uses 17 to 257 loft sections. Connected blends use up to 128 intervals per radius span. Both bound interpolation of the radius function to 0.005 mm. Angular tessellation, Boolean operations and file conversion introduce additional error. These settings do not specify a manufacturing tolerance. Inspect internal obstructions, the ends of blends and the sliced part.
 

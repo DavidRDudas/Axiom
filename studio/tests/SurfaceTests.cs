@@ -43,7 +43,35 @@ partial class Studio {
         for(int i=0;i<2000&&busy;i++)await Task.Delay(10);
         Assert(!busy&&sketch!=null&&sketch.Items.Last().Path3!=null&&sketch.Items.Last().MiddleRadius==middle,"curve applied via dialog");
     }
+    async Task BandTests(){
+        string example=Data.Load(Sample("contour-wheel",".ax"));
+        string raw=example.Split('\n').Single(line=>line.StartsWith("blank = revolve("))+"\n";
+        Assert(await LoadModel(raw,"Contour wheel",null),"curved wheel blank");
+        var points=scene.Parts[0].Mesh.Positions;
+        int i=Enumerable.Range(0,points.Count/3).Select(j=>j*3).First(j=>
+            Enumerable.Range(j,3).Count(k=>Math.Abs(points[k].Y-.018)<1e-8&&points[k].X>.0379&&points[k].Z<=0)==2&&
+            Enumerable.Range(j,3).Any(k=>points[k].Y>.01800001));
+        var normal=Vector3D.CrossProduct(points[i+1]-points[i],points[i+2]-points[i]);
+        normal.Normalize();
+        PickAt(((Vector3D)points[i]+(Vector3D)points[i+1]+(Vector3D)points[i+2])*(1000.0/3),normal);
+        chosenEdge=surface.Patch.Edges.Single(e=>Math.Abs(e.A.Y-18)<1e-6&&Math.Abs(e.B.Y-18)<1e-6);
+        await CurveDialog(2,6,2,true);
+        Assert(ClosedPart(Active,"0")&&sketch.Items[1].Path3.Nodes.Count==97,"both curved supports rebuilt");
+        string saved=source;
+        await SaveFixture("wheel");
+        var original=SketchPlan.Read(example);
+        Assert(original!=null&&original.Items[1].Path3.Nodes.Zip(sketch.Items[1].Path3.Nodes,(a,b)=>(a-b).Length).Max()<1e-6,"wheel library follows the same path");
+        azimuth=42;elevation=22;Fit();Message("Contour wheel   ·   2 to 6 mm across two curved flanks");
+        await Shot("wheel");
+        var edit=sketch.Copy();edit.Items[1].MiddleRadius=10;
+        int count=undo.Count;
+        Assert(!await ApplySketch(edit)&&source==saved&&undo.Count==count,"out-of-range contact preserves history");
+        edit=sketch.Copy();edit.Items[1].MiddleRadius=4;
+        Assert(await ApplySketch(edit)&&ClosedPart(Active,"0"),"move the contact across several rows");
+        await History(true);Assert(source==saved,"undo curved support edit");
+    }
     async Task SurfaceTests(){
+        await BandTests();
         string raw="blank = sweep(4, -13mm,-16mm,13mm,-16mm,13mm,16mm,-13mm,16mm,-80mm,20mm,0mm,-66mm,20mm,0mm,-52mm,20mm,0mm,-38mm,22mm,-1mm,-24mm,26mm,-4mm,-10mm,31mm,-8mm,4mm,35mm,-11mm,18mm,37mm,-12mm,32mm,37mm,-10mm,46mm,35mm,-6mm,60mm,33mm,0mm,74mm,33mm,6mm,88mm,34mm,11mm)\n";
         Assert(await LoadModel(raw,"Swept rail",null),"spatial rail source");
         PickAt(new Vector3D(-74,33,10),new Vector3D(0,1,0));

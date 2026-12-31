@@ -31,6 +31,19 @@ fn verify_change(source: &str, edit: (&str, &str), invalid: &[(&str, &str)]) {
 }
 
 #[test]
+fn multi_row_edit_tracks_the_support_and_restores_history() {
+    let src = include_str!("../../../examples/contour-wheel.ax");
+    let model = format!(
+        "param middle=6mm\n{}",
+        src.split_once("# geometry\n")
+            .unwrap()
+            .1
+            .replace("2mm, 6mm, 2mm", "2mm, middle, 2mm")
+    );
+    verify_change(&model, ("middle", "4mm"), &[("middle", "10mm")]);
+}
+
+#[test]
 fn local_foot_depth_stops_at_the_first_opening() {
     let m = evaluate(BRACKET).unwrap().remove(0).mesh;
     assert_eq!(m.inspect().genus, Some(1));

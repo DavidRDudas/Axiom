@@ -10,6 +10,14 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
+## In development · v0.3.0-beta.2
+
+**Round both sides of a curved rim.** In a [build from this branch](CONTRIBUTING.md#windows-desktop), open **Example library → Contour wheel → 02 Curve fillet**. Change **Midpoint radius** from 6 to 4 mm and choose **Apply finish**. The contact moves across several rows of triangles on each side while the seam stays at 2 mm. [Try the wheel](studio/README.md#fillets-across-curved-supports) · [Read its source](examples/contour-wheel.ax)
+
+[![The Contour wheel in Axiom Studio with the editable loop fillet in its feature history.](docs/gallery/contour-wheel.png)](examples/contour-wheel.ax)
+
+On the original wheel, the largest measured change in triangle normals across adjacent sections was 0.970°. The largest sampled surface error between sections was 0.00182 mm. These [measurements](BENCHMARKS.md#contour-wheel) apply to this mesh. Other profiles and coarser inputs can show more faceting.
+
 ## Studio Preview · v0.3.0-beta.1
 
 [Get the Windows beta](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.1) · [Report a problem](https://github.com/DavidRDudas/Axiom/issues/new) · [Known limits](KNOWN_LIMITATIONS.md)
@@ -28,7 +36,7 @@ The beta installs as **Axiom Studio Preview** alongside v0.2.0. If you already h
 - [Flow plate](examples/flow-plate.ax) has editable arcs and splines. Drag a cubic handle or change the arc rise. Add a conflicting dimension to [see which rules disagree](docs/gallery/curve-diagnosis.png).
 - [Angled bracket](examples/angled-bracket.ax) carries a [boss and bore](docs/gallery/sketch-boundary.png) on a sloped wall. Try [stacked pads](examples/mounting-block.ax) or [automatic margin repair](docs/gallery/sketch-repair.png).
 
-[Build this preview](CONTRIBUTING.md). The published installer below remains at v0.2.0. To export the rail from this checkout, choose a fresh filename.
+The stable installer below remains at v0.2.0. To export the rail from this checkout, choose a fresh filename.
 
 ```sh
 cargo run --locked --release -- export examples/swept-rail.ax --out target/swept-rail.stl --json

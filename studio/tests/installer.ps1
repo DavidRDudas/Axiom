@@ -10,7 +10,10 @@ $title=if($preview){'Axiom Studio Preview'}else{'Axiom Studio'}
 $folder=Join-Path $env:LOCALAPPDATA $title
 $shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) "$title.lnk"
 $key=if($preview){'HKCU:\Software\Axiom\StudioPreview'}else{'HKCU:\Software\Axiom\Studio'}
-foreach($item in $folder,$shortcut,$key) {
+$stableFolder=Join-Path $env:LOCALAPPDATA 'Axiom Studio'
+$stableLink=Join-Path ([Environment]::GetFolderPath('Programs')) 'Axiom Studio.lnk'
+$stableKey='HKCU:\Software\Axiom\Studio'
+foreach($item in $folder,$shortcut,$key,$stableFolder,$stableLink,$stableKey) {
     if (Test-Path -LiteralPath $item) {throw "Existing installation path $item"}
 }
 $archive='target/wix314-binaries.zip'
@@ -18,30 +21,43 @@ Invoke-WebRequest 'https://github.com/wixtoolset/wix3/releases/download/wix3141r
 & ./studio/package.ps1 -WixArchive $archive -Output target/StudioCI
 $msi=Get-ChildItem -LiteralPath target/StudioCI -File -Filter '*.msi'
 if ($msi.Count -ne 1) {throw 'Expected a single MSI'}
-function Invoke-StudioInstaller([string]$action){
-    $log=Join-Path $env:RUNNER_TEMP "axiom-$action.log"
-    $argsList=@("/$action",('"'+$msi.FullName+'"'),'/qn','/norestart','/L*v',('"'+$log+'"'))
+function Invoke-StudioInstaller([string]$action,[IO.FileInfo]$package=$msi,[string]$stage='clean'){
+    $log=Join-Path $env:RUNNER_TEMP "axiom-$stage-$action.log"
+    $argsList=@("/$action",('"'+$package.FullName+'"'),'/qn','/norestart','/L*v',('"'+$log+'"'))
     $process=Start-Process -FilePath "$env:WINDIR\System32\msiexec.exe" -ArgumentList $argsList -WindowStyle Hidden -PassThru -Wait
     if ($process.ExitCode) {
         Select-String -Path $log -Pattern 'Return value 3' -Context 5,1 | Select-Object -First 2
         throw "Windows Installer returned $($process.ExitCode)"
     }
 }
-Invoke-StudioInstaller 'i'
-try {
+$zip=[IO.Path]::ChangeExtension($msi.FullName,'zip')
+Expand-Archive -LiteralPath $zip -DestinationPath target/ZipCheck
+$reference=(Get-Item -LiteralPath "target/ZipCheck/$($msi.BaseName)").FullName
+$files=Get-ChildItem -LiteralPath $reference -Recurse -File
+function Test-StudioPayload {
     if (!(Test-Path -LiteralPath $shortcut) -or !(Test-Path -LiteralPath $key)) {throw 'Missing Start menu shortcut or registration'}
-    $zip=[IO.Path]::ChangeExtension($msi.FullName,'zip')
-    Expand-Archive -LiteralPath $zip -DestinationPath target/ZipCheck
-    $reference=(Get-Item -LiteralPath "target/ZipCheck/$($msi.BaseName)").FullName
-    $files=Get-ChildItem -LiteralPath $reference -Recurse -File
+    if ((& "$folder/axiom.exe" --version) -ne $version) {throw 'Wrong installed engine'}
+    if ((Get-ItemPropertyValue -LiteralPath $key -Name Version) -ne ($version -split '-')[0]) {
+        throw 'Incorrect numeric version'
+    }
     if ($files.Count -ne (Get-ChildItem -LiteralPath $folder -Recurse -File).Count) {throw 'Installed file count differs'}
     foreach($file in $files) {
         $path=Join-Path $folder $file.FullName.Substring($reference.Length+1)
         if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $path).Hash) {throw "File mismatch $path"}
     }
+    Write-Output "Verified $($files.Count) installed files against the portable ZIP."
+    $entry=(New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+    if ($entry.TargetPath -ne "$folder\Axiom Studio.exe" -or $entry.WorkingDirectory.TrimEnd('\') -ne $folder) {
+        throw 'Start menu shortcut points outside the installed application.'
+    }
+    Write-Output 'Start menu shortcut target and working directory verified.'
+}
+Invoke-StudioInstaller 'i'
+try {
+    Test-StudioPayload
     & "$folder/axiom.exe" solve "$folder/Examples/mount.ax" --set boltSpacing=80mm --contacts
     if ($LASTEXITCODE) {throw 'Installed engine failed'}
-    foreach ($model in 'swept-rail','curved-flange','window-housing') {
+    foreach ($model in 'swept-rail','curved-flange','window-housing','contour-wheel') {
         $stl="target/installed-$model.stl"
         $report=(& "$folder/axiom.exe" export "$folder/Examples/$model.ax" --out $stl --json | ConvertFrom-Json)
         if ($LASTEXITCODE -or $report.status -ne 'passed_screen' -or
@@ -51,13 +67,7 @@ try {
         }
         Write-Output "Verified installed $model STL with $($report.triangles) triangles."
     }
-    Write-Output "Verified $($files.Count) installed files against the portable ZIP."
-    $entry=(New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
-    if ($entry.TargetPath -ne "$folder\Axiom Studio.exe" -or $entry.WorkingDirectory.TrimEnd('\') -ne $folder) {
-        throw 'Start menu shortcut points outside the installed application.'
-    }
-    Write-Output 'Start menu shortcut target and working directory verified.'
-    & ./studio/tests/installed-guide.ps1 -Studio $entry.TargetPath -Output target/InstalledGuide.exe
+    & ./studio/tests/installed-guide.ps1 -Studio "$folder/Axiom Studio.exe" -Output target/InstalledGuide.exe
 } finally {
     Invoke-StudioInstaller 'x'
 }
@@ -67,3 +77,48 @@ if ((Test-Path -LiteralPath $shortcut) -or (Test-Path -LiteralPath "$folder/Axio
     throw 'Studio uninstall left installed files behind.'
 }
 Write-Output 'Uninstall verified.'
+
+# Repeat with the published MSI present. The preview must leave it intact.
+# The next stable build must upgrade it in place.
+$old='AxiomStudio-v0.2.0-windows-x64.msi'
+Invoke-WebRequest "https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/$old" -OutFile "target/$old"
+$baseline=Get-Item -LiteralPath "target/$old"
+if ((Get-FileHash -LiteralPath $baseline.FullName -Algorithm SHA256).Hash -ne
+    'DED20B1FBECF7E99F662E50EBF8B3F043761C66F18F5E039627DE95D8E5E2EFC') {
+    throw 'Unexpected v0.2.0 MSI'
+}
+function Get-StableSnapshot {
+    if ((Get-ItemPropertyValue -LiteralPath $stableKey -Name Version) -ne '0.2.0' -or
+        (& "$stableFolder/axiom.exe" --version) -ne '0.2.0') {throw 'Stable version changed'}
+    $entry=(New-Object -ComObject WScript.Shell).CreateShortcut($stableLink)
+    if ($entry.TargetPath -ne "$stableFolder\Axiom Studio.exe") {throw 'Stable shortcut changed'}
+    foreach ($file in (Get-ChildItem -LiteralPath $stableFolder -File -Recurse | Sort-Object FullName)) {
+        $file.FullName + ' ' + (Get-FileHash -LiteralPath $file.FullName).Hash
+    }
+}
+Invoke-StudioInstaller 'i' $baseline 'baseline'
+$baselinePresent=$true
+try {
+    $original=Get-StableSnapshot
+    $project='target/project-from-v020.ax'
+    Copy-Item -LiteralPath "$stableFolder/Examples/mount.ax" -Destination $project
+    $projectHash=(Get-FileHash -LiteralPath $project).Hash
+    Invoke-StudioInstaller 'i' $msi 'compatibility'
+    $baselinePresent=$preview
+    try {
+        if ($preview -and (Compare-Object $original (Get-StableSnapshot))) {throw 'Preview changed stable files'}
+        Test-StudioPayload
+        & "$folder/axiom.exe" solve $project --set boltSpacing=80mm --contacts
+        if ($LASTEXITCODE) {throw 'Failed to edit the v0.2.0 example'}
+    } finally {
+        Invoke-StudioInstaller 'x' $msi 'compatibility'
+    }
+    if ($preview -and (Compare-Object $original (Get-StableSnapshot))) {throw 'Preview removal changed stable files'}
+} finally {
+    if ($baselinePresent) {Invoke-StudioInstaller 'x' $baseline 'baseline'}
+}
+foreach($item in $folder,$shortcut,$stableFolder,$stableLink) {
+    if (Test-Path -LiteralPath $item) {throw "Files remained after uninstall at $item"}
+}
+if ((Get-FileHash -LiteralPath $project).Hash -ne $projectHash) {throw 'Saved v0.2.0 project changed'}
+Write-Output "Verified installation with v0.2.0 and preserved project (preview=$preview)."

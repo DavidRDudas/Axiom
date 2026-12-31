@@ -1,5 +1,74 @@
 # Verification history
 
+## v0.3.0-beta.2 candidate · Windows x64
+
+### Contour wheel
+
+The [example](examples/contour-wheel.ax) starts with a 38 mm crest. Two circular flanks of radius 40 mm meet there. Each side has 14 strips spaced by 0.02 radians in the profile. The prescribed fillet radius varies from 2 to 6 to 2 mm. The public beta.1 CLI refused the old single-strip trim on this model. The candidate builds an 86,400-triangle wheel. A 10 mm midpoint runs out of support. Studio kept the prior source and undo history on that failed edit.
+
+[Blender 4.5.3 LTS](studio/tests/verify-patches.py) imported the binary STL with mesh validation disabled. The mesh had positive signed volume, Euler characteristic 2 and manifold vertices. Each edge had two oppositely oriented incident faces. A second reader paired the exact float32 positions directly in the STL, including the closing seam. Changing one copy of a vertex broke that check. The CLI reported a maximum rounding displacement of 0.00000227 mm.
+
+For a station with fillet radius r in mm, set d = 40/√2. The circle center lies at radial distance 38 − d + √((40 − r)² − d²) from the axis. Contact occurs at angles ±asin(d/(40 − r)). The analytic reference uses equal polar angles for the 384 sections. The mesh uses longitudinal cubic interpolation, so the 3D position check includes angular drift. Between sections, cast rays along the section circle radii at half angular and chord steps. On each flank, probe halfway in profile angle from contact to the original outer ring. Report absolute displacements in the probe direction. Angular results use the two incident triangle normals, without smoothing.
+
+| Check on the 96-panel input | Samples | Maximum | RMS |
+|---|---:|---:|---:|
+| Radial and axial position | 24,960 | 0.0000174 mm | 0.0000093 mm |
+| Full 3D position | 24,960 | 0.0001634 mm | 0.0001100 mm |
+| Between sections | 24,576 | 0.0018177 mm | 0.0014701 mm |
+| Flank probes | 768 | 0.0077477 mm | 0.0033554 mm |
+| Normal change across a section | 24,576 | 0.969633° | 0.822548° |
+| Normal change at a contact | 768 | 0.960530° | 0.888572° |
+| Triangle diagonal | 24,576 | 0.068079° | 0.032576° |
+| Between chords within the arc | 24,192 | 1.781751° | 1.627899° |
+| Flank edges with both endpoints within 6.7 mm of the midplane | 54,720 | 1.913716° | 0.438348° |
+
+The initial 192-section, 24-chord prototype had 27,264 triangles. Its maximum normal changes were 1.936049° across sections and 2.46228° at contacts. Between sections the largest sampled error was 0.0094044 mm. Increasing to 384 sections and 64 chords initially left a 6.1294° jump near the unmodified flank. The final construction spreads that correction over the outer half of the rebuilt support and retains up to two extra spans for the transition. The table below varies only the input angular density. Each output has 384 sections.
+
+| Input panels | Triangles | Peak between sections (mm) | Peak flank probe (mm) | Peak across sections | Peak on tested flank edges |
+|---:|---:|---:|---:|---:|---:|
+| 48 | 85,824 | 0.0020183 | 0.0318298 | 0.975524° | 3.830434° |
+| 96 | 86,400 | 0.0018177 | 0.0077477 | 0.969633° | 1.913716° |
+| 192 | 87,552 | 0.0018046 | 0.0015980 | 0.968293° | 1.146052° |
+| 384 | 89,856 | 0.0018042 | 0.0009572 | 0.967933° | 1.146027° |
+
+Shared edges provide positional continuity. Normal changes remain visible to the measurement. These samples establish neither analytic tangency over the entire mesh nor a general distance bound. For reproduction, use a fresh Studio test build as in [Contributing](CONTRIBUTING.md#windows-desktop). The Python-only check needs no Blender or GPU.
+
+```powershell
+python studio/tests/verify-patches.py --stl target/StudioChecks/checks/wheel.stl
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio/tests/verify-patches.py -- target/StudioChecks/checks target/release/axiom.exe target/WheelRefinement
+```
+
+### Offline slicer comparison
+
+[The layer audit](studio/tests/slice-check.mjs) ran portable PrusaSlicer 2.9.8 and OrcaSlicer 2.5.5 on Windows x64. Both used a single classic 0.4 mm wall, 0.2 mm layers, no infill, top, bottom or support. The test reads positive relative extrusions in linear perimeter moves. It intersects the original STL triangles at mid-layer heights. Each direction samples every segment endpoint and midpoint, measures distance to the nearest segment on the other contour and reports the absolute difference from the expected 0.2 mm setback. Span error compares the path extent plus one width against the STL section. All table entries except layer counts are maxima in mm.
+
+| Model | Layers per slicer | Prusa path → STL | Prusa STL → path | Orca path → STL | Orca STL → path | Largest X or Y span error across both |
+|---|---:|---:|---:|---:|---:|---:|
+| Elbow plate | 100 | 0.02352 | 0.02353 | 0.02077 | 0.02097 | 0.01000 |
+| Angled bracket | 100 | 0.08343 | 0.14918 | 0.08335 | 0.14918 | 0.17214 |
+| Mounting block | 195 | 0.08316 | 0.08316 | 0.08316 | 0.08316 | 0.01900 |
+| Contour wheel | 67 | 0.01253 | 0.01291 | 0.01350 | 0.01350 | 0.01767 |
+| Angled bracket with a 0.24 mm first layer | 100 | 0.08355 | 0.14907 | 0.08329 | 0.14919 | 0.17215 |
+
+The audit records raw positions and applies one XY translation from first-layer bounding box centers to all layers. No rotation, scaling or per-layer fitting is applied. Prusa placed the bracket 0.61128 mm off the nominal X center and Orca 0.05528 mm. Before translation the bracket reverse discrepancies peaked at 0.71934 and 0.19573 mm respectively on the standard layers. Translation leaves span measurements unchanged.
+
+An early reference calculation placed the 7.5 mm section just above a tangent edge at the base of the bore. Counting the doubled edge as a slot gave reverse discrepancies of 6.28147 and 6.28192 mm at commanded Z = 7.6 mm. The audit now computes nominal heights in integer micrometres, cancels exact opposite copies of an on-plane edge with both incident faces above it and saves the unfiltered discrepancy. The shifted first layer avoids that coincidence entirely. All 1,124 layer checks passed the fixture limits of 0.10 mm forward, 0.25 mm reverse and 0.20 mm span error. No part was printed. These profiles are for comparison only. Never send this G-code to a printer.
+
+Run from the repository root using fresh output directories and the two console executables.
+
+```powershell
+node studio/tests/slice-check.mjs target/release/axiom.exe "PATH/prusa-slicer-console.exe" "PATH/orca-slicer.exe" target/SliceAudit
+node studio/tests/slice-check.mjs target/release/axiom.exe "PATH/prusa-slicer-console.exe" "PATH/orca-slicer.exe" target/ShiftAudit --shift-bracket
+```
+
+### Regression and packaging checks
+
+- Formatting, Clippy with warnings denied, the locked release build and 497 Rust tests per profile passed. [Studio](studio/tests/SurfaceTests.cs) passed 942 assertions. Blender repeated the earlier 4,910 surface measurements, three clear tunnel rays and 4,188 rim checks.
+- All 26 Studio GLB/OBJ pairs passed the independent reader for 183 objects. Against the dev.6 suite, 32 sources, 20 STLs and 27 OBJs were byte-identical. All 25 earlier GLBs matched after excluding the generator version. The mug had 5,440 triangles with paired edges and matching rounded corners. The stdio benchmark completed 14 calls.
+- The 2 m table, chair and atelier at −74° converged. Translation residuals were at most 5.56 × 10⁻¹⁷ m and rotation residuals were zero. Contact coverage was complete for 10, 120 and 946 pairs respectively. The 320 × 196 atelier render with four samples and seed 27 matched the beta.1 PNG byte for byte. The RTX 3080 Ti using Vulkan passed the 386 × 254 GPU comparisons with 0.338–0.379 s setup per diagnostic. The 640 × 480 orbit took 0.383 s setup and 1.960 s for 120 frames.
+- The public v0.2.0 CLI and this candidate evaluated all 18 original ZIP examples covering 358 parts. Ten JSON reports matched exactly. Eight had numeric differences or changed intersection work counts. Bounds differed by at most 5.56 × 10⁻¹⁷ m, closest point coordinates by 4.45 × 10⁻¹⁶ m and intersection checks by one tested pair or 1,288 work units. Topology and outcomes agreed. The original mount with boltSpacing set to 80 mm had zero translation and rotation residuals and one complete contact query.
+- All 90 staged files matched the portable ZIP and administratively extracted MSI. The shipping app passed the guide and sketch dialogs from extraction. Four packaged examples regenerated the same STLs. The MSI metadata check covered the preview identity, license and shortcut. Actual installation, side-by-side use, upgrading the stable build and removal still need a disposable Windows runner.
+
 ## v0.3.0-dev.6 · Spatial fillets and interrupted walls on Windows x64
 
 [Studio](studio/tests/SurfaceTests.cs) passed 925 full-suite assertions including 50 surface checks. The 15 artifacts from the initial focused run matched the full run, including source, viewport captures and three export formats. Each of the three packaged examples regenerated exactly. Against dev.5, all 29 source files, 17 STLs and 24 OBJs in the earlier full checks folder matched byte for byte. The 22 earlier GLBs matched after normalizing only the generator version in memory.

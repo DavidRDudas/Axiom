@@ -52,6 +52,11 @@ jobs:
             "$engine" export "examples/$model.ax" --out "target/$model.obj"
             target/release/examples/verify "target/$model.glb" "target/$model.obj"
           done
+          for model in contour-wheel swept-rail curved-flange window-housing elbow-plate angled-bracket mounting-block; do
+            "$engine" export "examples/$model.ax" --out "target/$model.stl" --json
+          done
+          if [[ "$RUNNER_OS" == Windows ]]; then python_cmd=python; else python_cmd=python3; fi
+          "$python_cmd" studio/tests/verify-patches.py --stl target/contour-wheel.stl
           "$engine" render examples/atelier.ax --width 320 --height 196 --samples 4 --seed 27 --out target/atelier-check.png
       - name: Install, verify and remove the per-user Studio MSI
         if: runner.os == 'Windows'

@@ -2,6 +2,7 @@
 //! The two surface fans can be non-planar and the crease can wind in 3D.
 use super::*;
 use std::collections::VecDeque;
+mod bands;
 
 const SHARP: f64 = 0.9063077870366499; // cos(25 degrees)
 const CONTINUE: f64 = 0.7880107536067219; // cos(38 degrees)
@@ -442,8 +443,8 @@ impl Sections {
 }
 
 /// Follow a sharp crease in either direction from one ordered seed segment.
-/// Sections are normal to the sampled spine. Adjacent curved faces retain
-/// their outer vertices and are retriangulated within the incident strip.
+/// Preserve the single-strip construction where it fits. When the contact
+/// crosses a row, solve against the connected curved support profiles.
 pub fn blend_path(input: &Mesh, seed: [Point; 2], law: [f64; 3]) -> Result<Mesh> {
     if input.triangles().len() > 250_000 {
         return Err("curve input exceeds 250000 triangles".into());
@@ -461,7 +462,10 @@ pub fn blend_path(input: &Mesh, seed: [Point; 2], law: [f64; 3]) -> Result<Mesh>
         ..Skin::default()
     };
     let sections = Sections::sample(&s, &path, law, &mut out)?;
-    sections.attach(&s, &path, &mut out)?;
+    match sections.attach(&s, &path, &mut out) {
+        Err(e) if e == FOLD => out = bands::build(&s, &path, law)?,
+        other => other?,
+    }
     let solid = out.compact()?;
     let report = solid.inspect();
     if !report.passes_basic_checks || report.components != 1 || report.genus != before.genus {
