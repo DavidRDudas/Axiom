@@ -5,5 +5,5 @@ using System.Reflection;
 [assembly: AssemblyDescription("Programmable 3D modeling and simulation")]
 [assembly: AssemblyCopyright("Copyright © 2026 Axiom contributors")]
 [assembly: AssemblyVersion("0.3.0.0")]
-[assembly: AssemblyFileVersion("0.3.0.3")]
-[assembly: AssemblyInformationalVersion("0.3.0-dev.3")]
+[assembly: AssemblyFileVersion("0.3.0.4")]
+[assembly: AssemblyInformationalVersion("0.3.0-dev.4")]

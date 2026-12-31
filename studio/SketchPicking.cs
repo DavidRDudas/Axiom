@@ -26,6 +26,27 @@ partial class Studio {
         }
         layer.Children.Add(path);
     }
+    void DrawRun(EdgeRun run,bool variable){
+        DrawEdge();
+        if(chosenEdge==null)return;
+        var layer=N<Canvas>("EdgeOverlay");
+        if(run!=null){
+            var path=new Polyline{Stroke=B("#75FFEF"),StrokeThickness=4,StrokeLineJoin=PenLineJoin.Round};
+            for(int i=0;i<=run.Count;i++){
+                var p=run.Cap.World(run.Loop[i%run.Loop.Count]);
+                path.Points.Add(Project((Point3D)(p*.001),Stage.ActualWidth,Stage.ActualHeight));
+            }
+            layer.Children.Add(path);
+        }
+        if(variable){
+            for(int i=0;i<3;i++){
+                Vector3D v=chosenEdge.A+(chosenEdge.B-chosenEdge.A)*(.5*i);
+                var p=Project((Point3D)(v*.001),Stage.ActualWidth,Stage.ActualHeight);
+                var label=T(new[]{" Start "," Mid "," End "}[i],12,"#FFDD85",true);
+                label.Background=B("#122537");Canvas.SetLeft(label,p.X-15);Canvas.SetTop(label,p.Y-19);layer.Children.Add(label);
+            }
+        }
+    }
     void EdgeOptions(){
         var choices=surface.Patch.Edges;
         if(choices.Count==0)return;
@@ -73,6 +94,22 @@ partial class Studio {
         var amount=InputField(panel,"Size",Data.F(f.CornerSize),"mm");
         System.Windows.Automation.AutomationProperties.SetName(style,"Edge finish");
         System.Windows.Automation.AutomationProperties.SetName(amount,"Finish size");
+        var cap=editing?(f.Chain==null?null:f.Chain.Cap):EdgeRun.Ordered(surface.Patch,f.Blend);
+        if(cap!=null&&(f.Blend.Inside||Math.Abs(f.Blend.Turn-Math.PI/2)>1e-6))cap=null;
+        var settings=new StackPanel();panel.Children.Add(settings);
+        var scope=Options(settings,"Apply to",cap==null?new[]{"Single edge"}:
+            new[]{"Single edge"}.Concat(Enumerable.Range(2,cap.Loops[0].Count-1)
+            .Select(i=>i==cap.Loops[0].Count?"Entire rim  ·  "+i+" edges":"Next "+i+" edges")).ToArray(),
+            f.Chain==null?0:f.Chain.Count-1);
+        scope.IsEnabled=cap!=null;
+        var variation=Options(settings,"Radius",new[]{"Constant","Variable"},f.Variable?1:0);
+        var mid=InputField(settings,"Midpoint radius",Data.F(f.Variable?f.MiddleRadius:f.CornerSize),"mm");
+        var end=InputField(settings,"End radius",Data.F(f.Variable?f.EndRadius:f.CornerSize),"mm");
+        var junction=InputField(settings,"Junction radius",Data.F(f.Chain==null?0:f.Chain.Junction),"mm");
+        foreach(var c in new Control[]{scope,variation,mid,end,junction}){
+            string role=c==scope?"Apply to":c==variation?"Radius mode":c==mid?"Midpoint radius":c==end?"End radius":"Junction radius";
+            System.Windows.Automation.AutomationProperties.SetName(c,role);
+        }
         var hint=T("",13,"#087564");hint.Margin=new Thickness(0,10,0,16);panel.Children.Add(hint);
         var row=new DockPanel();panel.Children.Add(row);
         if(editing){
@@ -84,15 +121,31 @@ partial class Studio {
         var apply=Btn("Apply finish",()=>dialog.DialogResult=true,"check");Accent(apply);apply.IsDefault=true;row.Children.Add(apply);
         Action update=()=>{
             try{
+                int count=scope.SelectedIndex+1;
+                bool round=style.SelectedIndex==0;
+                bool variable=variation.SelectedIndex==1&&round&&count==1&&f.Blend.Count==0;
+                variation.IsEnabled=round&&count==1&&f.Blend.Count==0;
+                ((UIElement)mid.Parent).Visibility=((UIElement)end.Parent).Visibility=variable?Visibility.Visible:Visibility.Collapsed;
+                ((UIElement)junction.Parent).Visibility=round&&count>1?Visibility.Visible:Visibility.Collapsed;
                 f.Corner=(EdgeFinish)(style.SelectedIndex+1);f.CornerSize=Data.Parse(amount.Text);
-                f.Blend.Check(f.Corner,f.CornerSize);
+                f.MiddleRadius=variable?Data.Parse(mid.Text):0;f.EndRadius=variable?Data.Parse(end.Text):0;
+                if(variable&&(f.MiddleRadius<=0||f.EndRadius<=0))throw new ArgumentException("Enter positive radii at each station.");
+                f.Chain=count<2?null:new EdgeRun(cap,count,round?Data.Parse(junction.Text):0);
+                if(!editing)DrawRun(f.Chain,variable);
+                f.CheckFinish();
                 hint.Text=(style.SelectedIndex==0?"Radius":"Chamfer")+"   ·   "+Data.F(Math.Round(f.Blend.Run(f.Corner,f.CornerSize),4))+
                     " mm setback on each face.";
+                if(variable)hint.Text="Size is the start radius. "+String.Format("Start ({0:0.###}, {1:0.###}, {2:0.###})  →  End ({3:0.###}, {4:0.###}, {5:0.###}) mm",f.Blend.A.X,f.Blend.A.Y,f.Blend.A.Z,f.Blend.B.X,f.Blend.B.Y,f.Blend.B.Z);
+                if(count>1)hint.Text=round?"Consecutive edges in cyan. Use 0 for a miter. A larger junction radius rounds the shared upright through the full depth.":"Chamfer the highlighted edges together.";
                 hint.Foreground=B("#087564");apply.IsEnabled=true;
             }catch(ArgumentException ex){hint.Text=ex.Message;hint.Foreground=B("#AD3532");apply.IsEnabled=false;}
         };
-        style.SelectionChanged+=(s,e)=>update();amount.TextChanged+=(s,e)=>update();update();
-        if(dialog.ShowDialog()!=true)return;
+        style.SelectionChanged+=(s,e)=>update();amount.TextChanged+=(s,e)=>update();
+        scope.SelectionChanged+=(s,e)=>update();variation.SelectionChanged+=(s,e)=>update();
+        mid.TextChanged+=(s,e)=>update();end.TextChanged+=(s,e)=>update();junction.TextChanged+=(s,e)=>update();update();
+        bool accepted=dialog.ShowDialog()==true;
+        if(!editing)DrawEdge();
+        if(!accepted)return;
         if(m.Items.Count==1&&m.Seed!=null)await Change(m.Seed,null,"Restored source",m.SeedName);
         else await ApplySketch(m);
     }
@@ -106,7 +159,7 @@ partial class Studio {
             var old=sketch!=null&&i<sketch.Items.Count?sketch.Items[i]:null;
             bool carried=old!=null&&old.Plane==f.Plane&&old.Blend==f.Blend;
             bool changed=carried&&prefix!=sketch.PrefixSource(i);
-            if(carried&&!changed&&(f.Blend==null||old.Corner==f.Corner&&old.CornerSize==f.CornerSize))continue;
+            if(carried&&!changed&&(f.Blend==null||old.Corner==f.Corner&&old.CornerSize==f.CornerSize&&old.Chain==f.Chain&&old.MiddleRadius==f.MiddleRadius&&old.EndRadius==f.EndRadius))continue;
             var before=prefix==source?scene:engine.Evaluate(prefix);
             if(before.Parts.Count!=1||!MatchAttachment(before.Parts[0],m,i,changed))
                 throw new InvalidOperationException("Feature "+(i+1)+" lost its selected face or edge. Undo the earlier change or reselect the feature.");
@@ -138,7 +191,7 @@ partial class Studio {
     }
     void LocateParent(SketchPlan m,int index,Plane3 face,ref Vector3D anchor,ref Vector3D normal){
         var old=sketch.Stock;var next=m.Stock;
-        if(old.Polygon&&next.Polygon&&old.Nodes.Count==next.Nodes.Count&&!old.Dressed&&!next.Dressed){
+        if(old.Polygon&&next.Polygon&&old.Nodes.Count==next.Nodes.Count&&!old.Dressed&&!next.Dressed&&!old.Curved&&!next.Curved){
             for(int k=0;k<old.Nodes.Count;k++){
                 Vector3D mid,n;Wall(old,k,out mid,out n);
                 if((mid-face.O).Length<1e-5&&(n-normal).Length<1e-6&&face.Loops.Count==1){
@@ -155,6 +208,15 @@ partial class Studio {
             }
         }
     }
+    static bool MapStockCorner(SketchFeature old,SketchFeature next,Vector3D v,out Vector3D mapped){
+        mapped=v;
+        if(old.Shape!="Rectangle"||next.Shape!="Rectangle"||old.Dressed||next.Dressed)return false;
+        double x=v.X-old.X,z=v.Z+old.Y;
+        if(Math.Abs(Math.Abs(x)-old.W/2)>1e-5||Math.Abs(Math.Abs(z)-old.H/2)>1e-5||
+            Math.Min(Math.Abs(v.Y),Math.Abs(v.Y-old.Depth))>1e-5)return false;
+        mapped=new Vector3D(next.X+Math.Sign(x)*next.W/2,v.Y>old.Depth*.5?next.Depth:0,-next.Y+Math.Sign(z)*next.H/2);
+        return true;
+    }
     bool MatchAttachment(Part part,SketchPlan m,int index,bool changed){
         var f=m.Items[index];var edge=f.Blend;var face=f.Plane;
         if(edge==null){
@@ -170,24 +232,39 @@ partial class Studio {
         Vector3D shift=new Vector3D();
         if(changed&&sketch.Seed==null&&Math.Abs(edge.A.Y-sketch.Stock.Depth)<1e-6&&
             Math.Abs(edge.B.Y-sketch.Stock.Depth)<1e-6)shift.Y=m.Stock.Depth-sketch.Stock.Depth;
-        var target=shift+(edge.Count>0?edge.B:(edge.A+edge.B)*.5);
+        var a=edge.A+shift;var b=edge.B+shift;
+        Vector3D mappedA,mappedB;
+        if(changed&&edge.Count==0&&MapStockCorner(sketch.Stock,m.Stock,edge.A,out mappedA)&&
+            MapStockCorner(sketch.Stock,m.Stock,edge.B,out mappedB)){a=mappedA;b=mappedB;}
+        var target=edge.Count>0?b:(a+b)*.5;
         int vertex=FaceAt(part,edge.N,target);
         if(vertex<0)return false;
         var patch=SurfacePick.Create(part,vertex,part.Mesh.Positions[vertex],false).Patch;
         if(patch==null)return false;
-        var hit=patch.Edges.FirstOrDefault(e=>e.Count==edge.Count&&(e.A-edge.A-shift).Length<1e-5&&
-            (e.M-edge.M).Length<1e-6&&(e.B-edge.B-shift).Length<1e-5);
+        var hit=patch.Edges.FirstOrDefault(e=>e.Count==edge.Count&&(e.A-a).Length<1e-5&&
+            (e.M-edge.M).Length<1e-6&&(e.B-b).Length<1e-5);
         if(hit==null)return false;
         if(changed)f.Blend=hit;
+        if(f.Chain!=null){
+            var ordered=EdgeRun.Ordered(patch,hit);
+            if(ordered==null)return false;
+            var chain=new EdgeRun(ordered,f.Chain.Count,f.Chain.Junction);
+            chain.Check(hit,f.Corner,f.CornerSize);
+            chain.CheckSupport(part,patch,f.CornerSize);
+            f.Chain=chain;return true;
+        }
         if(hit.Count>0)return hit.Inside==edge.Inside;
         // Check the two tangency lines against the original supporting faces.
         var n=hit.N;var q=hit.M;
         double cos=Vector3D.DotProduct(n,q),sign=hit.Inside?-1:1;
-        double run=hit.Run(f.Corner,f.CornerSize)*sign/Math.Sin(hit.Turn);
-        foreach(double t in new[]{.5,.25,.75}){
+        foreach(double t in f.Variable?new[]{.125,.25,.375,.5,.625,.75,.875}:new[]{.5,.25,.75}){
+            double run=hit.Run(f.Corner,f.RadiusAt(t))*sign/Math.Sin(hit.Turn);
             var x=hit.A+(hit.B-hit.A)*t;
-            if(FaceAt(part,n,x+(cos*n-q)*run)>=0&&FaceAt(part,q,x+(cos*q-n)*run)>=0)return true;
+            bool fits=FaceAt(part,n,x+(cos*n-q)*run)>=0&&FaceAt(part,q,x+(cos*q-n)*run)>=0;
+            if(fits&&!f.Variable)return true;
+            if(!fits&&f.Variable)throw new ArgumentException("The varying radius reaches beyond an adjoining face.");
         }
+        if(f.Variable)return true;
         throw new ArgumentException("The setback extends past an adjoining face. Reduce the edge finish.");
     }
 }

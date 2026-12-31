@@ -47,7 +47,7 @@ partial class Studio {
                     if(label=="Edges"&&finishes!=null)scroller.ScrollToEnd();
                     else if(label=="Constraints"&&relations!=null)
                         scroller.ScrollToVerticalOffset(relations.TranslatePoint(new Point(),(UIElement)scroller.Content).Y);
-                    else status.Text=label=="Edges"?"For a round cut, edit its diameter instead.":"Add polygon points to constrain an edge.";
+                    else status.Text=label=="Edges"?Current.Curved?"Use Segment to edit curves, or finish edges on the solid.":"For a round cut, edit its diameter instead.":"Add polygon points to constrain an edge.";
                 });
                 StyleButton(jump,"#233A4C","#B6F6E8","#30495C");
                 jump.Margin=new Thickness(0,0,5,0);bar.Children.Add(jump);
@@ -84,7 +84,7 @@ partial class Studio {
             shape.SelectionChanged+=(s,e)=>{
                 if(rebuilding)return;
                 Current.Shape=(string)shape.SelectedItem;
-                Current.Nodes.Clear();Current.Relations.Clear();Current.Edges=Current.Pins="";
+                Current.Nodes.Clear();Current.Relations.Clear();Current.Curves.Clear();Current.Edges=Current.Pins="";
                 Current.Corner=Current.Rim=EdgeFinish.Sharp;
                 Current.CornerAt=0;Current.CornerSize=Current.RimSize=0;
                 Current.Square=false;Current.Alignment=CenterRule.Free;
@@ -123,9 +123,13 @@ partial class Studio {
             rebuilding=true;fields.Children.Clear();inputs.Clear();relations=finishes=null;
             var f=Current;
             if(f.Polygon){
-                instructions.Text="Click to add corners. Drag a node to move it. The last segment closes automatically.";
+                instructions.Text="Click to add knots. Select a knot to edit the line, arc or spline that follows it.";
                 var row=new DockPanel{Margin=new Thickness(0,12,0,4)};
-                var clear=Btn("Clear",()=>{f.Nodes.Clear();f.Relations.Clear();f.Edges=f.Pins="";f.CornerAt=0;node=0;RebuildFields();});
+                if(f.Curved){
+                    var zoom=Btn("Fit profile",()=>FrameSheet(true));
+                    Frame(zoom);DockPanel.SetDock(zoom,Dock.Right);row.Children.Add(zoom);
+                }
+                var clear=Btn("Clear",()=>{f.Nodes.Clear();f.Relations.Clear();f.Curves.Clear();f.Edges=f.Pins="";f.CornerAt=0;node=0;RebuildFields();});
                 Frame(clear);DockPanel.SetDock(clear,Dock.Right);row.Children.Add(clear);
                 var back=Btn("Remove node",()=>{
                     f.RemoveNode(node);node=Math.Max(0,node-1);RebuildFields();
@@ -137,6 +141,7 @@ partial class Studio {
                         if(!rebuilding&&picker.SelectedIndex>=0){node=picker.SelectedIndex;RebuildFields();}
                     };
                     Field("U",f.Nodes[node].X);Field("V",f.Nodes[node].Y);
+                    CurveControls(f);
                     EdgeControls(f);
                     if(f.Nodes.Count>=3)RelationControls(f);
                 }
@@ -163,6 +168,7 @@ partial class Studio {
                 if(f.Polygon){
                     if(f.Nodes.Count>0){
                         f.Constrain(node,new Point(Read("U"),Read("V")),Edge(f),IsFixed(f));
+                        ReadSpan(f);
                         Sync("U",f.Nodes[node].X);Sync("V",f.Nodes[node].Y);
                     }
                 }else{
@@ -180,7 +186,9 @@ partial class Studio {
             status.Text=problem??(index==0?"Extrudes upward along Y.":f.Plane!=null?(f.Add?"Extrudes along the selected normal.":"Cuts inward from the picked face."):(f.Add?"Extrudes from ":"Cuts from ")+f.Face+
                 (f.Parent==0?" on the base.":" on pad "+(f.Parent+1)+"."));
             if(problem==null&&f.Relations.Count>0)status.Text+="   ·   "+f.Degrees+" degrees of freedom";
-            status.Foreground=B(problem==null?"#087564":"#A34620");
+            var warning=f.Relations.Count>0?f.DependencyNotice():"";
+            if(problem==null&&warning!="")status.Text+="\n"+warning;
+            status.Foreground=B(problem==null&&warning==""?"#087564":"#A34620");
             accept.IsEnabled=problem==null;
             StyleButton(accept,problem==null?"#087F75":"#DCE5EB",problem==null?"White":"#5C7182");
             fix.Visibility=repair==null?Visibility.Collapsed:Visibility.Visible;

@@ -64,7 +64,7 @@ sealed class SketchRelation {
 
 // Eliminate equality components and locks first. Minimize the remaining
 // simultaneous geometric residuals with a damped Gauss-Newton step.
-sealed class SketchSolver {
+sealed partial class SketchSolver {
     readonly Point[] basis;
     readonly IList<SketchRelation> rules;
     readonly int[] map;
@@ -76,7 +76,7 @@ sealed class SketchSolver {
     public SketchSolver(IList<Point> points,string edges,string pins,IList<SketchRelation> relations){
         if(points.Count<1||points.Count>64||relations.Count>96)
             throw new ArgumentException("Use up to 64 points and 96 relations.");
-        rules=relations;basis=points.ToArray();
+        rules=relations;basis=points.ToArray();edgeRules=edges;fixedPoints=pins;
         foreach(var r in rules)r.Check(basis.Length);
         rows=rules.Sum(r=>r.Kind>=RelationKind.Midpoint?2:1);
         map=Enumerable.Repeat(-1,points.Count*2).ToArray();
@@ -120,20 +120,10 @@ sealed class SketchSolver {
         }
         return j;
     }
-    static int Rank(double[,] a){
-        int m=a.GetLength(0),n=a.GetLength(1),rank=0;
-        for(int k=0;k<n&&rank<m;k++){
-            int p=rank;
-            for(int i=rank+1;i<m;i++)if(Math.Abs(a[i,k])>Math.Abs(a[p,k]))p=i;
-            if(Math.Abs(a[p,k])<1e-6)continue;
-            for(int h=k;h<n;h++){double t=a[p,h];a[p,h]=a[rank,h];a[rank,h]=t;}
-            for(int i=rank+1;i<m;i++){
-                double f=a[i,k]/a[rank,k];
-                for(int h=k;h<n;h++)a[i,h]-=f*a[rank,h];
-            }
-            rank++;
-        }
-        return rank;
+    public List<Point> Solve(){
+        var result=SolveCore(true);
+        if(result!=null)return result;
+        throw ExplainFailure();
     }
     static double[] Step(double[,] j,double[] r,double lambda){
         int n=j.GetLength(1);
@@ -165,14 +155,14 @@ sealed class SketchSolver {
         Error=r.Select(Math.Abs).DefaultIfEmpty(0).Max();
         if(!(Error<=Tolerance))throw new ArgumentException("Unsatisfied geometric relation. Edit or remove a constraint.");
     }
-    public List<Point> Solve(){
+    List<Point> SolveCore(bool diagnose){
         var x=(double[])initial.Clone();double damping=.001;
         for(Iterations=0;Iterations<=64;Iterations++){
             var r=Residual(x);
             Error=r.Select(Math.Abs).DefaultIfEmpty(0).Max();
             var j=Jacobian(x,r);
             if(Error<=Tolerance*.25){
-                Freedom=x.Length-Rank(j);
+                if(diagnose)Freedom=x.Length-RowRank(j);
                 var result=Unpack(x.Select(v=>Math.Round(v,9)).ToArray());
                 return result.ToList();
             }
@@ -183,7 +173,7 @@ sealed class SketchSolver {
                 x=trial;damping=Math.Max(damping*.25,1e-10);
             }else damping*=10;
         }
-        throw new ArgumentException("Relations conflict or did not converge. Check dimensions and fixed points.");
+        return null;
     }
 }
 }

@@ -17,6 +17,7 @@ sealed partial class SketchFeature {
     public Point Center {get{return new Point(X,Y);}}
     public SketchFeature Copy(){
         var f=(SketchFeature)MemberwiseClone();f.Nodes=new List<Point>(Nodes);
+        f.Curves=new SortedDictionary<int,CurveSpan>(Curves);
         f.Relations=new List<SketchRelation>(Relations);return f;
     }
     public IEnumerable<Point> Corners(){
@@ -57,7 +58,7 @@ sealed partial class SketchPlan {
     // Rebuild the complete program and require an exact match before enabling
     // graphical rewrites. A hand-edited expression or comment remains intact.
     public static SketchPlan Read(string body){
-        bool advanced=body.StartsWith(Mark3,StringComparison.Ordinal);
+        bool advanced=body.StartsWith(Mark3,StringComparison.Ordinal)||body.StartsWith(Mark4,StringComparison.Ordinal);
         bool extended=advanced||body.StartsWith(Mark2,StringComparison.Ordinal);
         if(!extended&&!body.StartsWith(Mark,StringComparison.Ordinal))return null;
         var lines=body.Replace("\r\n","\n").Split('\n');
@@ -83,7 +84,7 @@ sealed partial class SketchPlan {
     }
     public string Program(){
         bool extended=Advanced||Items.Any(f=>f.Extended)||Items.Skip(1).Any(f=>f.Polygon);
-        var s=new StringBuilder((Advanced?Mark3:extended?Mark2:Mark)+Data.F(Margin)+"\n");
+        var s=new StringBuilder((Version4?Mark4:Advanced?Mark3:extended?Mark2:Mark)+Data.F(Margin)+"\n");
         foreach(var f in Items){
             s.Append("# feature "+f.Shape+" "+String.Join(" ",new[]{f.X,f.Y,f.W,f.H,f.Depth}.Select(Data.F))+
                 " "+f.Face.ToString().ToLowerInvariant());
@@ -102,7 +103,7 @@ sealed partial class SketchPlan {
             string tool=(Seed==null?"tool":"studioTool")+i;
             s.Append(tool+" = "+(f.Picked?PickTool(f):Tool(f))+"\n");
             string next=(Seed!=null?"studioStep":f.Add?"pad":"cut")+i;
-            s.Append(next+" = "+(f.Add?"union":"difference")+"("+previous+", "+tool+")\n");
+            s.Append(next+" = "+(f.Chain!=null?"intersection":f.Add?"union":"difference")+"("+previous+", "+tool+")\n");
             previous=next;
         }
         if(Seed!=null)return s.Append(ResultName+" = "+previous+" | translate(0, 0, 0)\n").ToString();
@@ -166,11 +167,12 @@ sealed partial class SketchPlan {
         SketchFeature larger=null;
         for(int i=0;i<Items.Count;i++){
             var f=Items[i];
+            if(f.Curved&&!f.Polygon)return "Only polygon knots support curve segments.";
             if(i==0&&Seed!=null)continue;
             if(f.Picked&&(f.Face!=SketchFace.Top||f.Parent!=0))return "Invalid selected plane.";
             if(f.Blend!=null){
                 if(f.Shape!="Blend"||f.Add!=f.Blend.Inside||f.Relations.Count!=0||f.Nodes.Count!=0)return "Invalid edge operation.";
-                f.Blend.Check(f.Corner,f.CornerSize);continue;
+                f.CheckFinish();continue;
             }
             if(i>0&&(f.Parent<0||f.Parent>=i||f.Parent!=0&&(Items[f.Parent].Picked||!Items[f.Parent].Add||Items[f.Parent].Face!=f.Face)))
                 return "Choose an earlier extrusion with the same face direction.";
@@ -195,16 +197,9 @@ sealed partial class SketchPlan {
                 !cut&&f.Lip>=Math.Min(f.W/2,f.HalfV)-.001))
                 return "Reduce the rim to fit the available depth and profile.";
             if(f.Polygon){
-                if(f.Nodes.Count<3||f.Nodes.Count>MaxNodes)return "Draw 3 to 64 corners to close the outline.";
-                int count=f.Nodes.Count;
-                for(int j=0;j<count;j++){
-                    var a=f.Nodes[j];var b=f.Nodes[(j+1)%count];var c=f.Nodes[(j+2)%count];
-                    if((a-b).Length<.01||Math.Abs(Side(a,b,c))<1e-8)return "Remove repeated or collinear corners.";
-                    for(int k=j+2;k<count;k++){
-                        if(j==0&&k==count-1)continue;
-                        if(Crosses(a,b,f.Nodes[k],f.Nodes[(k+1)%count]))return "The outline crosses itself. Move or remove a corner.";
-                    }
-                }
+                if(f.Nodes.Count<(f.Curved?2:3)||f.Nodes.Count>MaxNodes)return "Draw 3 to 64 corners or close two knots with a curve.";
+                var contourIssue=f.ValidateContour();
+                if(contourIssue!=null)return contourIssue;
             }else if(f.Nodes.Count!=0||f.W<.01||(!f.Round&&f.H<.01))return "Enter positive dimensions of at least 0.01 mm.";
             if(f.Dressed){
                 f.Outline();

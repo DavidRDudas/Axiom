@@ -10,18 +10,20 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
-## Studio Preview · v0.3.0-dev.3
+## Studio Preview · v0.3.0-dev.4
 
-Open **Example library → Angled bracket**. In **01 Extrude → Constraints**, change the signed angle from 70° to 60°. Click **Set**, then **Extrude**. The raised boss and its blind bore turn with the wall. [Open the model](examples/angled-bracket.ax) · [See the sketch controls](docs/gallery/sketch-solver.png)
+Open **Example library → Flow plate**. Choose **02 Through → Fit profile**, select point 1 and drag a gold handle to reshape the opening. Select point 2 to change the arc. Apply the cut, then open **05 Fillet × 4** to adjust the four edges together. [Open the model](examples/flow-plate.ax) · [Sketch arcs and splines](studio/README.md#arcs-and-splines)
 
-[![Studio highlights the top face in orange and the selected edge in cyan. The boss sits on a sloping side wall.](docs/gallery/sketch-boundary.png)](studio/README.md#angled-faces-and-edge-selection)
+[![Axiom Studio showing a plate with a curved window, two chamfered holes and a rounded rim. The four rim edges share one feature in history.](docs/gallery/flow-plate.png)](studio/README.md#connected-and-variable-fillets)
 
-Select a face to sketch on its plane. Select a boundary to fillet or chamfer it. The [Studio guide](studio/README.md#angled-faces-and-edge-selection) covers edge selection and [geometric relations](studio/README.md#geometric-sketch-relations). The [mounting block](examples/mounting-block.ax) demonstrates stacked pads and the [plate](examples/plate-sketch.ax) demonstrates [automatic margin repair](docs/gallery/sketch-repair.png).
+- **Find a conflict.** Try adding a 41 mm distance between points 1 and 2 of the window. Studio [names both conflicting rules](docs/gallery/curve-diagnosis.png) and keeps the 32 mm dimension. [Read the diagnosis](studio/README.md#diagnose-a-sketch).
+- **Vary a radius.** Open [Variable fillet](examples/variable-fillet.ax). Change the start, midpoint or end radius on a single straight edge. [See the supported edge finishes](studio/README.md#connected-and-variable-fillets).
+- **Sketch on a slope.** Change the 70° angle in [Angled bracket](examples/angled-bracket.ax) to 60°. The [boss and bore](docs/gallery/sketch-boundary.png) follow the wall. Try [stacked pads](examples/mounting-block.ax) or [automatic margin repair](docs/gallery/sketch-repair.png).
 
-Build the preview from this branch. The published v0.2.0 installer below remains the stable version. To export the bracket from a preview checkout, use a fresh filename.
+[Build the preview from this branch](CONTRIBUTING.md). The published installer below remains at v0.2.0. To export the flow plate from this checkout, choose a fresh filename.
 
 ```sh
-cargo run --locked --release -- export examples/angled-bracket.ax --out target/bracket.stl --json
+cargo run --locked --release -- export examples/flow-plate.ax --out target/flow-plate.stl --json
 ```
 
 ## Try it in Studio

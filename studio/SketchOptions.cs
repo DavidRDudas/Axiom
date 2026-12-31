@@ -41,7 +41,9 @@ partial class Studio {
                 var f=Current;
                 f.Face=faces[k];f.Parent=parents[k];
                 var center=Model.Support(f).Bounds().Center;
-                var move=center-f.Bounds().Center;
+                Vector move;
+                try{move=center-f.Bounds().Center;}
+                catch(ArgumentException){RebuildFields();return;}
                 if(f.Polygon){
                     if(f.Pins.IndexOf('L')<0)for(int j=0;j<f.Nodes.Count;j++){
                         var v=f.Nodes[j]+move;
@@ -109,7 +111,9 @@ partial class Studio {
             };
             kind.SelectionChanged+=(s,e)=>update();other.SelectionChanged+=(s,e)=>update();update();
             apply.Margin=new Thickness(0,6,0,2);Frame(apply);fields.Children.Add(apply);
+            int ruleId=0;
             foreach(var rule in f.Relations){
+                ruleId++;
                 var strip=new DockPanel{Margin=new Thickness(0,4,0,0)};
                 var remove=Btn("×",()=>{
                     try{
@@ -120,7 +124,8 @@ partial class Studio {
                 });
                 remove.ToolTip="Remove relation";StyleButton(remove,"#FFF0EE","#A34620");
                 DockPanel.SetDock(remove,Dock.Right);strip.Children.Add(remove);
-                var label=T(rule.Describe(),12,"#086C62",true);
+                bool redundant=f.Dependent.Contains(ruleId)||f.PartlyDependent.Contains(ruleId);
+                var label=T("R"+ruleId+"  "+rule.Describe(),12,redundant?"#A34620":"#086C62",true);
                 label.ToolTip=rule.Describe();
                 if(rule.Dimensions){
                     var grid=new StackPanel();grid.Children.Add(label);
@@ -151,6 +156,7 @@ partial class Studio {
                     inputs["Length"].IsEnabled=!f.Square;
                 }
             }
+            if(f.Curved)return;
             bool rim=!f.Polygon;
             fields.Children.Add(Divider());finishes=Caption("EDGE FINISH   /   mm");fields.Children.Add(finishes);
             var kinds=Enum.GetNames(typeof(EdgeFinish));

@@ -46,7 +46,13 @@ partial class Studio {
         }
         bool Begin(Point screen){
             start=Snap(Plane(screen));drag=false;movingNode=false;
+            movingHandle=-1;
             if(Current.Polygon){
+                int handle=0;
+                foreach(var pos in HandlesFor(Current)){
+                    if((Screen(pos)-screen).Length<9){movingHandle=handle;return true;}
+                    handle++;
+                }
                 var nodes=Current.Nodes;
                 for(int i=0;i<nodes.Count;i++){
                     if((Screen(nodes[i])-screen).Length<10){
@@ -55,6 +61,7 @@ partial class Studio {
                 }
                 if(Current.Relations.Count>0){status.Text="Remove geometric relations before inserting points.";return false;}
                 if(nodes.Count>=SketchPlan.MaxNodes){status.Text="Limit of 64 points reached.";return false;}
+                if(Current.Segment(nodes.Count-1)!=null){status.Text="Change the closing span to Line before adding a point.";return false;}
                 node=nodes.Count;Current.AppendNode(start);
                 movingNode=true;RebuildFields();return true;
             }
@@ -65,7 +72,8 @@ partial class Studio {
             if((v-start).Length*pixels>=2)drag=true;
             var f=Current;
             rebuilding=true;
-            if(movingNode){
+            if(movingHandle>=0){if(drag)MoveHandle(v);}
+            else if(movingNode){
                 if(drag){inputs["U"].Text=Data.F(v.X);inputs["V"].Text=Data.F(v.Y);}
             }else{
                 Point c=start;
@@ -96,10 +104,16 @@ partial class Studio {
             }
             if(index>0)yield return f;
         }
-        void FitSheet(){
+        void FitSheet(){FrameSheet(false);}
+        void FrameSheet(bool profileOnly){
             var bounds=Rect.Empty;
-            foreach(var f in VisibleProfiles().Concat(index==0?new[]{Current}:new SketchFeature[0]).Where(Drawable))
-                foreach(var p in f.Corners())bounds.Union(p);
+            var visible=VisibleProfiles().Concat(index==0?new[]{Current}:new SketchFeature[0]);
+            foreach(var f in visible.Where(f=>Drawable(f)&&(!profileOnly||f==Current)))
+            {
+                try{foreach(var p in f.Curved?f.CurvePoints():f.Corners())bounds.Union(p);}
+                catch(ArgumentException){foreach(var p in f.Corners())bounds.Union(p);}
+                if(f==Current)foreach(var h in HandlesFor(f))bounds.Union(h);
+            }
             if(bounds.IsEmpty)bounds=new Rect(-48,-28,96,56);
             center=new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2);
             pixels=Math.Max(.005,Math.Min(sheet.ActualWidth/Math.Max(10,bounds.Width),sheet.ActualHeight/Math.Max(10,bounds.Height))*.70);
@@ -134,6 +148,7 @@ partial class Studio {
             }
             if(!selected)return;
             if(f.Polygon){
+                DrawHandlesFor(f);
                 foreach(var r in f.Relations){
                     if(r.EndA>=0)LineAt(Screen(f.Nodes[r.A]),Screen(f.Nodes[r.EndA]),"#7D92AF");
                     if(r.EndB>=0)LineAt(Screen(f.Nodes[r.B]),Screen(f.Nodes[r.EndB]),"#7D92AF");
@@ -150,7 +165,8 @@ partial class Studio {
                 for(int i=0;i<f.Nodes.Count;i++){
                     var p=Screen(f.Nodes[i]);
                     Mark(new Ellipse{Width=10,Height=10,Fill=B(i==node?"#FFCA73":"#76FFDF")},p.X-5,p.Y-5);
-                    Mark(T((i+1)+(f.Pins.Length>i&&f.Pins[i]=='L'?" fixed":""),11,"#D2F5F4"),p.X+8,p.Y+6);
+                    bool locked=f.Pins.Length>i&&f.Pins[i]=='L';
+                    Mark(T((i+1)+(locked?" fixed":""),11,"#D2F5F4"),p.X+8,p.Y+(f.Curved?-20:6));
                     if(f.Edges.Length>i&&f.Edges[i]!='-'){
                         var q=Screen(f.Nodes[(i+1)%f.Nodes.Count]);
                         Mark(T(f.Edges[i].ToString(),12,"#FFCE81",true),(p.X+q.X)/2+6,(p.Y+q.Y)/2-19);

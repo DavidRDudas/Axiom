@@ -31,6 +31,11 @@ sealed partial class SketchFeature {
             }
             return circle;
         }
+        if(Curved){
+            var path=CurvePoints();
+            if(Plane3.Area(path)<0)path.Reverse();
+            return path;
+        }
         Point[] pts=Corners().ToArray();
         int n=pts.Length;
         if(inset!=0){

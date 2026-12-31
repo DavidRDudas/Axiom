@@ -11,12 +11,14 @@ sealed partial class SketchFeature {
     public string SideName {get{return Plane!=null?"Face":Face.ToString();}}
 }
 sealed partial class SketchPlan {
+    const string Mark4="# Studio sketch v4 ";
+    public bool Version4 {get{return Items.Any(f=>f.Curved||f.Variable||f.Chain!=null);}}
     const string Mark3="# Studio sketch v3 ";
     public string Seed,SeedName;
     public int SeedGenus;
     public string ResultName {get{return Seed==null?"part":"studioResult";}}
     public int Holes {get{return SeedGenus+Items.Skip(1).Count(f=>f.Blend==null&&!f.Add&&f.Depth==0);}}
-    public bool Advanced {get{return Seed!=null||Items.Any(f=>f.Picked||f.Relations.Count!=0);}}
+    public bool Advanced {get{return Version4||Seed!=null||Items.Any(f=>f.Picked||f.Relations.Count!=0);}}
     public static SketchPlan FromSource(string text,Part p){
         int genus;
         if(p==null||!int.TryParse(p.Stats.Text("genus"),out genus)||text.Contains("studioResult")||text.Contains("studioTool")||text.Contains("studioStep"))
@@ -30,8 +32,11 @@ sealed partial class SketchPlan {
         for(int i=0;i<Items.Count;i++){
             var f=Items[i];
             foreach(var r in f.Relations)s.Append("# relation "+i+" "+r.Kind+" "+r.A+" "+r.B+" "+Plane3.F(r.Value)+" "+r.EndA+" "+r.EndB+"\n");
+            foreach(var e in f.Curves)s.Append("# span "+i+" "+e.Key+" "+e.Value.Save()+"\n");
             if(f.Plane!=null)s.Append("# plane "+i+" "+f.Plane.Save()+"\n");
             if(f.Blend!=null)s.Append("# blend "+i+" "+f.Blend.Save()+"\n");
+            if(f.Variable)s.Append("# radii "+i+" "+Plane3.F(f.MiddleRadius)+" "+Plane3.F(f.EndRadius)+"\n");
+            if(f.Chain!=null)s.Append("# chain "+i+" "+f.Chain.Save()+"\n");
         }
         s.Append("# geometry\n");
         if(Seed!=null)s.Append(Seed+"\n");
@@ -49,7 +54,14 @@ sealed partial class SketchPlan {
             var a=lines[k++].Split(' ');int index;
             if(a.Length<4||a[0]!="#"||!int.TryParse(a[2],out index)||index<0||index>=Items.Count)return false;
             var f=Items[index];
-            if(a[1]=="relation"){
+            if(a[1]=="radii"&&a.Length==5&&f.Blend!=null){
+                f.MiddleRadius=Data.Parse(a[3]);f.EndRadius=Data.Parse(a[4]);
+            }else if(a[1]=="chain"&&f.Blend!=null)f.Chain=EdgeRun.Load(a);
+            else if(a[1]=="span"){
+                int knot;
+                if(!int.TryParse(a[3],out knot)||knot<0||knot>=f.Nodes.Count||f.Curves.ContainsKey(knot))return false;
+                f.Curves.Add(knot,CurveSpan.Read(a));
+            }else if(a[1]=="relation"){
                 RelationKind kind;int x,y,u,v;
                 if(a.Length!=9||f.Relations.Count>=96||!Enum.TryParse(a[3],out kind)||
                     !int.TryParse(a[4],out x)||!int.TryParse(a[5],out y)||!int.TryParse(a[7],out u)||!int.TryParse(a[8],out v))return false;
@@ -73,7 +85,7 @@ sealed partial class SketchPlan {
         return index==1&&Seed!=null?Seed:Prefix(index).Program();
     }
     public string PickTool(SketchFeature f){
-        if(f.Blend!=null)return f.Blend.Tool(f.Corner,f.CornerSize);
+        if(f.Blend!=null)return f.FinishTool();
         double lo=f.Add?-Math.Min(.05,Margin/4):f.Depth==0?-f.Plane.Span-1:-f.Depth;
         return f.Plane.Place(f.Solid((f.Add?f.Depth:1)-lo,lo,!f.Add));
     }

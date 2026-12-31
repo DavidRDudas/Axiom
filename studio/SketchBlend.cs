@@ -75,9 +75,19 @@ sealed class Blend3 {
         if(Plane3.Area(p)<0)p.Reverse();
         return String.Join(", ",p.Select(v=>SketchFeature.Length(v.X)+", "+SketchFeature.Length(v.Y)));
     }
-    public string Tool(EdgeFinish style,double size){
+    public static int Intervals(Func<double,double> radius){
+        // On either half smoothstep has |r''| <= 6 |delta|, bounding
+        // interpolation error by 6 |delta| / (8 n²) on n intervals.
+        double delta=Math.Max(Math.Abs(radius(.5)-radius(0)),Math.Abs(radius(1)-radius(.5)));
+        int n=8;
+        while(n<128&&.75*delta/(n*n)>.005)n*=2;
+        if(.75*delta/(n*n)>.005)throw new ArgumentException("The radius swing exceeds the 257 section limit. Reduce the change in radius.");
+        return 2*n;
+    }
+    public string Tool(EdgeFinish style,double size,Func<double,double> radius=null){
         Check(style,size);
-        int steps=style==EdgeFinish.Chamfer?1:(int)Math.Ceiling(24*Turn/Math.PI);
+        int steps=style==EdgeFinish.Chamfer?1:(int)Math.Ceiling((radius==null?24:48)*Turn/Math.PI);
+        if(radius!=null&&steps%2!=0)steps++;
         var plane=new Plane3{O=A,N=Count>0?N:(B-A)/Length};
         double half=Turn*.5,trim=Run(style,size);
         double s=Math.Sin(half),c=Math.Cos(half);
@@ -112,7 +122,23 @@ sealed class Blend3 {
         foreach(var v in arc)outline.Add(plane.Local(A+bisector*v.X+lateral*v.Y));
         double over=Inside?0:Math.Min(.01,.01*Length);
         double start=Inside?0:over+trim*StartSlope;
-        double end=Inside?0:over+trim*EndSlope;
+        double end=Inside?0:over+Run(style,radius==null?size:radius(1))*EndSlope;
+        if(radius!=null){
+            var rows=new List<string>();
+            // The entire transverse section scales homothetically. Extend
+            // the end intervals along their slopes to preserve both radii
+            // at the actual endpoints, including on slanted stock ends.
+            int intervals=Intervals(radius);
+            for(int i=0;i<=intervals;i++){
+                double t=(double)i/intervals,y=t*Length,r=radius(t);
+                if(i==0){y-=start;r+=start*intervals*(r-radius(1.0/intervals))/Length;}
+                if(i==intervals){y+=end;r+=end*intervals*(r-radius(1-1.0/intervals))/Length;}
+                if(!(r>0))throw new ArgumentException("The radius change is too steep at an angled end.");
+                var ring=outline.Select(p=>new Point(p.X*r/size,p.Y*r/size)).ToList();
+                rows.Add(SketchFeature.Length(y)+", "+XY(ring));
+            }
+            return plane.Place("loft("+outline.Count+", "+String.Join(",\n    ",rows)+")");
+        }
         plane.O-=plane.N*start;
         return plane.Place("extrude("+SketchFeature.Length(Length+start+end)+", "+XY(outline)+")");
     }

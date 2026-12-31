@@ -1,5 +1,46 @@
 # Verification history
 
+## v0.3.0-dev.4 · Curve and blend checks on Windows x64
+
+The full Studio suite passed 820 assertions including all 52 [curve checks](studio/tests/CurveTests.cs). The focused run and full suite produced identical programs and STL bytes for Flow plate, the mitered pair and Variable fillet. The compound-rotation rim STL matched too. Editing the stock height and width preserved the connected run. Tests exercised a closed seam, chamfers, undo and redo, a rejected junction, a rejected radius budget, malformed history, handles, a major arc, matching cubic derivatives and a self-crossing profile.
+
+The editor identified conflicting 32 and 41 mm dimensions as R1 and R3. Tests also distinguished reversed references, a redundant distance, fixed-point and alignment conflicts and an inconsistent diagonal. Removing the diagonal in a trial solved the remaining equations. The original sketch was unchanged. This tests these particular conflicts and the local solve.
+
+### Independent measurements
+
+[Blender 4.5.3 LTS](studio/tests/verify-curves.py) imported binary STLs as millimetres with mesh repair disabled. All three meshes passed vertex and edge manifold checks, contiguous winding, Euler characteristic, positive volume and facet count. The 164 surface probes included both sides of the curved opening, the bore entrances, 60 points around the rounded junctions and a miter. The five previous [picked-edge fixtures](studio/tests/verify-angled.py) also passed all 22 directional probes.
+
+| Fixture | Triangles | Volume in mm³ | Geometry checked |
+|---|---:|---:|---|
+| [Flow plate](examples/flow-plate.ax) | 3,092 | 73,691.60129 | 112 × 58 × 14 mm, two cubic spans, two arcs, two bores, R6 rim and four R11 uprights |
+| Mitered pair | 84 | 90,034.60553 | R5 on two sides and an untouched opposite corner |
+| [Variable fillet](examples/variable-fillet.ax) | 3,564 | 90,470.70139 | 2 → 6 → 3 mm along a 112 mm edge |
+
+A separate 257-position run measured the variable radius on both revisions with the same 45° bisector ray. The end probes moved 0.001% of the length inward. Dividing the distance from the original sharp corner by √2 − 1 recovers the radius of a tangent quarter circle. The test compares that estimate with the requested piecewise cubic law.
+
+| Resolution | Triangles | Volume in mm³ | Max error over 257 positions | Max error at section positions |
+|---|---:|---:|---:|---:|
+| Initial 17 sections, 12 quarter-arc steps | 540 | 90,467.87962 | 0.041020 mm | 0.00003384 mm |
+| Selected 65 sections, 24 quarter-arc steps | 3,564 | 90,470.70139 | 0.002835 mm | 0.00001234 mm |
+
+These are sampled errors for this part in this direction. The 0.005 mm interval criterion bounds linear interpolation of the scalar radius. It does not bound angular tessellation, all surface distances or manufacturing variation. The initial run remains separate from the final acceptance check.
+
+Independent readers confirmed directed edge pairing and rounded corners on all 18 Studio GLB and OBJ pairs and the 5,440-triangle mug. The packaged CLI reproduced both example STLs byte for byte. The staged application, portable ZIP and Windows Installer administrative extraction matched across all 84 files. Both package hashes matched their manifest. The [application driver](studio/tests/InstalledGuide.cs) exercised the shipping guide, cut repair, side pad and undo from that extraction. Installation, upgrade, slicing and printing remain untested.
+
+To repeat the selected measurements, build the full release CLI, then use a fresh test folder.
+
+```powershell
+./studio/build.ps1 -Test -Output target/CurveCheck
+& './target/CurveCheck/Axiom Studio.exe' --curves
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio/tests/verify-curves.py -- target/CurveCheck/checks
+```
+
+### Workspace checks
+
+Formatting, Clippy with warnings denied, all 480 tests in each of debug and release and the locked release binaries and examples passed with Windows GNU. Cargo used a temporary second drive with incremental compilation and debug-profile symbols disabled. Table at 2 m, chair and atelier at −74° covered 10, 120 and 946 contact pairs respectively. The largest hard translation residual was below 5.56 × 10⁻¹⁷ m and the rotation residual was zero. Stdio completed 14 calls. The seed 27 atelier PNG at 320 × 196 and four samples matched dev.3 byte for byte.
+
+GPU comparison passed at 386 × 254 on a GeForce RTX 3080 Ti using Vulkan. Diagnostic pass setup took 0.275–0.392 s. The 640 × 480 orbit took 0.380 s for setup and 1.953 s for 120 frames. These local checks do not establish performance on other systems.
+
 ## v0.3.0-dev.3 · Picked geometry on Windows x64
 
 The full WPF run passed 763 assertions including the new [angled bracket](examples/angled-bracket.ax). After final toolbar and circular edge selection changes, the focused runs passed 68 [advanced checks](studio/tests/AdvancedTests.cs), 72 earlier feature checks, 32 sketch checks and 41 editing checks. These groups overlap the full suite. The final edge dialog rejected a negative size and applied a 1.5 mm chamfer. The constraint editor changed an 80 mm distance to 82 mm. An extra parallel rule left the measured degrees of freedom at zero. A conflicting dimension preserved the coordinates and the prior rule list.

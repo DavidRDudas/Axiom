@@ -6,7 +6,9 @@ The release includes the parametric modeler, assembly solver, CPU renderer, inte
 
 ## v0.3.0 preview
 
-[Studio](studio/README.md#angled-faces-and-edge-selection) now supports planar sketches in any orientation, dependent pads and cuts, selected edge treatments, numerical sketch constraints and binary STL export in millimetres. Next, solve intersecting fillet corners on connected edge chains. Compare the resulting mesh with independent cross sections, then check the bracket and mounting block layer by layer in two slicers.
+[Studio](studio/README.md#arcs-and-splines) supports planar sketches in any orientation, arcs and cubic splines, dependent pads and cuts, constraint diagnosis and binary STL export in millimetres. The [flow plate](examples/flow-plate.ax) blends a complete convex rim. The [variable fillet](examples/variable-fillet.ax) changes radius along one edge.
+
+Next, carry a varying radius through a shared corner. Check the transition from both adjoining edges and reject overlapping setbacks before generating the solid. Then compare the plate, bracket and mounting block layer by layer in two slicers.
 
 ## v0.2.0
 

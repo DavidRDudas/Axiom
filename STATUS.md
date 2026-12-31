@@ -1,5 +1,13 @@
 # Release status
 
+## v0.3.0-dev.4 · Local preview
+
+[Flow plate](examples/flow-plate.ax) combines an editable window of circular arcs and cubic Bézier spans, two chamfered bores and a four-edge fillet. Studio also supports connected miters, full-depth rounded junctions and a [single straight fillet with three radius stations](examples/variable-fillet.ax). The [sketch editor](studio/README.md#diagnose-a-sketch) flags redundant rules, names direct contradictions and tries bounded single-rule omissions after a failed solve. It preserves the existing model when an edit fails.
+
+[Windows verification](BENCHMARKS.md) passed 820 Studio assertions and 480 Rust tests in each profile. The maximum radius discrepancy was 0.00284 mm across 257 positions on the example. The unsigned MSI and ZIP matched across 84 files. The extracted app passed its guide and sketch checks. Installation, upgrades, other platforms, slicing and physical prints remain unverified for this build. The public release remains v0.2.0.
+
+The [limits](KNOWN_LIMITATIONS.md) include sampled curves, chord-based relations and a local diagnosis that can leave conflicts unresolved. Connected runs require convex supporting caps and perpendicular walls. Next, vary the radius across two adjacent edges, check both transverse sections at their junction and reject a transition that would reach a neighboring hole.
+
 ## v0.3.0-dev.3 · Local preview
 
 [Studio Preview](studio/README.md#angled-faces-and-edge-selection) sketches on planar faces in any orientation, including the walls of a polygon, the end of an oblique pad and a rotated single-solid program. The [angled bracket](examples/angled-bracket.ax) combines driving dimensions and a signed angle with an attached boss, blind bore and selected-edge fillet. Changing the wall from 70° to 60° reoriented the pad and bore. Raising the base from 20 to 26 mm moved the boss center from 10 to 13 mm and carried the finished edge with the top. A 5 mm base and an excessive radius were rejected without changing history.

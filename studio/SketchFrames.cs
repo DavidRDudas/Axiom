@@ -18,7 +18,7 @@ sealed partial class SketchFeature {
     public SketchFeature Bounds(){
         if(!Polygon)return this;
         var rect=Rect.Empty;
-        foreach(var p in Nodes)rect.Union(p);
+        foreach(var p in Curved?CurvePoints():Nodes)rect.Union(p);
         if(rect.IsEmpty)return new SketchFeature{Shape="Rectangle"};
         return new SketchFeature{Shape="Rectangle",X=rect.X+rect.Width/2,Y=rect.Y+rect.Height/2,W=rect.Width,H=rect.Height};
     }

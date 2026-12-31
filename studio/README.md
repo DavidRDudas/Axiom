@@ -1,6 +1,6 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-dev.3 · MIT
+Windows x64 · v0.3.0-dev.4 · MIT
 
 Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
@@ -56,9 +56,38 @@ Draw a polygon and select a numbered point. Under **Constraints**, pick a relati
 
 Click **Set** beside a driving value to solve again. Use **×** to remove a relation. Remove the advanced relations before changing the point count. A closed profile still needs distinct corners and may not cross itself. The degrees of freedom estimate describes small motions near the current solution. A zero count can occur at a singular configuration. A failed numerical solve can mean conflicting inputs or poor starting geometry.
 
+## Arcs and splines
+
+Open **Example library → Flow plate**. In **02 Through → Fit profile**, select knot 1. Drag either square gold handle to reshape its cubic span. Pick knot 2 to change the right arc. Set **Arc rise** to −9 mm to extend its midpoint 2 mm to the right. Choose **Apply cut**. The [plate](../examples/flow-plate.ax) also has two chamfered holes and a connected outer fillet.
+
+To draw a new contour choose **Sketch → Polygon** and click the knots in order. Select a knot and set **Segment** to **Line**, **Arc** or **Cubic spline**. The segment ends at the next knot, including the closing segment back to the first point. A two-knot contour can close with a curve.
+
+- **Arc rise** is the signed distance from the chord midpoint to the arc midpoint. Positive values bend left when looking from the start to the end along the chord. A rise larger than half the chord draws a major arc.
+- A cubic uses two handles. **Start ΔU** and **Start ΔV** are measured from the first knot. **End ΔU** and **End ΔV** are measured from the next. **Match previous tangent** reflects the preceding cubic handle across the shared knot. This is a one-time edit.
+- Alignment, distance and angle rules act on the knots and their connecting chords. The handles stay editable separately. Use **Sharp** profile corners for mixed spans. You can finish the edges of the resulting solid.
+- To insert another knot at the end, first make the closing segment a line. Removing a knot also removes the two spans meeting there. Use **Fit profile** to zoom to the contour or **Fit** to include the support.
+
+## Connected and variable fillets
+
+In **Flow plate**, select **05 Fillet × 4** to edit the 6 mm top radius and 11 mm upright radius. For a new part, try a rectangular extrusion 100 × 60 × 16 mm. Enable **Faces**, pick the top near the desired starting edge and click **Fillet or chamfer edge**.
+
+1. Choose a run under **Apply to**. The count includes the starting edge. The cyan lines show the selected run. **Entire rim** closes the last junction too.
+2. Set **Size** to 5 mm. A **Junction radius** of zero makes the two trimmed surfaces meet at a miter. Enter 9 mm to round the vertical corners through the entire depth. Use a junction radius at least 1% larger than the edge radius. Connected chamfers use miters.
+3. Choose **Apply finish**. The entire run becomes one history entry. A single undo restores every edge.
+
+For changing radii, open **Example library → Variable fillet** and select **02 Variable fillet**. The [example](../examples/variable-fillet.ax) uses 2, 6 and 3 mm. On a new straight edge choose **Single edge → Fillet → Variable**. **Size** sets the start radius. Set **Midpoint radius** and **End radius** independently. The endpoint coordinates identify the direction. The radius eases between stations and stays positive.
+
+## Diagnose a sketch
+
+In **Flow plate → 02 Through**, select knot 1 and choose **Constraints**. Add a **Distance** to point 2 with target 41 mm. Studio identifies the conflicting 32 mm rule and preserves the applied sketch. To change an existing dimension, change its value beside its R number and choose **Set**.
+
+A locally redundant rule adds no independent constraint at this solution. A partly redundant rule adds fewer independent equations than it supplies. Both may remain applied. Use **×** to remove a rule. For an unsuccessful numerical solve Studio retries the system with individual rules omitted. A suggested omission means the remaining equations solved from those starting points. Studio leaves the decision to remove a rule to you. An unresolved result can also mean poor starting geometry.
+
 ## Preview limits
 
-Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. Edge operations treat one straight boundary or a recognized regular circular loop at a time. Circular loops can meet a cylinder or cone. The tools use tessellated sweeps and Booleans. Arbitrary spline blends, variable radii and simultaneous corner networks remain unsupported. Check the ends of blends on nearby or sloped surfaces. Clearance on a selected face covers its footprint and openings. Internal obstructions still need inspection.
+Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. A single edge finish supports a straight boundary or a regular circular loop meeting a cylinder or cone. Connected runs require a convex outer cap bounding the part, at most 32 sides and perpendicular walls along the selected run. Arbitrary branching networks, blends across free-form surfaces and changing radii around a closed rim remain unsupported.
+
+The editor samples arcs and cubic spans into at most 512 contour points. Its 0.025 mm chord tolerance applies to individual sketch spans. Variable fillets use 17 to 257 loft sections with a 0.005 mm interpolation bound on the radius function. Angular tessellation, Boolean operations and file conversion introduce additional error. These settings do not specify a manufacturing tolerance. Inspect internal obstructions, the ends of blends and the sliced part.
 
 Stable polygon walls and pad ends can follow edits. Rebuilds can reject a changed attachment when its reference no longer matches. Keep a copy before rewriting generated source outside Studio.
 

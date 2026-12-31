@@ -27,13 +27,14 @@ static class SketchConstraints {
         var pts=nodes.ToArray();
         for(int axis=0;axis<2;axis++){
             foreach(var group in Groups(pts.Length,edges,axis)){
-                double? fixedValue=null;
+                double? fixedValue=null;int first=-1;
                 foreach(int j in group){
                     if(pins[j]!='L')continue;
                     double value=axis==0?nodes[j].X:nodes[j].Y;
                     if(fixedValue.HasValue&&fixedValue.Value!=value)
-                        throw new ArgumentException("This edge joins two incompatible fixed points. Release a point first.");
-                    fixedValue=value;
+                        throw new ConstraintIssue("fixed_alignment","Fixed points P"+(first+1)+" and P"+(j+1)+
+                            " disagree on "+(axis==0?"U":"V")+". Release one point or the alignment.",new int[0]);
+                    fixedValue=value;first=j;
                 }
                 var driver=group.Contains(changed)?desired:nodes[group[0]];
                 double target=fixedValue??(axis==0?driver.X:driver.Y);
@@ -54,7 +55,7 @@ sealed partial class SketchFeature {
         var solver=new SketchSolver(Nodes,Edges,Pins,next);
         var solved=solver.Solve();
         new SketchSolver(solved,Edges,Pins,next).Verify();
-        Relations=next;Nodes=solved;Degrees=solver.Freedom;
+        Relations=next;Nodes=solved;RecordRank(solver);
     }
     public CenterRule Alignment;
     public bool Square;
@@ -70,19 +71,24 @@ sealed partial class SketchFeature {
         var solved=SketchConstraints.Solve(Nodes,new string(edges),new string(pins),index,desired);
         if(Relations.Count!=0){
             var solver=new SketchSolver(solved,new string(edges),new string(pins),Relations);
-            solved=solver.Solve();Degrees=solver.Freedom;
+            solved=solver.Solve();RecordRank(solver);
         }
         Nodes=solved;
         Edges=edges.All(c=>c=='-')?"":new string(edges);
         Pins=pins.All(c=>c=='-')?"":new string(pins);
     }
     public void AppendNode(Point p){
+        if(Curves.ContainsKey(Nodes.Count-1))throw new ArgumentException("Set the closing span to Line before appending another point.");
         // Inserting before the closing edge changes its endpoints.
         if(Edges.Length!=0)Edges=Edges.Substring(0,Nodes.Count-1)+"--";
         if(Pins.Length!=0)Pins+="-";
         Nodes.Add(p);
     }
     public void RemoveNode(int i){
+        var keep=new SortedDictionary<int,CurveSpan>();
+        foreach(var pair in Curves)if(pair.Key!=i&&pair.Key!=(i+Nodes.Count-1)%Nodes.Count)
+            keep.Add(pair.Key>i?pair.Key-1:pair.Key,pair.Value);
+        Curves=keep;
         if(Edges.Length>0){
             var e=Edges.Remove(i,1).ToCharArray();
             if(e.Length>0)e[(i+e.Length-1)%e.Length]='-';
