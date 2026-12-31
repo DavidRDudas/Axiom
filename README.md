@@ -10,7 +10,11 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
-## Studio Preview · v0.3.0-dev.6
+## Studio Preview · v0.3.0-beta.1
+
+[Get the Windows beta](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.1) · [Report a problem](https://github.com/DavidRDudas/Axiom/issues/new) · [Known limits](KNOWN_LIMITATIONS.md)
+
+The beta installs as **Axiom Studio Preview** alongside v0.2.0. If you already have a 0.3.0 preview installed, uninstall that preview first or try the portable ZIP. Test with a copy of your project.
 
 **Change a fillet along a 3D curve.** Open **Example library → Swept rail → 02 Curve fillet**. Change **Midpoint radius** from 7 to 4 mm and apply. The ends stay at 2 and 3 mm as the rail climbs and bends. [Try the controls](studio/README.md#following-a-curve) · [Read the program](examples/swept-rail.ax) · [Try a closed flange](examples/curved-flange.ax)
 

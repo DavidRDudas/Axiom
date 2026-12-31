@@ -119,7 +119,7 @@ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "axiom-agent"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-export",
  "axiom-geometry",
@@ -132,7 +132,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-cli"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-agent",
  "axiom-export",
@@ -151,7 +151,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-constraints"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "glam",
  "serde",
@@ -159,7 +159,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-csg"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-geometry",
  "boolmesh",
@@ -170,7 +170,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-export"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-geometry",
  "gltf",
@@ -182,7 +182,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-field"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-geometry",
  "glam",
@@ -191,7 +191,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-game"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-geometry",
  "axiom-motion",
@@ -203,7 +203,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-geometry"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "glam",
  "proptest",
@@ -213,7 +213,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-gpu"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-geometry",
  "axiom-language",
@@ -230,7 +230,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-inverse"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "glam",
  "serde",
@@ -239,7 +239,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-language"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-csg",
  "axiom-field",
@@ -250,7 +250,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-motion"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-constraints",
  "axiom-geometry",
@@ -261,7 +261,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-render"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-geometry",
  "png",
@@ -270,7 +270,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-scene"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "axiom-constraints",
  "axiom-geometry",
@@ -279,7 +279,7 @@ dependencies = [
 
 [[package]]
 name = "axiom-world"
-version = "0.3.0-dev.6"
+version = "0.3.0-beta.1"
 dependencies = [
  "serde",
  "serde_json",

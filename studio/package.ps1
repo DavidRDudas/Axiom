@@ -11,8 +11,8 @@ try {
     }
     $enginePath=(Resolve-Path -LiteralPath $Engine).Path
     $version=(& $enginePath --version)
-    if ($LASTEXITCODE -or $version -notmatch '^(\d+\.\d+\.\d+)(-dev\.\d+)?$') {
-        throw 'Expected a stable or numbered development engine build.'
+    if ($LASTEXITCODE -or $version -notmatch '^(\d+\.\d+\.\d+)(-(?:dev|beta)\.\d+)?$') {
+        throw 'Expected a stable, numbered development or numbered beta engine build.'
     }
     $numeric=$Matches[1]
     $channel=if ($Matches[2]) {'Preview'} else {'Stable'}

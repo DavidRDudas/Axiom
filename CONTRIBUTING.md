@@ -40,7 +40,7 @@ Use a fresh output directory. Distribute only the MSI, ZIP and SHA256SUMS.txt. T
 The [guide driver](studio/tests/InstalledGuide.cs) runs the shipping WPF entry point with the application directory as its base. It operates the actual property, cut, inspection and history controls. The test binary is separate from Studio. To test an extracted release directly, use a fresh output name.
 
 ```powershell
-./studio/tests/installed-guide.ps1 -Studio 'target/StudioRelease/AxiomStudio-v0.3.0-dev.6-windows-x64/Axiom Studio.exe' -Output target/GuideTest.exe
+./studio/tests/installed-guide.ps1 -Studio 'target/StudioRelease/AxiomStudio-v0.3.0-beta.1-windows-x64/Axiom Studio.exe' -Output target/GuideTest.exe
 ```
 
 ## README animation

@@ -1,5 +1,11 @@
 # Release status
 
+## v0.3.0-beta.1 · Public testing
+
+The [beta](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.1) brings editable sketches, pads and cuts on planar faces, connected variable fillets, repair suggestions and millimetre STL export to Studio Preview. The stable release remains v0.2.0. Use the [beta guide](studio/README.md) and test with copies of your projects. Preview installers have a separate identity from stable Studio. The version parser accepts numbered betas and keeps their MSI product version at 0.3.0. Remove an earlier 0.3.0 preview before installing this one.
+
+The [verification history](BENCHMARKS.md) records the local geometry measurements on dev.6. For beta checks see [Native tests](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml?query=branch%3Av0.3-dev) and the release notes. [Limits](KNOWN_LIMITATIONS.md) include the finite width of curved support strips, planar branch terminations and unverified print accuracy. Next, check sliced sections against the original dimensions and investigate issues reported with reproducible models.
+
 ## v0.3.0-dev.6 · Local preview
 
 [Follow curve](studio/README.md#following-a-curve) traces an open or closed sharp crease on a tessellated solid. The [swept rail](examples/swept-rail.ax) uses a 2 → 7 → 3 mm radius along a spatial path. The [flange](examples/curved-flange.ax) closes at 2 mm. The [window housing](examples/window-housing.ax) has a through tunnel, three branches that reach a shelf and one shorter branch that stops at a window roof. A failed edit preserves the previous solid and history.

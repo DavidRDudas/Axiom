@@ -3,7 +3,9 @@ $ErrorActionPreference='Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:AXIOM_RUNNER_CLASS -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows') {
     throw 'Run this installation test on a disposable hosted Windows runner.'
 }
-$preview=(& ./target/release/axiom.exe --version) -match '-dev\.'
+$version=(& ./target/release/axiom.exe --version)
+if ($LASTEXITCODE) {throw 'Cannot determine engine version'}
+$preview=$version -match '-(?:dev|beta)\.\d+$'
 $title=if($preview){'Axiom Studio Preview'}else{'Axiom Studio'}
 $folder=Join-Path $env:LOCALAPPDATA $title
 $shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) "$title.lnk"
@@ -39,6 +41,16 @@ try {
     }
     & "$folder/axiom.exe" solve "$folder/Examples/mount.ax" --set boltSpacing=80mm --contacts
     if ($LASTEXITCODE) {throw 'Installed engine failed'}
+    foreach ($model in 'swept-rail','curved-flange','window-housing') {
+        $stl="target/installed-$model.stl"
+        $report=(& "$folder/axiom.exe" export "$folder/Examples/$model.ax" --out $stl --json | ConvertFrom-Json)
+        if ($LASTEXITCODE -or $report.status -ne 'passed_screen' -or
+            $report.output.format -ne 'binary_stl' -or $report.output.units -ne 'mm' -or
+            $report.triangles -le 0 -or (Get-Item -LiteralPath $stl).Length -ne (84+50*$report.triangles)) {
+            throw "Installed STL export failed for $model"
+        }
+        Write-Output "Verified installed $model STL with $($report.triangles) triangles."
+    }
     Write-Output "Verified $($files.Count) installed files against the portable ZIP."
     $entry=(New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
     if ($entry.TargetPath -ne "$folder\Axiom Studio.exe" -or $entry.WorkingDirectory.TrimEnd('\') -ne $folder) {

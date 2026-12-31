@@ -1,6 +1,8 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-dev.6 · MIT
+Windows x64 · v0.3.0-beta.1 · MIT
+
+This beta installs separately from stable Studio. Remove any earlier 0.3.0 preview before running the MSI, or use the portable ZIP. Work on copies of your projects. To [report a problem](https://github.com/DavidRDudas/Axiom/issues/new), include the version, the steps you took, the expected result and what happened. Share only project data you can make public.
 
 Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
