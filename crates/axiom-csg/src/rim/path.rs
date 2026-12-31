@@ -219,18 +219,23 @@ impl Spine {
 
     // Intersect each incident fan with the section plane. At an open end
     // that plane coincides with the actual end face, including sloped ends.
-    fn directions(&self, s: &Surface<'_>, i: usize) -> Result<[Point; 2]> {
+    fn tangent(&self, s: &Surface<'_>, i: usize) -> Result<Point> {
         let a = self.nodes[i];
         let n = self.nodes.len();
-        let p = s.pt(a);
-        let tangent = if !self.closed && i == 0 {
+        Ok(if !self.closed && i == 0 {
             -s.normals[self.planes[2].ok_or(ENDS)?]
         } else if !self.closed && i + 1 == n {
             s.normals[self.planes[3].ok_or(ENDS)?]
         } else {
             (s.axis(self.nodes[(i + n - 1) % n], a) + s.axis(a, self.nodes[(i + 1) % n]))
                 .normalize()
-        };
+        })
+    }
+
+    fn directions(&self, s: &Surface<'_>, i: usize) -> Result<[Point; 2]> {
+        let a = self.nodes[i];
+        let p = s.pt(a);
+        let tangent = self.tangent(s, i)?;
         let mut rays = [None; 2];
         for &face in &s.incident[a as usize] {
             let k = self.side[face].ok_or(BAD)?;

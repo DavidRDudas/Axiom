@@ -1,8 +1,8 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-beta.2 · MIT
+Windows x64 · v0.3.0-rc.1 · MIT
 
-This beta installs separately from stable Studio. Remove any earlier 0.3.0 preview before running the MSI, or use the portable ZIP. Work on copies of your projects. To [report a problem](https://github.com/DavidRDudas/Axiom/issues/new), include the version, the steps you took, the expected result and what happened. Share only project data you can make public.
+This release candidate installs separately from stable Studio. Remove any earlier 0.3.0 preview before running the MSI, or use the portable ZIP. Work on copies of your projects. To [report a problem](https://github.com/DavidRDudas/Axiom/issues/new), include the version, the steps you took, the expected result and what happened. Share only project data you can make public.
 
 Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
@@ -106,6 +106,16 @@ Change **Midpoint radius** to 4 mm and choose **Apply finish**. Both contacts mo
 
 Use **Follow curve** as usual. When the first strip is too narrow, the engine looks for matching rows of triangles along the entire crease. It fits a circle against the two local profiles and reconnects the surface to the untouched mesh. A runout error identifies the section where the fit failed. Try a smaller radius or extend the support. Inspect the neighboring surfaces and the sliced layers.
 
+## Spiral fin
+
+Open **Example library → Spiral fin → 02 Curve fillet**. The [fin](../examples/spiral-fin.ax) twists 65° over 96 mm. The two curved sides have unevenly spaced triangles. Follow the highlighted edge from its 2 mm start through the 6 mm midpoint to its 3 mm end.
+
+1. Change **Midpoint radius** to **4** and choose **Apply finish**. Orbit the part to see how the narrow crest changes while both end radii stay fixed.
+2. Reopen the finish and try **10**. The fillet needs more room than the flanks provide. The 4 mm edit stays in place. Undo restores 6 mm and redo returns to 4 mm.
+3. Save a copy of the project to keep the editable feature. Export **3D print** to inspect a millimetre STL in your slicer.
+
+For irregular triangle patterns, **Follow curve** traces sections through the faces on each side. Each section must reach a single outer boundary in order. The rebuilt flanks can move inside those boundaries. Inspect the whole edited region.
+
 ## Shelves and side openings
 
 Open **Example library → Window housing → 02 Blend × 4**. Set **Foot radius** to 6 mm and apply. Look underneath the projecting corner. The short upright ends on the roof of the side opening, 9.5 mm below the top. The other three reach the shelf 21.5 mm below the top. The tunnel through the [housing](../examples/window-housing.ax) stays open. The sharp corner below the side opening is a separate edge.
@@ -122,7 +132,7 @@ A locally redundant rule adds no independent constraint at this solution. A part
 
 Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. A single edge finish supports a straight boundary or a regular circular loop meeting a cylinder or cone. Connected runs use up to 32 sides on one outer cap. Connected rim fillets need perpendicular planar walls. Openings can interrupt a wall if the finish clears them. Each rounded upright must reach a flat face parallel to the cap. Affected planar patches each need one material. The older constant convex tool still uses its original cutting mask.
 
-**Follow curve** works on tessellated surfaces with a sharp crease. The adjacent normals must differ by more than 25°, and turns along the path can be at most 38° per segment. The traced path needs a single continuation with the same inside or outside sense. Open ends require transverse planar faces. The engine uses up to 2,048 crease vertices and 4,096 section intervals. The original single strip uses 24 chords per arc. The multi-row construction uses 64, follows up to 32 aligned rows on each side and limits new vertices to 250,000. It requires compatible planar cross sections with consistent triangle diagonals along each strip. A curved side can also meet a plane. The rebuilt flanks may change between the contacts and the retained boundary. Smooth faces without a crease, irregular triangulation across the selected strip, twisted sections and forks along the curve remain unsupported. Adjacent triangles share positions, but their normals can differ.
+**Follow curve** needs a sharp crease with a single continuation and consistent inside or outside sense. Adjacent normals must differ by more than 25°, and turns along the path can be at most 38° per segment. Open ends require transverse planar faces. The engine allows 2,048 crease vertices and 4,096 section intervals. The single strip uses 24 chords per arc. Wider fillets use 66 chords with shorter steps near each contact and a limit of 250,000 new vertices. The engine can follow up to 32 aligned rows per side or trace sections through irregular triangles. Twisted sections need a consistent order, enough support for the radius and one material per flank. Holes in a rebuilt flank, forks on the crease and smooth surfaces without a crease remain unsupported. Adjacent triangles share positions, but their normals can differ.
 
 The editor samples arcs and cubic spans into at most 512 contour points. Its 0.025 mm chord tolerance applies to individual sketch spans. A single variable fillet uses 17 to 257 loft sections. Connected blends use up to 128 intervals per radius span. Both bound interpolation of the radius function to 0.005 mm. Angular tessellation, Boolean operations and file conversion introduce additional error. These settings do not specify a manufacturing tolerance. Inspect internal obstructions, the ends of blends and the sliced part.
 

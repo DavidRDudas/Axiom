@@ -70,7 +70,36 @@ partial class Studio {
         Assert(await ApplySketch(edit)&&ClosedPart(Active,"0"),"move the contact across several rows");
         await History(true);Assert(source==saved,"undo curved support edit");
     }
+    async Task SpiralTests(){
+        string example=Data.Load(Sample("spiral-fin",".ax"));
+        string raw=example.Split('\n').Single(line=>line.StartsWith("blank = loft("))+"\n";
+        Assert(await LoadModel(raw,"Spiral fin",null),"twisted loft with irregular spacing");
+        var points=scene.Parts[0].Mesh.Positions;
+        int i=Enumerable.Range(0,points.Count/3).Select(j=>j*3).First(j=>
+            Enumerable.Range(j,3).Count(k=>points[k].Y<.00301&&points[k].X>.01798)==2);
+        var normal=Vector3D.CrossProduct(points[i+1]-points[i],points[i+2]-points[i]);
+        normal.Normalize();
+        PickAt(((Vector3D)points[i]+(Vector3D)points[i+1]+(Vector3D)points[i+2])*(1000.0/3),normal);
+        chosenEdge=surface.Patch.Edges.Single(e=>e.A.X>17.98&&e.B.X>17.98);
+        bool forward=chosenEdge.B.Y>chosenEdge.A.Y;
+        await CurveDialog(forward?2:3,6,forward?3:2,false);
+        Assert(ClosedPart(Active,"0")&&sketch.Items[1].Path3.Nodes.Count==33,"fillet over twisted patches");
+        string saved=source;
+        Assert(example==source,"spiral example regenerates from the picked crease");
+        await SaveFixture("spiral");
+        azimuth=116;elevation=42;Fit();Message("Spiral fin   ·   65° twist with a variable edge radius");
+        await Shot("spiral");
+        var edit=sketch.Copy();edit.Items[1].MiddleRadius=4;
+        Assert(await ApplySketch(edit)&&ClosedPart(Active,"0"),"reduce spiral midpoint");
+        int count=undo.Count;
+        string previous=source;
+        edit=sketch.Copy();edit.Items[1].MiddleRadius=10;
+        Assert(!await ApplySketch(edit)&&source==previous&&undo.Count==count,"spiral runout rolls back");
+        await History(true);Assert(source==saved,"undo restores spiral");
+        await History(false);Assert(source==previous,"redo restores spiral edit");
+    }
     async Task SurfaceTests(){
+        await SpiralTests();
         await BandTests();
         string raw="blank = sweep(4, -13mm,-16mm,13mm,-16mm,13mm,16mm,-13mm,16mm,-80mm,20mm,0mm,-66mm,20mm,0mm,-52mm,20mm,0mm,-38mm,22mm,-1mm,-24mm,26mm,-4mm,-10mm,31mm,-8mm,4mm,35mm,-11mm,18mm,37mm,-12mm,32mm,37mm,-10mm,46mm,35mm,-6mm,60mm,33mm,0mm,74mm,33mm,6mm,88mm,34mm,11mm)\n";
         Assert(await LoadModel(raw,"Swept rail",null),"spatial rail source");

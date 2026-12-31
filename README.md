@@ -10,7 +10,17 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
-## Studio Preview · v0.3.0-beta.2
+## Release candidate · v0.3.0-rc.1
+
+**Round the edge of a twisted part.** [Build Studio from this branch](CONTRIBUTING.md#windows-desktop) and open **Example library → Spiral fin → 02 Curve fillet**. The fin turns 65° over 96 mm. Reduce the midpoint radius from 6 to 4 mm and watch the crest narrow while the ends stay at 2 and 3 mm. [Try the edit](studio/README.md#spiral-fin) · [Read the source](examples/spiral-fin.ax)
+
+[![Axiom Studio displaying the Spiral fin with its curved crest and editable feature history.](docs/gallery/spiral-fin.png)](studio/README.md#spiral-fin)
+
+**Printing the fin?** PrusaSlicer warned of low bed adhesion in the upright orientation. Review placement and brim settings in your slicer. [Both slicers completed the layer checks](BENCHMARKS.md#offline-layer-checks-on-the-candidate). Physical printing remains untested.
+
+The candidate follows unevenly spaced triangles on both sides of a crease. On the Contour wheel, the largest measured change in triangle normals where the fillet meets a flank fell from 0.961° to 0.176°. The mesh grew from 86,400 to 116,544 triangles. [See the measurements and limits](BENCHMARKS.md#spiral-fin).
+
+## Public preview · v0.3.0-beta.2
 
 [Get the Windows beta](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.2) · [Build from source](CONTRIBUTING.md#windows-desktop) · [Report a problem](https://github.com/DavidRDudas/Axiom/issues/new) · [Known limits](KNOWN_LIMITATIONS.md)
 

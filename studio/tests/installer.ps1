@@ -5,7 +5,7 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or $env:AXIOM_RUNNER_CLASS -ne 'github-hoste
 }
 $version=(& ./target/release/axiom.exe --version)
 if ($LASTEXITCODE) {throw 'Cannot determine engine version'}
-$preview=$version -match '-(?:dev|beta)\.\d+$'
+$preview=$version -match '-(?:dev|beta|rc)\.\d+$'
 $title=if($preview){'Axiom Studio Preview'}else{'Axiom Studio'}
 $folder=Join-Path $env:LOCALAPPDATA $title
 $shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) "$title.lnk"
@@ -18,7 +18,8 @@ foreach($item in $folder,$shortcut,$key,$stableFolder,$stableLink,$stableKey) {
 }
 $archive='target/wix314-binaries.zip'
 Invoke-WebRequest 'https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip' -OutFile $archive
-& ./studio/package.ps1 -WixArchive $archive -Output target/StudioCI
+$rcBuild=$version -match '-rc\.\d+$'
+& ./studio/package.ps1 -WixArchive $archive -Output target/StudioCI -BuildUpgradeTest:$rcBuild
 $msi=Get-ChildItem -LiteralPath target/StudioCI -File -Filter '*.msi'
 if ($msi.Count -ne 1) {throw 'Expected a single MSI'}
 function Invoke-StudioInstaller([string]$action,[IO.FileInfo]$package=$msi,[string]$stage='clean'){
@@ -57,7 +58,7 @@ try {
     Test-StudioPayload
     & "$folder/axiom.exe" solve "$folder/Examples/mount.ax" --set boltSpacing=80mm --contacts
     if ($LASTEXITCODE) {throw 'Installed engine failed'}
-    foreach ($model in 'swept-rail','curved-flange','window-housing','contour-wheel') {
+    foreach ($model in 'swept-rail','curved-flange','window-housing','contour-wheel','spiral-fin') {
         $stl="target/installed-$model.stl"
         $report=(& "$folder/axiom.exe" export "$folder/Examples/$model.ax" --out $stl --json | ConvertFrom-Json)
         if ($LASTEXITCODE -or $report.status -ne 'passed_screen' -or
@@ -114,6 +115,24 @@ try {
         Invoke-StudioInstaller 'x' $msi 'compatibility'
     }
     if ($preview -and (Compare-Object $original (Get-StableSnapshot))) {throw 'Preview removal changed stable files'}
+    if ($rcBuild) {
+        $upgrade=Get-Item -LiteralPath target/StudioCI/build/upgrade-test.msi
+        Invoke-StudioInstaller 'i' $upgrade 'upgrade-rc'
+        $baselinePresent=$false
+        try {
+            & {
+                $folder=$stableFolder
+                $shortcut=$stableLink
+                $key=$stableKey
+                Test-StudioPayload
+                & "$folder/axiom.exe" solve $project --set boltSpacing=80mm --contacts
+                if ($LASTEXITCODE) {throw 'Upgraded build failed to edit the v0.2.0 example'}
+            }
+        } finally {
+            Invoke-StudioInstaller 'x' $upgrade 'upgrade-rc'
+        }
+        Write-Output 'Rehearsed stable upgrade with the release candidate payload.'
+    }
 } finally {
     if ($baselinePresent) {Invoke-StudioInstaller 'x' $baseline 'baseline'}
 }

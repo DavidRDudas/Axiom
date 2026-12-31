@@ -1,5 +1,15 @@
 # Release status
 
+## v0.3.0-rc.1 · Local release candidate
+
+[Spiral fin](examples/spiral-fin.ax) rounds a 65° twisted loft with unevenly spaced flank samples. In [Studio](studio/README.md#spiral-fin), edit the middle radius from 6 to 4 mm, try an oversized 10 mm edit, then undo and redo. The engine recovers transverse sections through irregular triangles and joins them to the original outer edges. It needs an unambiguous crease, an ordered far boundary and one material per flank. Rebuilding can move interior samples. Holes, forks and section reversals remain outside this fit.
+
+[Measured on Windows](BENCHMARKS.md#spiral-fin), the engine accepted eight valid lofts and rejected four crossing inputs without an STL. The largest contact normal change was 0.534° on the 65° example. On the wheel it dropped from 0.961° to 0.176° at the cost of 34.9% more triangles and a small increase in peak 3D vertex error. These are sampled checks of faceted surfaces. Exact tangent continuity remains unproven.
+
+Both locked profiles passed 500 Rust tests each. Studio passed 960 assertions. All 91 files matched between staging, portable ZIP and both extracted MSI payloads. The extracted app passed the first project and sketch checks. [Two slicers](BENCHMARKS.md#offline-layer-checks-on-the-candidate) passed 2,084 offline layer comparisons. PrusaSlicer warned about low bed adhesion on the upright fin. There is no physical print result.
+
+**Next release check.** Run the candidate through [GitHub Actions](.github/workflows/native.yml) on Linux, macOS and Windows. The disposable Windows job should install and remove Preview beside v0.2.0, then [rehearse the stable upgrade](studio/tests/installer.ps1) and verify the saved project. Local checks covered MSI metadata and extraction only. Review the results and incoming reports before switching to the final version, rerunning the checks and publishing. The latest public preview is [beta.2](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.2) and [v0.2.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.2.0) remains stable.
+
 ## v0.3.0-beta.2 · Public testing
 
 [Contour wheel](examples/contour-wheel.ax) carries a 2 → 6 → 2 mm fillet across multiple curved rows on both sides of a sharp rim. [Studio](studio/README.md#fillets-across-curved-supports) can edit the midpoint to 4 mm, undo it and reject a 10 mm runout without changing history. The [construction](crates/axiom-csg/src/rim/path/bands.rs) needs aligned rows and compatible planar sections. Irregular triangulations, twists and forks along curved creases remain outside its scope.

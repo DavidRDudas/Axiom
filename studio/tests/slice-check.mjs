@@ -8,7 +8,7 @@ const [cli, prusa, orca, folder] = process.argv.slice(2,6).map(p => resolve(p));
 assert(folder && !existsSync(folder), 'Use CLI, PrusaSlicer console, OrcaSlicer and a fresh output folder');
 mkdirSync(folder);
 const first = process.argv[6]==='--shift-bracket' ? 0.24 : 0.2;
-const models = first>0.2 ? ['angled-bracket'] : ['elbow-plate', 'angled-bracket', 'mounting-block', 'contour-wheel'];
+const models = first>0.2 ? ['angled-bracket'] : ['elbow-plate', 'angled-bracket', 'mounting-block', 'contour-wheel', 'spiral-fin'];
 const env = { ...process.env, APPDATA: join(folder,'profile'), LOCALAPPDATA: join(folder,'local') };
 for(const p of [env.APPDATA,env.LOCALAPPDATA]) mkdirSync(p);
 const save = (p, v) => writeFileSync(p, typeof v === 'string' ? v : JSON.stringify(v,null,2), {flag:'wx'});
@@ -213,7 +213,7 @@ for(const model of models){
     }
 }
 save(join(folder,'summary.json'),summary);
-// Regression limits for these four parts and profiles, in mm.
+// Regression limits for these five parts and profiles, in mm.
 for(const r of summary) {
     assert(r.forward<0.1 && r.back<0.25 && Math.max(r.x,r.y)<0.2, r.app+' '+r.model);
 }

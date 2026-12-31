@@ -31,6 +31,19 @@ fn verify_change(source: &str, edit: (&str, &str), invalid: &[(&str, &str)]) {
 }
 
 #[test]
+fn spiral_edits_match_fresh_evaluation_and_reject_runout() {
+    let src = include_str!("../../../examples/spiral-fin.ax");
+    let model = format!(
+        "param middle=6mm\n{}",
+        src.split_once("# geometry\n")
+            .unwrap()
+            .1
+            .replace("2mm, 6mm, 3mm", "2mm, middle, 3mm")
+    );
+    verify_change(&model, ("middle", "4mm"), &[("middle", "10mm")]);
+}
+
+#[test]
 fn multi_row_edit_tracks_the_support_and_restores_history() {
     let src = include_str!("../../../examples/contour-wheel.ax");
     let model = format!(

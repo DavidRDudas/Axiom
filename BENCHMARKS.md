@@ -1,5 +1,80 @@
 # Verification history
 
+## v0.3.0-rc.1 · Windows x64
+
+### Spiral fin
+
+The [loft](examples/spiral-fin.ax) turns 65° in 32 intervals over 96 mm. Two circular flanks of radius 40 mm meet on an 18 mm helical crest. The fillet changes from 2 to 6 to 3 mm. The [independent reader](studio/tests/verify-spiral.py) decodes binary STL, checks directed edge pairs, nonzero triangle areas and Euler characteristic, then undoes the twist at each height. The analytic reference uses the [wheel construction](#contour-wheel) with crest distance 18 mm and a radius law evaluated at the normalized height. The arc has 66 chords. Its two end chords each span one eighth of an interior angular step.
+
+To vary the triangulation, move each interior flank sample j to j + A sin(πj/14) sin(1.73i) at station i before computing the circular coordinates at 0.02 radian spacing. Endpoints stay fixed. Test A = 2, 4 and 6 for each angle below. Beta.2 accepted all four A = 2 cases and incorrectly reported insufficient support on all four A = 4 cases. RC.1 accepted all eight. Both rejected all four A = 6 cases for crossing profile edges with no STL. Measurements below use A = 4. Errors are distances to the corresponding ideal point in mm. Angular columns are maximum changes in **unsmoothed triangle normals** in degrees.
+
+| Twist | Sections | Triangles | Arc vertices | Diagonal midpoints | At contact | Across section |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0° | 129 | 31,478 | 0.0000040 | 0.0014583 | 0.311036° | 0.347223° |
+| 15° | 142 | 34,624 | 0.0000042 | 0.0014841 | 0.432880° | 0.261002° |
+| 35° | 146 | 35,592 | 0.0000083 | 0.0014561 | 0.596140° | 0.242260° |
+| 65° | 225 | 54,710 | 0.0000490 | 0.0010416 | 0.534279° | 0.286118° |
+
+The 65° case covers 15,075 arc vertices, 14,784 diagonal midpoints, 448 contacts and 14,718 internal section edges. RMS errors were 0.0000113 mm, 0.0007257 mm, 0.414622° and 0.149083° respectively. The 66 original outer rail positions agreed within 0.000001 mm. A first attempt using only crease bisectors recovered the untwisted example and failed the other three. Using corresponding outer rails to orient the planes recovered all four. The first 65° success had 97 sections, 23,734 triangles, a 1.092846° contact jump and 0.494567° across sections. Denser sampling under twist and one-sided quadratic end derivatives reduced both.
+
+The Rust tests also split selected triangles off center on a closed wheel and split one outer edge to change the rail count. They check reverse traversal, a 7 rad/m twist, preserved rim vertices, shell topology, material retention and refusal on a material change. The language history test checks fresh evaluation after an edit, failed edit rollback, undo and redo.
+
+### Wheel contact comparison
+
+The original 96-panel [Contour wheel](examples/contour-wheel.ax) uses the same radius law and probe locations in profile angle as [beta.2](#contour-wheel). Sampling density changes along and across the crease. Blender 4.5.3 tested the exported faces. Each entry below is a maximum.
+
+| Measure | Beta.2 | RC.1 | RC.1 samples |
+|---|---:|---:|---:|
+| Contact normal change | 0.960530° | 0.176196° | 960 |
+| Across a section | 0.969633° | 0.775362° | 31,680 |
+| Along arc | 1.781751° | 1.767766° | 31,200 |
+| Diagonal | 0.068079° | 0.066732° | 31,680 |
+| Tested flank edges | 1.913716° | 1.738795° | 77,760 |
+| Radial and axial position | 0.0000174 mm | 0.0000164 mm | 32,160 |
+| Full 3D position | 0.0001634 mm | 0.0001675 mm | 32,160 |
+| Between sections | 0.0018177 mm | 0.0014162 mm | 31,680 |
+| Flank probes | 0.0077477 mm | 0.0007882 mm | 960 |
+
+Contact and cross-section RMS angles were 0.118169° and 0.653678°. The peak contact angle fell 81.7%. Triangle count grew 34.9%, from 86,400 to 116,544, and full 3D vertex error increased slightly. With 480 sections and shorter contact chords, two intermediate flank transitions missed the prior 0.008 mm probe limit at 0.008280 and 0.008430 mm. The selected cubic transition allows up to four extra spans.
+
+| Input panels | Sections | Triangles | Peak between (mm) | Peak on flank (mm) | Contact | Across section | Flank edges |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 48 | 480 | 116,352 | 0.0016157 | 0.0009799 | 0.178360° | 0.780302° | 3.444762° |
+| 96 | 480 | 116,544 | 0.0014162 | 0.0007882 | 0.176196° | 0.775362° | 1.738795° |
+| 192 | 576 | 140,160 | 0.0011906 | 0.0006379 | 0.169261° | 0.646026° | 0.881746° |
+| 384 | 768 | 187,392 | 0.0009785 | 0.0005093 | 0.159962° | 0.484041° | 0.676900° |
+
+Each comparison samples one family of parts. Shared vertices give positional continuity. Facets still have measurable normal jumps. These probes give no guarantee of exact G1 or G2 continuity, deviation everywhere on the flank or physical print quality.
+
+Use fresh output paths after the [release build](CONTRIBUTING.md#windows-desktop). The first three checks need only Python 3.9+ and the CLI. For Blender use the checks directory from a fresh Studio test build.
+
+```powershell
+target/release/axiom.exe export examples/spiral-fin.ax --out target/spiral-fin.stl --json
+python studio/tests/verify-spiral.py target/spiral-fin.stl
+python studio/tests/verify-spiral.py --sweep target/release/axiom.exe target/SpiralChecks
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio/tests/verify-patches.py -- target/StudioChecks/checks target/release/axiom.exe target/RcWheel
+```
+
+### Candidate checks
+
+- Formatting, Clippy with warnings denied, 500 locked workspace tests per profile (debug and release) and the locked release build of binaries and examples passed. A separate clean source tree with an external Cargo directory passed the two file I/O tests and standalone export comparison without a pre-existing source-local target folder.
+- Studio passed 960 assertions. The picked crease recreated the saved fin, a 4 mm edit applied and a 10 mm edit preserved the applied solid and history. Twenty earlier STL fixtures outside the wheel matched beta.2 byte for byte. All 27 GLB/OBJ pairs (184 objects) agreed at rounded OBJ precision, with paired edges, positive volumes and maximum position discrepancy 7.49 × 10⁻⁹ m. Blender repeated 38,606 surface measurements, three tunnel rays, 4,188 rim rays, 164 curved probes and 22 angled probes.
+- All 18 original v0.2.0 programs matched the saved baseline for evaluation status and per-part topology. Table at 2 m width, chair and atelier at −74° had complete contact coverage for 10, 120 and 946 pairs, respectively. Maximum translation residuals were 5.56, 5.56 and 2.78 × 10⁻¹⁷ m, with zero rotation error. The mug passed both readers. The stdio session completed 14 calls. The 320 × 196 atelier render at four samples and seed 27 matched the previous PNG exactly.
+- The RTX 3080 Ti on Vulkan passed the 386 × 254 comparisons with 0.355–0.422 s setup. The 640 × 480 preview took 0.360 s setup and 1.943 s for 120 frames.
+- SHA-256 matched all 91 files across staging, portable ZIP, administratively extracted Preview MSI and extracted test-only stable upgrade MSI. The Preview application passed the guide and sketch dialogs from extraction. The extracted CLI exported eight STLs and reproduced the Studio wheel and fin bytes, the mug GLB and OBJ and the seeded render. MSI tables confirmed separate Preview identity and v0.2.0 upgrade detection in the test package. Actual installer transactions and the Linux and macOS jobs still need the [hosted workflow](.github/workflows/native.yml).
+- The workflow's CPU step ran locally in Git Bash against the clean source copy, including the twelve generated lofts and three GLB/OBJ comparisons. All eight workflow STLs were byte-identical between the workspace release build and the extracted Preview engine.
+
+### Offline layer checks on the candidate
+
+The [layer script](studio/tests/slice-check.mjs) repeated the [beta.2 method and settings](#offline-slicer-comparison) with PrusaSlicer 2.9.8 and OrcaSlicer 2.5.5 and the engine extracted from the Preview MSI. Both completed five parts plus the alternate bracket, for 2,084 layers total. Each run kept the existing limits of 0.10 mm path to contour, 0.25 mm contour to path and 0.20 mm span discrepancy. Results below are maxima in mm after one first-layer translation for the whole part.
+
+| Part | Layers per slicer | Prusa path → STL | Prusa STL → path | Orca path → STL | Orca STL → path | Worst X or Y span |
+|---|---:|---:|---:|---:|---:|---:|
+| Contour wheel | 67 | 0.01285 | 0.01300 | 0.01237 | 0.01238 | 0.01466 |
+| Spiral fin | 480 | 0.01844 | 0.09086 | 0.01417 | 0.08869 | 0.09984 |
+
+On the fin, Prusa's first-layer XY translation was (0.20912, 0.00518) mm and Orca's was (0.00962, 0.00268) mm. Before translation the maximum reverse deviations were 0.29560 and 0.09575 mm respectively. The other three models and the shifted bracket reproduced the beta.2 table to its displayed precision. PrusaSlicer warned of **low bed adhesion** on the upright spiral fin. The single-wall test intentionally omits brims, supports and infill. Do not send the test G-code to a printer. No physical print was measured.
+
 ## v0.3.0-beta.2 candidate · Windows x64
 
 ### Contour wheel

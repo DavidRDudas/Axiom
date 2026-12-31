@@ -1,5 +1,5 @@
 use axiom_csg::blend_path;
-use axiom_geometry::{Point, Point2, Rotation, Transform, revolve, sweep};
+use axiom_geometry::{Mesh, Point, Point2, Rotation, Transform, revolve, sweep};
 use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_4, TAU};
 
 fn flank(i: i32) -> Point2 {
@@ -16,6 +16,86 @@ fn wheel() -> Vec<Point2> {
     p.extend((-14..=14).map(flank));
     p.push(Point2::new(0., flank(14).y));
     p
+}
+
+// Independent of the constructor's diagonals. Split an uneven set of faces
+// at interior points, and split one sharp outer edge on both incident faces.
+fn irregular(mesh: &Mesh, twist: f64) -> Mesh {
+    let mut p: Vec<_> = mesh
+        .positions()
+        .iter()
+        .map(|&q| {
+            let angle = (q.y - 0.018) * twist;
+            Rotation::from_rotation_y(angle).mul_vec3(q)
+        })
+        .collect();
+    let mut triangles = vec![];
+    let high = p.iter().map(|q| q.y).fold(f64::NEG_INFINITY, f64::max);
+    let [x, y] = mesh
+        .triangles()
+        .iter()
+        .flat_map(|&[a, b, c]| [[a, b], [b, c], [c, a]])
+        .find(|e| {
+            e.iter()
+                .all(|&v| p[v as usize].y == high && p[v as usize].x > 0.028)
+        })
+        .unwrap();
+    let mid = p.len() as u32;
+    p.push(p[x as usize].lerp(p[y as usize], 0.37));
+    for (i, &[a, b, c]) in mesh.triangles().iter().enumerate() {
+        if let Some([u, v, w]) = [[a, b, c], [b, c, a], [c, a, b]]
+            .into_iter()
+            .find(|&[u, v, _]| [u, v] == [x, y] || [u, v] == [y, x])
+        {
+            triangles.extend([[u, mid, w], [mid, v, w]]);
+        } else if i % 3 != 0 {
+            let center = p.len() as u32;
+            p.push(0.2 * p[a as usize] + 0.35 * p[b as usize] + 0.45 * p[c as usize]);
+            triangles.extend([[a, b, center], [b, c, center], [c, a, center]]);
+        } else {
+            triangles.push([a, b, c]);
+        }
+    }
+    Mesh::new(p, triangles).unwrap().with_material(3)
+}
+
+#[test]
+fn irregular_diagonals_and_an_extra_rail_vertex_preserve_the_seam() {
+    let stock = revolve(&wheel(), 96).unwrap();
+    for twist in [0., 7.] {
+        let input = irregular(&stock, twist);
+        let m = blend_path(&input, seed(), LAW).unwrap();
+        assert!(m.inspect().watertight);
+        assert_eq!(m.inspect().genus, Some(0));
+        assert!(m.labels().unwrap().iter().all(|l| l.material == 3));
+        for v in input
+            .positions()
+            .iter()
+            .filter(|p| (p.y - 0.018).abs() > 0.0067)
+        {
+            assert!(m.positions().contains(v));
+        }
+        let mut reverse = seed();
+        reverse[1].z *= -1.;
+        let back = blend_path(&input, reverse, LAW).unwrap();
+        assert!((back.inspect().signed_volume - m.inspect().signed_volume).abs() < 1e-10);
+    }
+}
+
+#[test]
+fn surface_recovery_refuses_to_cross_a_material_boundary() {
+    let m = irregular(&revolve(&wheel(), 96).unwrap(), 0.);
+    let mut labels = m.labels().unwrap().to_vec();
+    for (tag, tri) in labels.iter_mut().zip(m.triangles()) {
+        if tri
+            .iter()
+            .all(|&i| (m.positions()[i as usize].y - 0.021).abs() < 0.0005)
+        {
+            tag.material = 17;
+        }
+    }
+    let error = blend_path(&m.with_labels(labels).unwrap(), seed(), LAW).unwrap_err();
+    assert!(error.contains("material"), "{error}");
 }
 
 fn seed() -> [Point; 2] {

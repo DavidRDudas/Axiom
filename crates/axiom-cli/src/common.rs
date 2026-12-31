@@ -115,6 +115,7 @@ mod tests {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../target")
             .join(format!("reader-{}-{stamp}", std::process::id()));
+        fs::create_dir_all(dir.parent().unwrap()).unwrap();
         fs::create_dir(&dir).unwrap();
         let check = |name: &str, bytes: &[u8]| {
             let path = dir.join(name);
@@ -146,6 +147,7 @@ mod tests {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../target")
             .join(format!("writer-{}-{stamp}", std::process::id()));
+        fs::create_dir_all(dir.parent().unwrap()).unwrap();
         fs::create_dir(&dir).unwrap();
         let refused = dir.join("failed.bin");
         let bytes = b"complete payload";

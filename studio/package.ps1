@@ -1,7 +1,8 @@
 # Build both distributions from the same new staging directory. The WiX archive is build-only.
 param([Parameter(Mandatory)][string]$WixArchive,
       [string]$Engine='target/release/axiom.exe',
-      [ValidatePattern('^target/[a-zA-Z0-9_-]+$')][string]$Output='target/StudioRelease')
+      [ValidatePattern('^target/[a-zA-Z0-9_-]+$')][string]$Output='target/StudioRelease',
+      [switch]$BuildUpgradeTest)
 $ErrorActionPreference='Stop'
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
@@ -11,11 +12,12 @@ try {
     }
     $enginePath=(Resolve-Path -LiteralPath $Engine).Path
     $version=(& $enginePath --version)
-    if ($LASTEXITCODE -or $version -notmatch '^(\d+\.\d+\.\d+)(-(?:dev|beta)\.\d+)?$') {
-        throw 'Expected a stable, numbered development or numbered beta engine build.'
+    if ($LASTEXITCODE -or $version -notmatch '^(\d+\.\d+\.\d+)(-(?:dev|beta|rc)\.\d+)?$') {
+        throw 'Expected a stable version or a numbered dev, beta or rc build.'
     }
     $numeric=$Matches[1]
     $channel=if ($Matches[2]) {'Preview'} else {'Stable'}
+    if ($BuildUpgradeTest -and $version -notmatch '-rc\.\d+$') {throw 'Upgrade rehearsal requires a release candidate.'}
     $name="AxiomStudio-v$version-windows-x64"
     if (Test-Path -LiteralPath $Output) {throw 'Choose a fresh package directory.'}
     $dest=(New-Item -ItemType Directory -Path $Output).FullName
@@ -44,11 +46,18 @@ try {
         [IO.File]::WriteAllLines("$work/$group.wxi",[string[]]$lines,$utf8)
     }
     $extensions=@('-ext',"$wix/WixUIExtension.dll",'-ext',"$wix/WixNetFxExtension.dll")
-    & "$wix/candle.exe" -nologo -arch x64 @extensions "-I$work" "-dChannel=$channel" "-dSource=$source" "-dVersion=$numeric" "-dLicense=$work/License.rtf" -out "$work/Studio.wixobj" "$PSScriptRoot/installer/Studio.wxs"
-    if ($LASTEXITCODE) {throw 'Failed to compile Studio installer.'}
-    # ICE91 checks whether a package also supports per-machine installation. This MSI is per-user only.
-    & "$wix/light.exe" -nologo @extensions -sice:ICE91 -cultures:en-us -pdbout "$work/Studio.wixpdb" -out "$dest/$name.msi" "$work/Studio.wixobj"
-    if ($LASTEXITCODE) {throw 'Failed to link or validate Studio installer.'}
+    function New-StudioInstaller([string]$kind,[string]$stem,[string]$outfile) {
+        & "$wix/candle.exe" -nologo -arch x64 @extensions "-I$work" "-dChannel=$kind" "-dSource=$source" "-dVersion=$numeric" "-dLicense=$work/License.rtf" -out "$work/$stem.wixobj" "$PSScriptRoot/installer/Studio.wxs"
+        if ($LASTEXITCODE) {throw 'Failed to compile Studio installer.'}
+        # ICE91 checks whether a package also supports per-machine installation. This MSI is per-user only.
+        & "$wix/light.exe" -nologo @extensions -sice:ICE91 -cultures:en-us -pdbout "$work/$stem.wixpdb" -out $outfile "$work/$stem.wixobj"
+        if ($LASTEXITCODE) {throw 'Failed to link or validate Studio installer.'}
+    }
+    New-StudioInstaller $channel Studio "$dest/$name.msi"
+    if ($BuildUpgradeTest) {
+        # Disposable runner only. Keep this outside the release assets and manifest.
+        New-StudioInstaller Stable upgrade-test "$work/upgrade-test.msi"
+    }
     $sums=foreach ($ext in 'msi','zip') {
         $hash=(Get-FileHash -Algorithm SHA256 -LiteralPath "$dest/$name.$ext").Hash.ToLowerInvariant()
         "$hash  $name.$ext"

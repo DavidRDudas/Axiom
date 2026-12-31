@@ -355,6 +355,9 @@ fn delegated_stdin_preserves_program_and_diagnostics() {
     }
 }
 fn cli(args: &[&str], exit: i32) -> Value {
+    // A custom Cargo target directory need not create the source-local
+    // output folder used by the example programs.
+    fs::create_dir_all(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target")).unwrap();
     let result = Command::new(env!("CARGO_BIN_EXE_axiom"))
         .current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))
         .args(args)
@@ -375,6 +378,7 @@ fn standalone_matches_the_scene_path_including_exports_and_errors() {
             .unwrap()
             .as_nanos()
     ));
+    fs::create_dir_all(&root).unwrap();
     fs::create_dir(&temp).unwrap();
     let source = temp.join("model.ax");
     let file = source.to_str().unwrap();
@@ -1195,6 +1199,7 @@ fn recovered_program_edits_and_rollback() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../target")
         .join(format!("fit-{}", std::process::id()));
+    fs::create_dir_all(root.parent().unwrap()).unwrap();
     fs::create_dir(&root).unwrap();
     let (file, ax) = (root.join("in.json"), root.join("recovered.ax"));
     fs::write(&file, input.to_string()).unwrap();

@@ -1,18 +1,21 @@
 //! Multi-row fillets on paired strips of triangles. All adjacency is recovered
 //! from the actual input. No primitive, axis or particular index order is assumed.
 use super::*;
+mod patch;
+use patch::Patch;
 
 const RUNOUT: &str = "fillet runs past a support, reaches a sharp boundary or exceeds 32 rows";
 const SKEW: &str = "curved supports need aligned section profiles without twists or reversals";
 const SOLVE: &str = "no regular tangent circle on the two curved supports at this radius";
 const LIMIT: &str = "multi-row fillet exceeds the support or section budget";
 const MAX_ROWS: usize = 32;
-const BAND_ARC: usize = 64;
+const BAND_ARC: usize = 66;
 
 struct Band {
     // One transverse column per original crease vertex. A plane has no rows.
     rows: Vec<Vec<u32>>,
     strips: Vec<Vec<usize>>,
+    patch: Option<Patch>,
 }
 
 fn other(s: &Surface<'_>, face: usize, a: u32, b: u32) -> u32 {
@@ -110,10 +113,16 @@ fn layer(
 }
 
 impl Band {
+    fn span_count(&self) -> usize {
+        self.patch
+            .as_ref()
+            .map_or(self.strips.len(), |p| p.profiles[0].len() - 1)
+    }
     fn walk(s: &Surface<'_>, path: &Spine, k: usize) -> Self {
         let mut band = Self {
             rows: vec![path.nodes.clone()],
             strips: vec![],
+            patch: None,
         };
         if path.planes[k].is_some() {
             return band;
@@ -281,7 +290,8 @@ impl Contact {
         let axis = (y - x * x.dot(y)).normalize();
         let mut points = vec![out.vertex(p)];
         for j in 1..BAND_ARC {
-            let t = theta * j as f64 / BAND_ARC as f64;
+            // Short first and last chords reduce the contact normal jump.
+            let t = theta * (j as f64 - 0.875) / (BAND_ARC as f64 - 1.75);
             points.push(out.vertex(self.center + self.radius * (x * t.cos() + axis * t.sin())));
         }
         points.push(out.vertex(q));
@@ -322,8 +332,18 @@ fn interp(path: &Spine, s: &Surface<'_>, i: usize, t: f64, p: impl Fn(usize) -> 
     } else {
         chord(j)
     };
-    let u = (b - before) * (h / (h + prev));
-    let v = (after - a) * (h / (h + next));
+    // Quadratic one-sided derivatives avoid flattening the first and
+    // last span of a helix. Interior derivatives share the same knots.
+    let u = if !path.closed && i == 0 {
+        (b - a) + h / (h + next) * ((b - a) - (after - b) * (h / next))
+    } else {
+        (b - before) * (h / (h + prev))
+    };
+    let v = if !path.closed && j + 1 == n {
+        (b - a) + h / (h + prev) * ((b - a) - (a - before) * (h / prev))
+    } else {
+        (after - a) * (h / (h + next))
+    };
     a.lerp(b, t * t * (3. - 2. * t)) + t * (1. - t) * ((1. - t) * u - t * v)
 }
 
@@ -371,8 +391,33 @@ impl Stations {
                             .angle_between(s.axis(b, path.nodes[(i + 2) % path.nodes.len()])),
                     );
                 }
-                let count = (2. * intervals as f64 * span - 1e-10)
-                    .max(angle / 1_f64.to_radians() - 1e-10)
+                // Even a straight crease may carry a rotating section.
+                let mut twist = 0.0_f64;
+                for band in bands {
+                    if band.span_count() == 0 {
+                        continue;
+                    }
+                    let direction = |j: usize| {
+                        let p = if let Some(patch) = &band.patch {
+                            patch.profiles[j][1]
+                        } else {
+                            s.pt(band.rows[1][j])
+                        };
+                        (p - s.pt(path.nodes[j])).normalize()
+                    };
+                    let u = direction(i);
+                    let v = direction((i + 1) % path.nodes.len());
+                    angle = angle.max(u.angle_between(v));
+                    twist = twist.max(s.axis(a, b).dot(u.cross(v)).abs().atan2(u.dot(v)));
+                }
+                let density = if bands.iter().any(|b| b.patch.is_some()) {
+                    4.
+                } else {
+                    2.
+                };
+                let count = (density * intervals as f64 * span - 1e-10)
+                    .max(angle / 0.75_f64.to_radians() - 1e-8)
+                    .max(twist / 0.30_f64.to_radians() - 1e-8)
                     .ceil() as usize;
                 fractions.extend((1..count).map(|j| j as f64 / count as f64));
                 let mid = (0.5 - lo) / span;
@@ -394,6 +439,9 @@ impl Stations {
                 };
                 let curve = |k: usize| -> Result<Profile> {
                     let band = &bands[k];
+                    if let Some(patch) = &band.patch {
+                        return patch.profile(s, path, i, t);
+                    }
                     let mut profile: Vec<_> = band
                         .rows
                         .iter()
@@ -411,17 +459,21 @@ impl Stations {
                     format!(
                         "{e} at section {} ({} and {} rows)",
                         cuts.len() + 1,
-                        bands[0].strips.len(),
-                        bands[1].strips.len()
+                        bands[0].span_count(),
+                        bands[1].span_count()
                     )
                 })?;
                 for (k, d) in depth.iter_mut().enumerate() {
                     if path.planes[k].is_none() {
                         let knots = &cut.curves[k].knots;
                         let m = knots.partition_point(|x| *x < cut.travel[k] + EPS);
-                        // Leave two full spans to ease back onto the
-                        // unmodified flank when one is available.
-                        *d = (*d).max((m + 2).min(knots.len() - 1));
+                        // Allow up to four spans to ease back onto the
+                        // original outer chords without a narrow ridge.
+                        *d = if bands[k].patch.is_some() {
+                            knots.len() - 1
+                        } else {
+                            (*d).max((m + 4).min(knots.len() - 1))
+                        };
                     }
                 }
                 cuts.push(cut);
@@ -448,6 +500,13 @@ struct Rib {
     // Each side runs from its contact to just short of the retained boundary.
     sides: [Vec<u32>; 2],
 }
+fn flank_fraction(j: usize, steps: usize) -> f64 {
+    if j == 1 && steps > 2 {
+        0.125 / steps as f64
+    } else {
+        j as f64 / steps as f64
+    }
+}
 impl Rib {
     fn new(out: &mut Skin, cut: &Contact, depth: [usize; 2]) -> Result<Self> {
         let arc = cut.arc(out)?;
@@ -458,7 +517,7 @@ impl Rib {
             let steps = depth[k] * 2;
             for j in 1..steps {
                 // Concentrate samples near contact where the tangent matters most.
-                let t = j as f64 / steps as f64;
+                let t = flank_fraction(j, steps);
                 ids.push(out.vertex(curve.at(cut.travel[k] + span * (0.5 * t * (1. + t))).p));
             }
             ids
@@ -487,6 +546,14 @@ fn join(
     let labels = s.mesh.labels().unwrap();
     let mut removed = vec![false; s.normals.len()];
     for (k, band) in bands.iter().enumerate() {
+        if let Some(patch) = &band.patch {
+            for &face in &patch.faces {
+                if std::mem::replace(&mut removed[face], true) {
+                    return Err(OVERLAP.into());
+                }
+            }
+            continue;
+        }
         for layer in &band.strips[..stations.depth[k]] {
             for (j, &face) in layer.iter().enumerate() {
                 let [a, b] = path.segments[j / 2];
@@ -514,12 +581,16 @@ fn join(
                     if d == 0 {
                         continue;
                     }
-                    let row = &band.rows[d];
-                    let chord = s.pt(row[i]).lerp(s.pt(row[(i + 1) % row.len()]), t);
+                    let chord = if let Some(patch) = &band.patch {
+                        patch.boundary_point(s, i, t)
+                    } else {
+                        let row = &band.rows[d];
+                        s.pt(row[i]).lerp(s.pt(row[(i + 1) % row.len()]), t)
+                    };
                     let offset = chord - stations.cuts[j].curves[k].p[d];
                     let side = &ribs[j].sides[k];
                     for (idx, &id) in side.iter().enumerate().skip(1) {
-                        let f = idx as f64 / side.len() as f64;
+                        let f = flank_fraction(idx, side.len());
                         let w = (f * (1. + f) - 1.).max(0.);
                         out.points[id as usize] += offset * smooth(0., 1., w);
                     }
@@ -543,7 +614,7 @@ fn join(
             }
         }
         for (k, band) in bands.iter().enumerate() {
-            if stations.depth[k] == 0 {
+            if stations.depth[k] == 0 || band.patch.is_some() {
                 continue;
             }
             let row = &band.rows[stations.depth[k]];
@@ -557,6 +628,11 @@ fn join(
                 triangle(outer(j), outer(j + 1), if j < mid { u } else { v });
             }
             triangle(outer(mid), v, u);
+        }
+    }
+    for (k, band) in bands.iter().enumerate() {
+        if let Some(patch) = &band.patch {
+            patch.bridge(out, s, path, k, stations, ribs);
         }
     }
     // Trim end faces and any planar flank with the same indices. In
@@ -592,7 +668,13 @@ fn join(
     if !path.closed {
         for (id, k) in [(0, 2), (path.nodes.len() - 1, 3)] {
             let ends = std::array::from_fn(|j| {
-                (stations.depth[j] != 0).then(|| bands[j].rows[stations.depth[j]][id])
+                (stations.depth[j] != 0).then(|| {
+                    if let Some(patch) = &bands[j].patch {
+                        patch.end(id == 0)
+                    } else {
+                        bands[j].rows[stations.depth[j]][id]
+                    }
+                })
             });
             let mut ids = ribs[stations.starts[id]].end(ends);
             if k == 2 {
@@ -618,13 +700,24 @@ fn join(
 }
 
 pub(super) fn build(s: &Surface<'_>, path: &Spine, law: [f64; 3]) -> Result<Skin> {
-    let bands = std::array::from_fn(|k| Band::walk(s, path, k));
-    if bands.iter().all(|b| b.strips.len() < 2)
+    let mut bands = std::array::from_fn(|k| Band::walk(s, path, k));
+    let result = if bands.iter().all(|b| b.strips.len() < 2)
         || (0..2).any(|k| path.planes[k].is_none() && bands[k].strips.is_empty())
     {
-        return Err(FOLD.into());
-    }
-    let stations = Stations::sample(s, path, &bands, law)?;
+        Err(FOLD.into())
+    } else {
+        Stations::sample(s, path, &bands, law)
+    };
+    let stations = match result {
+        Ok(stations) => stations,
+        Err(first) if first == LIMIT || bands.iter().any(|b| b.strips.len() == MAX_ROWS) => {
+            return Err(first);
+        }
+        Err(first) => {
+            patch::recover(s, path, &mut bands).map_err(|e| format!("{first}. {e}"))?;
+            Stations::sample(s, path, &bands, law)?
+        }
+    };
     let mut out = Skin {
         points: s.mesh.positions().to_vec(),
         ..Skin::default()

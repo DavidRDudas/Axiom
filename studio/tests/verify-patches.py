@@ -38,6 +38,13 @@ def target(angle):
     return 38-d+sqrt((40-r)**2-d*d), r, asin(d/(40-r))
 
 
+def chord(j):
+    # Two short end chords and 64 interior chords.
+    if j == 0 or j == 66:
+        return j/66
+    return (j-0.875)/64.25
+
+
 def check_edges(vertices, edges, count):
     """Classify shared edges by polar station and height, independent of STL order."""
     rows = defaultdict(list)
@@ -50,7 +57,7 @@ def check_edges(vertices, edges, count):
         _, r, limit = target(tau*i/count)
         if abs(z-18) <= r*sin(limit)+0.001:
             rows[i].append(p)
-    assert len(rows) == count and all(len(row) == 65 for row in rows.values())
+    assert len(rows) == count and all(len(row) == 67 for row in rows.values())
     row_index = {}
     sections, contacts, diagonal, supports, arc_edges = [], [], [], [], []
     sample, spatial = [], []
@@ -60,7 +67,7 @@ def check_edges(vertices, edges, count):
         for j, p in enumerate(sorted(points, key=lambda w: w[2])):
             row_index[p] = (i, j)
             x, y, z = p
-            a = limit*(j/32-1)
+            a = limit*(2*chord(j)-1)
             rho = c+r*cos(a)
             # Keep transverse errors separate from angular station drift.
             sample.append(hypot(hypot(x,y)-rho, z-18-r*sin(a)))
@@ -80,12 +87,12 @@ def check_edges(vertices, edges, count):
             assert (i-k) % count in (1, count-1) and abs(j-l) <= 1
             if j != l:
                 diagonal.append(change)
-            elif j in (0, 64):
+            elif j in (0, 66):
                 contacts.append(change)
             else:
                 arc_edges.append(change)
-    assert len(sections) == len(diagonal) == 64*count
-    assert len(contacts) == 2*count and len(arc_edges) == 63*count
+    assert len(sections) == len(diagonal) == 66*count
+    assert len(contacts) == 2*count and len(arc_edges) == 65*count
     return {"section vertex mm": sample, "3D vertex mm": spatial,
             "across section deg": sections,
             "at contact deg": contacts, "diagonal deg": diagonal,
@@ -98,7 +105,7 @@ def report(metrics):
               "rms", round(sqrt(sum(x*x for x in values)/len(values)), 7))
     peak = {name: max(values) for name, values in metrics.items()}
     assert peak["section vertex mm"] < 0.0003
-    assert peak["across section deg"] < 1 and peak["at contact deg"] < 1
+    assert peak["across section deg"] < 0.80 and peak["at contact deg"] < 0.20
     assert peak["diagonal deg"] < 0.08 and peak["along arc deg"] < 2
     return peak
 
@@ -133,7 +140,7 @@ def binary_check(path):
                 v = directed[q,p]
                 yield p, q, degrees(atan2(hypot(*cross(u,v)), sum(x*y for x,y in zip(u,v))))
 
-    peak = report(check_edges(vertices, edges(), 384))
+    peak = report(check_edges(vertices, edges(), 480))
     assert peak["flank deg"] < 2 and peak["section vertex mm"] < 0.00005
     assert peak["3D vertex mm"] < 0.0002
 
@@ -174,8 +181,8 @@ def measure(path, count):
     for i in range(count):
         theta = tau*(i+0.5)/count
         c, r, limit = target(theta)
-        for j in range(64):
-            a = limit*((j+0.5)/32-1)
+        for j in range(66):
+            a = limit*(chord(j)+chord(j+1)-1)
             between.append(probe(c+r*cos(a), r*sin(a), a))
         # Halfway from the ideal contact to the uncut outside ring on
         # either support. These rays also exercise the reconstructed flanks.
@@ -187,7 +194,7 @@ def measure(path, count):
     mesh.free()
     metrics.update({"between mm": between, "flank mm": flank})
     peak = report(metrics)
-    assert peak["between mm"] < 0.0021 and peak["flank mm"] < 0.037
+    assert peak["between mm"] < 0.0017 and peak["flank mm"] < 0.0011
     return peak
 
 
@@ -197,8 +204,8 @@ if "--stl" in sys.argv:
 
 
 args = sys.argv[sys.argv.index("--")+1:]
-original = measure(Path(args[0]).resolve(strict=True)/"wheel.stl", 384)
-assert original["flank deg"] < 2 and original["flank mm"] < 0.008
+original = measure(Path(args[0]).resolve(strict=True)/"wheel.stl", 480)
+assert original["flank deg"] < 1.8 and original["flank mm"] < 0.0009
 if len(args) > 1:
     _, engine, folder = args
     folder = Path(folder).resolve()
@@ -210,6 +217,6 @@ if len(args) > 1:
         src.write_text(model(n), encoding="ascii")
         subprocess.run([cli, "export", src, "--out", output, "--json"],
                        capture_output=True, check=True, timeout=60)
-        refined = measure(output, max(n, 384))
+        refined = measure(output, {48: 480, 192: 576, 384: 768}[n])
         assert refined["flank deg"] < 4
     assert refined["flank mm"] < original["flank mm"]

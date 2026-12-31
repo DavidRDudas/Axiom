@@ -330,7 +330,7 @@ partial class Studio {
                 Editor(body,path);
         }catch(Exception e){Error(e.Message);}
     }
-    static readonly string[] examples={"Carriage","swept-rail","contour-wheel","window-housing","curved-flange","elbow-plate","branch-plate","flow-plate","variable-fillet","angled-bracket","mounting-block","plate-sketch","Shuttle","Meridian","Rocker","Press","Atelier","Mug","Table","Chair","Tide","HiddenPin","Crossfeed","HiddenBore","IndexConflict","RackDrive","TwinIndex","PilotDrive"};
+    static readonly string[] examples={"Carriage","swept-rail","contour-wheel","spiral-fin","window-housing","curved-flange","elbow-plate","branch-plate","flow-plate","variable-fillet","angled-bracket","mounting-block","plate-sketch","Shuttle","Meridian","Rocker","Press","Atelier","Mug","Table","Chair","Tide","HiddenPin","Crossfeed","HiddenBore","IndexConflict","RackDrive","TwinIndex","PilotDrive"};
     static string Sample(string name,string ext){return Data.Local(Path.Combine("Examples",name+ext));}
     async Task Example(string name){
         try{
@@ -340,7 +340,7 @@ partial class Studio {
         }catch(Exception e){Error(e.Message);}
     }
     void Library(){
-        Menu(libraryButton,new[]{"Linear carriage","Swept rail   ·   follow a 3D curve","Contour wheel   ·   curved supports","Window housing   ·   branch stops","Curved flange   ·   closed curve","Elbow plate   ·   inside turn","Branch plate   ·   three-way blend","Flow plate   ·   curves and blends","Variable fillet   ·   radius stations","Angled bracket   ·   face sketches","Mounting block   ·   side features","Mounting plate   ·   editable sketch","Rebound shuttle","Pendulum clock","Four-bar rocker","Mechanical press",
+        Menu(libraryButton,new[]{"Linear carriage","Swept rail   ·   follow a 3D curve","Contour wheel   ·   curved supports","Spiral fin   ·   twisted loft","Window housing   ·   branch stops","Curved flange   ·   closed curve","Elbow plate   ·   inside turn","Branch plate   ·   three-way blend","Flow plate   ·   curves and blends","Variable fillet   ·   radius stations","Angled bracket   ·   face sketches","Mounting block   ·   side features","Mounting plate   ·   editable sketch","Rebound shuttle","Pendulum clock","Four-bar rocker","Mechanical press",
             "Atelier lamps","Ceramic mug","Table","Chair","Tide still life","Hidden pin   ·   tolerance test","Crossfeed   ·   three joints","Hidden bore   ·   edge test","Free indexer   ·   collision","Rack drive   ·   linked","Twin indexers   ·   phase","Pilot drive   ·   backlash & fit"},async k=>{if(Confirm())await Example(examples[k]);});
     }
     Window Dialog(string heading,double w,double h,UIElement content){
