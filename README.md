@@ -10,19 +10,19 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
-## In development · v0.3.0-beta.2
+## Studio Preview · v0.3.0-beta.2
 
-**Round both sides of a curved rim.** In a [build from this branch](CONTRIBUTING.md#windows-desktop), open **Example library → Contour wheel → 02 Curve fillet**. Change **Midpoint radius** from 6 to 4 mm and choose **Apply finish**. The contact moves across several rows of triangles on each side while the seam stays at 2 mm. [Try the wheel](studio/README.md#fillets-across-curved-supports) · [Read its source](examples/contour-wheel.ax)
+[Get the Windows beta](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.2) · [Build from source](CONTRIBUTING.md#windows-desktop) · [Report a problem](https://github.com/DavidRDudas/Axiom/issues/new) · [Known limits](KNOWN_LIMITATIONS.md)
+
+The unsigned Windows x64 beta installs as **Axiom Studio Preview** alongside v0.2.0. If you already have a 0.3.0 preview installed, remove that preview first or try the portable ZIP. Test with a copy of your project.
+
+**Round both sides of a curved rim.** Open **Example library → Contour wheel → 02 Curve fillet**. Change **Midpoint radius** from 6 to 4 mm and choose **Apply finish**. The contact moves across several rows of triangles on each side while the seam stays at 2 mm. [Try the wheel](studio/README.md#fillets-across-curved-supports) · [Read its source](examples/contour-wheel.ax)
 
 [![The Contour wheel in Axiom Studio with the editable loop fillet in its feature history.](docs/gallery/contour-wheel.png)](examples/contour-wheel.ax)
 
 On the original wheel, the largest measured change in triangle normals across adjacent sections was 0.970°. The largest sampled surface error between sections was 0.00182 mm. These [measurements](BENCHMARKS.md#contour-wheel) apply to this mesh. Other profiles and coarser inputs can show more faceting.
 
-## Studio Preview · v0.3.0-beta.1
-
-[Get the Windows beta](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.1) · [Report a problem](https://github.com/DavidRDudas/Axiom/issues/new) · [Known limits](KNOWN_LIMITATIONS.md)
-
-The beta installs as **Axiom Studio Preview** alongside v0.2.0. If you already have a 0.3.0 preview installed, uninstall that preview first or try the portable ZIP. Test with a copy of your project.
+### More projects to try
 
 **Change a fillet along a 3D curve.** Open **Example library → Swept rail → 02 Curve fillet**. Change **Midpoint radius** from 7 to 4 mm and apply. The ends stay at 2 and 3 mm as the rail climbs and bends. [Try the controls](studio/README.md#following-a-curve) · [Read the program](examples/swept-rail.ax) · [Try a closed flange](examples/curved-flange.ax)
 

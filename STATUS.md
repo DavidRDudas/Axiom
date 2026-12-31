@@ -1,14 +1,14 @@
 # Release status
 
-## v0.3.0-beta.2 · Local candidate
+## v0.3.0-beta.2 · Public testing
 
 [Contour wheel](examples/contour-wheel.ax) carries a 2 → 6 → 2 mm fillet across multiple curved rows on both sides of a sharp rim. [Studio](studio/README.md#fillets-across-curved-supports) can edit the midpoint to 4 mm, undo it and reject a 10 mm runout without changing history. The [construction](crates/axiom-csg/src/rim/path/bands.rs) needs aligned rows and compatible planar sections. Irregular triangulations, twists and forks along curved creases remain outside its scope.
 
 [Measurements](BENCHMARKS.md#contour-wheel) on Windows found paired edges throughout the exported wheel, a maximum normal jump of 0.970° across sections and 0.961° at the contacts. The largest sampled between-section error was 0.00182 mm. Coarse 48-panel stock still reached 3.83° on the flanks. There is no global tangent continuity guarantee. PrusaSlicer and OrcaSlicer passed 1,124 offline layer checks across four examples and a shifted bracket repeat. Physical print accuracy remains unknown.
 
-The locked builds, formatting, Clippy, 497 Rust tests in each profile and 942 Studio assertions passed. The original 18 v0.2.0 examples evaluated with matching topology and outcomes. All 90 files matched between staging, ZIP and the extracted MSI. The extracted app passed its guide and sketch dialogs. These local packages are unsigned. The public preview remains [beta.1](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.1) and the stable release remains [v0.2.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.2.0).
+The local locked builds, formatting, Clippy, 497 Rust tests in each profile and 942 Studio assertions passed. The original 18 v0.2.0 examples evaluated with matching topology and outcomes. All 90 files matched between staging, ZIP and the extracted MSI. The extracted app passed its guide and sketch dialogs. The [beta.2 release](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.2) provides the unsigned Windows packages and checksums. The stable release remains [v0.2.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.2.0).
 
-Next, run the expanded [native workflow](.github/workflows/native.yml) on this candidate. It now checks seven STL exports and the wheel seam on all three platforms. The [Windows test](studio/tests/installer.ps1) adds a second install with the published v0.2.0 MSI present. Verify side-by-side use on the preview channel and the in-place upgrade on the stable channel before release. These live installation scenarios remain untested for this build.
+The [native workflow](.github/workflows/native.yml) checks seven STL exports and the wheel seam on Linux, macOS and Windows. The [Windows test](studio/tests/installer.ps1) installs the preview alongside the published v0.2.0 MSI, checks both installations and verifies that a saved project survives removal. See [the workflow runs](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml?query=branch%3Av0.3-dev) for results. Next, reproduce issues reported with beta.2 and test the in-place upgrade from v0.2.0 using a stable-channel candidate on a disposable Windows runner.
 
 ## v0.3.0-beta.1 · Public testing
 
