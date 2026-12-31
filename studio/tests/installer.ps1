@@ -88,6 +88,28 @@ if ((Get-FileHash -LiteralPath $baseline.FullName -Algorithm SHA256).Hash -ne
     'DED20B1FBECF7E99F662E50EBF8B3F043761C66F18F5E039627DE95D8E5E2EFC') {
     throw 'Unexpected v0.2.0 MSI'
 }
+function Test-StudioRegistration([IO.FileInfo]$package,[bool]$installed) {
+    $installer=New-Object -ComObject WindowsInstaller.Installer
+    $database=$installer.OpenDatabase($package.FullName,0)
+    $view=$database.OpenView("SELECT ``Value`` FROM ``Property`` WHERE ``Property`` = 'ProductCode'")
+    [void]$view.Execute()
+    $code=$view.Fetch().StringData(1)
+    $view.Close()
+    $state=$installer.ProductState($code)
+    # Windows Installer INSTALLSTATE_DEFAULT and INSTALLSTATE_UNKNOWN.
+    $expected=if($installed){5}else{-1}
+    if ($state -ne $expected) {throw "Unexpected MSI state $state for $($package.Name), expected $expected"}
+    Write-Output "MSI registration verified for $($package.Name) (installed=$installed)."
+}
+function Test-PreviousProject {
+    $model=(& "$folder/axiom.exe" solve $project --set boltSpacing=80mm --contacts --json | ConvertFrom-Json)
+    if ($LASTEXITCODE -or $model.overrides.boltSpacing -ne '80mm' -or !$model.solver.converged -or
+        !$model.contacts.complete -or $model.contacts.pairs.Count -ne 1 -or
+        $model.solver.max_hard_error_m -ne 0 -or $model.rotation.max_error_rad -ne 0) {
+        throw 'Failed to solve the v0.2.0 bearing mount with 80 mm bolt spacing'
+    }
+    Write-Output 'Saved v0.2.0 mount solved at 80 mm with zero translation and rotation error and one complete contact query.'
+}
 function Get-StableSnapshot {
     if ((Get-ItemPropertyValue -LiteralPath $stableKey -Name Version) -ne '0.2.0' -or
         (& "$stableFolder/axiom.exe" --version) -ne '0.2.0') {throw 'Stable version changed'}
@@ -100,6 +122,7 @@ function Get-StableSnapshot {
 Invoke-StudioInstaller 'i' $baseline 'baseline'
 $baselinePresent=$true
 try {
+    Test-StudioRegistration $baseline $true
     $original=Get-StableSnapshot
     $project='target/project-from-v020.ax'
     Copy-Item -LiteralPath "$stableFolder/Examples/mount.ax" -Destination $project
@@ -109,11 +132,13 @@ try {
     try {
         if ($preview -and (Compare-Object $original (Get-StableSnapshot))) {throw 'Preview changed stable files'}
         Test-StudioPayload
-        & "$folder/axiom.exe" solve $project --set boltSpacing=80mm --contacts
-        if ($LASTEXITCODE) {throw 'Failed to edit the v0.2.0 example'}
+        Test-StudioRegistration $baseline $preview
+        Test-StudioRegistration $msi $true
+        Test-PreviousProject
     } finally {
         Invoke-StudioInstaller 'x' $msi 'compatibility'
     }
+    Test-StudioRegistration $msi $false
     if ($preview -and (Compare-Object $original (Get-StableSnapshot))) {throw 'Preview removal changed stable files'}
     if ($rcBuild) {
         $upgrade=Get-Item -LiteralPath target/StudioCI/build/upgrade-test.msi
@@ -125,17 +150,20 @@ try {
                 $shortcut=$stableLink
                 $key=$stableKey
                 Test-StudioPayload
-                & "$folder/axiom.exe" solve $project --set boltSpacing=80mm --contacts
-                if ($LASTEXITCODE) {throw 'Upgraded build failed to edit the v0.2.0 example'}
+                Test-StudioRegistration $baseline $false
+                Test-StudioRegistration $upgrade $true
+                Test-PreviousProject
             }
         } finally {
             Invoke-StudioInstaller 'x' $upgrade 'upgrade-rc'
         }
+        Test-StudioRegistration $upgrade $false
         Write-Output 'Rehearsed stable upgrade with the release candidate payload.'
     }
 } finally {
     if ($baselinePresent) {Invoke-StudioInstaller 'x' $baseline 'baseline'}
 }
+Test-StudioRegistration $baseline $false
 foreach($item in $folder,$shortcut,$stableFolder,$stableLink) {
     if (Test-Path -LiteralPath $item) {throw "Files remained after uninstall at $item"}
 }

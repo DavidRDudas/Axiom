@@ -1,6 +1,16 @@
 # Release status
 
-## v0.3.0-rc.1 · Local release candidate
+## v0.3.0 · Stable
+
+[Axiom v0.3.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0) adds planar sketches, feature history, editable extrusions, sketch constraints, variable-radius fillets and STL export. See the [release notes](docs/release-v0.3.0.md) for installation and examples. The unsigned Windows x64 MSI upgrades stable v0.2.0 in place. Preview remains a separate installation.
+
+The [local stable build](BENCHMARKS.md#v030--stable-build-checks) passed 500 Rust tests in both debug and release, 960 Studio assertions and the 18 original v0.2.0 projects. Studio's 22 STLs and 29 OBJs matched RC.1. All 27 GLBs matched after accounting for the generator version. The release and candidate use the same geometry code.
+
+The [native workflow](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml?query=branch%3Amain) runs Linux, macOS and Windows. Windows verifies the published v0.2.0 MSI by SHA-256, installs it, upgrades it with the new stable MSI, checks both product registrations, edits a saved project and verifies its hash after uninstall. The release uses the MSI, portable ZIP and checksum manifest tested together by the Windows runner.
+
+**Next measurement.** Print the wheel and fin with recorded orientation and bed adhesion settings. Compare measured sections against the source profiles and the sliced contours. The current [offline checks](BENCHMARKS.md#offline-layer-checks-on-the-candidate) cannot establish physical tolerances. PrusaSlicer warned of low bed adhesion on the upright fin. The sampled blends retain measurable normal changes.
+
+## v0.3.0-rc.1 · Release candidate
 
 [Spiral fin](examples/spiral-fin.ax) rounds a 65° twisted loft with unevenly spaced flank samples. In [Studio](studio/README.md#spiral-fin), edit the middle radius from 6 to 4 mm, try an oversized 10 mm edit, then undo and redo. The engine recovers transverse sections through irregular triangles and joins them to the original outer edges. It needs an unambiguous crease, an ordered far boundary and one material per flank. Rebuilding can move interior samples. Holes, forks and section reversals remain outside this fit.
 
@@ -8,7 +18,7 @@
 
 Both locked profiles passed 500 Rust tests each. Studio passed 960 assertions. All 91 files matched between staging, portable ZIP and both extracted MSI payloads. The extracted app passed the first project and sketch checks. [Two slicers](BENCHMARKS.md#offline-layer-checks-on-the-candidate) passed 2,084 offline layer comparisons. PrusaSlicer warned about low bed adhesion on the upright fin. There is no physical print result.
 
-**Next release check.** Run the candidate through [GitHub Actions](.github/workflows/native.yml) on Linux, macOS and Windows. The disposable Windows job should install and remove Preview beside v0.2.0, then [rehearse the stable upgrade](studio/tests/installer.ps1) and verify the saved project. Local checks covered MSI metadata and extraction only. Review the results and incoming reports before switching to the final version, rerunning the checks and publishing. The latest public preview is [beta.2](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.2) and [v0.2.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.2.0) remains stable.
+The [hosted RC.1 run](https://github.com/DavidRDudas/Axiom/actions/runs/53048418613) passed 500 Rust tests on each of Linux, macOS and Windows, plus 960 Studio assertions on Windows. The disposable Windows job installed and removed Preview alongside v0.2.0, then rehearsed the stable upgrade using a separate test MSI with the candidate payload. The saved project survived removal.
 
 ## v0.3.0-beta.2 · Public testing
 

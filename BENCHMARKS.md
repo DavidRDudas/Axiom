@@ -1,5 +1,16 @@
 # Verification history
 
+## v0.3.0 · Stable build checks
+
+The stable build uses the same modeling and export code as [RC.1](#spiral-fin). The Windows package returns to the stable installation path. Packaging versions, customer instructions and upgrade verification changed.
+
+- On Windows x64, formatting and Clippy passed with warnings denied. The locked workspace passed 500 tests in each of debug and release. The release build included all binaries and examples. Studio passed 960 assertions.
+- The independent GLB and OBJ reader checked 184 objects across 27 Studio pairs. Directed edges paired, volumes were positive and the maximum position discrepancy was 7.49 × 10⁻⁹ m. Compared with the local RC.1 run, all 22 STL files and all 29 OBJ files matched byte for byte. All 27 GLBs had identical binary payloads and the same JSON after accounting for the new generator version. The separate mug workflow gave the same result.
+- With contact queries enabled the 2 m table, chair and −74° atelier solved 10, 120 and 946 pairs with complete coverage. Maximum translation residuals were 5.56, 5.56 and 2.78 × 10⁻¹⁷ m, all with zero rotation error. The 320 × 196 atelier PNG at four samples and seed 27 matched RC.1. The stdio session completed 14 calls.
+- The NVIDIA GeForce RTX 3080 Ti on Vulkan passed the 386 × 254 comparisons with 0.387–0.539 s setup. The 640 × 480 preview took 0.474 s setup and 1.954 s for 120 frames. These are local desktop measurements.
+- All 91 files in the locally built portable ZIP matched the extracted MSI. The shipping entry point passed its guide and sketch dialogs. The extracted CLI reproduced the eight reference STLs, matched v0.2.0 topology and evaluation results on 358 parts from 18 examples, and solved the previous bearing mount at 80 mm with a complete contact query.
+- The [hosted Windows test](studio/tests/installer.ps1) checks the v0.2.0 MSI against its published SHA-256, installs it on a disposable runner, copies a project outside the installation, and runs the upgrade. For stable builds it checks the old product has been deregistered, the new product is installed, all files match the ZIP and the shortcut resolves. It edits the saved mount, checks both residuals and contact coverage, removes Studio and checks the saved project hash. See [native test runs](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml?query=branch%3Amain) for hosted results.
+
 ## v0.3.0-rc.1 · Windows x64
 
 ### Spiral fin

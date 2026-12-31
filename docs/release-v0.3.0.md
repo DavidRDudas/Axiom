@@ -1,6 +1,6 @@
-# Axiom v0.3.0 · Release candidate
+# Axiom v0.3.0
 
-**Sketch a part, edit its features and export a millimetre STL.** The candidate adds 2D sketching, face selection, feature history and variable-radius fillets to Axiom Studio.
+**Sketch a part, edit its features and export a millimetre STL.** Version 0.3.0 adds 2D sketching, face selection, editable feature history and variable-radius fillets to Axiom Studio.
 
 [![A 65° twisted fin with a rounded crest in Axiom Studio](gallery/spiral-fin.png)](../examples/spiral-fin.ax)
 
@@ -13,11 +13,13 @@
 
 ## Windows x64
 
-RC.1 uses **Axiom Studio Preview**. It can coexist with stable v0.2.0. To replace a previous 0.3.0 preview, remove that preview before running the new MSI, or extract the entire portable ZIP to a fresh folder and open **Axiom Studio.exe**. The builds require .NET Framework 4.8 and are unsigned. Compare the SHA-256 of the downloaded file with the corresponding entry in `SHA256SUMS.txt`.
+- **[Windows installer](https://github.com/DavidRDudas/Axiom/releases/download/v0.3.0/AxiomStudio-v0.3.0-windows-x64.msi)** upgrades v0.2.0 in place. Close Studio first. Launch **Axiom Studio** from Start. **Axiom Studio Preview** remains a separate installation.
+- **[Portable ZIP](https://github.com/DavidRDudas/Axiom/releases/download/v0.3.0/AxiomStudio-v0.3.0-windows-x64.zip)** opens without installation. Extract the entire ZIP to a fresh folder and run **Axiom Studio.exe** there.
+- Both packages require .NET Framework 4.8 and are unsigned. Use `Get-FileHash` in PowerShell to compare your download with [SHA256SUMS.txt](https://github.com/DavidRDudas/Axiom/releases/download/v0.3.0/SHA256SUMS.txt).
 
-Keep projects outside the installation folder and test with copies. The final v0.3.0 installer is intended to upgrade stable v0.2.0 in place. That transaction still awaits a disposable Windows run. The candidate uses a separate install location. For Linux and macOS, [build the CLI from source](../README.md#build-from-source).
+Keep projects outside the installation folder and back them up before upgrading. On Linux and macOS, [build the CLI from source](../README.md#build-from-source).
 
-## What to check
+## Surface quality and limits
 
 The [Contour wheel](../examples/contour-wheel.ax) now shows a maximum measured contact normal change of 0.176°, down from 0.961° in beta.2. It uses 34.9% more triangles. Shared positions close seams. Faceting remains, particularly on coarse inputs. A rebuilt curved flank can move inside its retained boundary. See [measurements](../BENCHMARKS.md#spiral-fin) and [known limitations](../KNOWN_LIMITATIONS.md).
 

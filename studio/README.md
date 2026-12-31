@@ -1,10 +1,10 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-rc.1 · MIT
+Windows x64 · v0.3.0 · MIT
 
-This release candidate installs separately from stable Studio. Remove any earlier 0.3.0 preview before running the MSI, or use the portable ZIP. Work on copies of your projects. To [report a problem](https://github.com/DavidRDudas/Axiom/issues/new), include the version, the steps you took, the expected result and what happened. Share only project data you can make public.
+The MSI upgrades Axiom Studio v0.2.0 in place. Axiom Studio Preview installs separately. Close Studio before upgrading and keep a backup of your projects outside the installation folder. To [report a problem](https://github.com/DavidRDudas/Axiom/issues/new), include the version, the steps you took, the expected result and what happened. Share only project data you can make public.
 
-Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
+Run the MSI to install **Axiom Studio** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
 ## From sketch to STL
 
@@ -112,7 +112,7 @@ Open **Example library → Spiral fin → 02 Curve fillet**. The [fin](../exampl
 
 1. Change **Midpoint radius** to **4** and choose **Apply finish**. Orbit the part to see how the narrow crest changes while both end radii stay fixed.
 2. Reopen the finish and try **10**. The fillet needs more room than the flanks provide. The 4 mm edit stays in place. Undo restores 6 mm and redo returns to 4 mm.
-3. Save a copy of the project to keep the editable feature. Export **3D print** to inspect a millimetre STL in your slicer.
+3. Save a copy of the project to keep the editable feature. Export **3D print** to inspect a millimetre STL in your slicer. PrusaSlicer flagged low bed adhesion for this fin in its upright orientation. Review placement and brim settings before printing.
 
 For irregular triangle patterns, **Follow curve** traces sections through the faces on each side. Each section must reach a single outer boundary in order. The rebuilt flanks can move inside those boundaries. Inspect the whole edited region.
 

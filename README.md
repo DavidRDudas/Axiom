@@ -4,33 +4,31 @@
 
 Axiom is a programmable 3D modeling engine written in Rust. The same editable `.ax` source drives a Windows desktop app, a command-line tool and a local MCP server for AI agents.
 
-[Download Studio for Windows](https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/AxiomStudio-v0.2.0-windows-x64.msi) · [Build from source](#build-from-source) · [Explore examples](examples/) · [Connect an agent](docs/agent.md) · [MIT license](LICENSE)
+[Download Studio for Windows](https://github.com/DavidRDudas/Axiom/releases/download/v0.3.0/AxiomStudio-v0.3.0-windows-x64.msi) · [Build from source](#build-from-source) · [Explore examples](examples/) · [Connect an agent](docs/agent.md) · [MIT license](LICENSE)
 
 [![Two articulated desk lamps rendered in Axiom. The teal lamp bends at the elbow while the orange lamp stays in place.](docs/gallery/atelier.gif)](examples/atelier.ax)
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
-## Release candidate · v0.3.0-rc.1
+## New in v0.3.0
 
-**Round the edge of a twisted part.** [Build Studio from this branch](CONTRIBUTING.md#windows-desktop) and open **Example library → Spiral fin → 02 Curve fillet**. The fin turns 65° over 96 mm. Reduce the midpoint radius from 6 to 4 mm and watch the crest narrow while the ends stay at 2 and 3 mm. [Try the edit](studio/README.md#spiral-fin) · [Read the source](examples/spiral-fin.ax)
+[Windows installer](https://github.com/DavidRDudas/Axiom/releases/download/v0.3.0/AxiomStudio-v0.3.0-windows-x64.msi) · [Portable ZIP](https://github.com/DavidRDudas/Axiom/releases/download/v0.3.0/AxiomStudio-v0.3.0-windows-x64.zip) · [Release notes](docs/release-v0.3.0.md) · [Report a problem](https://github.com/DavidRDudas/Axiom/issues/new) · [Known limits](KNOWN_LIMITATIONS.md)
+
+**Sketch a part and export it for printing.** Draw on a flat face, extrude a pad, cut a pocket and adjust the dimensions through feature history. [Build a mounting plate](studio/README.md#from-sketch-to-stl) to try margin repair and export a binary STL in millimetres.
+
+**Round the edge of a twisted part.** In Studio, open **Example library → Spiral fin → 02 Curve fillet**. The fin turns 65° over 96 mm. Reduce the midpoint radius from 6 to 4 mm and watch the crest narrow while the ends stay at 2 and 3 mm. [Try the edit](studio/README.md#spiral-fin) · [Read the source](examples/spiral-fin.ax)
 
 [![Axiom Studio displaying the Spiral fin with its curved crest and editable feature history.](docs/gallery/spiral-fin.png)](studio/README.md#spiral-fin)
 
 **Printing the fin?** PrusaSlicer warned of low bed adhesion in the upright orientation. Review placement and brim settings in your slicer. [Both slicers completed the layer checks](BENCHMARKS.md#offline-layer-checks-on-the-candidate). Physical printing remains untested.
 
-The candidate follows unevenly spaced triangles on both sides of a crease. On the Contour wheel, the largest measured change in triangle normals where the fillet meets a flank fell from 0.961° to 0.176°. The mesh grew from 86,400 to 116,544 triangles. [See the measurements and limits](BENCHMARKS.md#spiral-fin).
-
-## Public preview · v0.3.0-beta.2
-
-[Get the Windows beta](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0-beta.2) · [Build from source](CONTRIBUTING.md#windows-desktop) · [Report a problem](https://github.com/DavidRDudas/Axiom/issues/new) · [Known limits](KNOWN_LIMITATIONS.md)
-
-The unsigned Windows x64 beta installs as **Axiom Studio Preview** alongside v0.2.0. If you already have a 0.3.0 preview installed, remove that preview first or try the portable ZIP. Test with a copy of your project.
+The fillet follows unevenly spaced triangles on both sides of a crease. On the Contour wheel, the largest measured change in triangle normals where the fillet meets a flank fell from 0.961° to 0.176°. The mesh grew from 86,400 to 116,544 triangles. [See the measurements and limits](BENCHMARKS.md#spiral-fin).
 
 **Round both sides of a curved rim.** Open **Example library → Contour wheel → 02 Curve fillet**. Change **Midpoint radius** from 6 to 4 mm and choose **Apply finish**. The contact moves across several rows of triangles on each side while the seam stays at 2 mm. [Try the wheel](studio/README.md#fillets-across-curved-supports) · [Read its source](examples/contour-wheel.ax)
 
 [![The Contour wheel in Axiom Studio with the editable loop fillet in its feature history.](docs/gallery/contour-wheel.png)](examples/contour-wheel.ax)
 
-On the original wheel, the largest measured change in triangle normals across adjacent sections was 0.970°. The largest sampled surface error between sections was 0.00182 mm. These [measurements](BENCHMARKS.md#contour-wheel) apply to this mesh. Other profiles and coarser inputs can show more faceting.
+On the wheel, the largest measured change in triangle normals across adjacent sections was 0.775°. The largest sampled surface error between sections was 0.00142 mm. These [measurements](BENCHMARKS.md#wheel-contact-comparison) apply to this mesh. Other profiles and coarser inputs can show more faceting.
 
 ### More projects to try
 
@@ -46,7 +44,7 @@ On the original wheel, the largest measured change in triangle normals across ad
 - [Flow plate](examples/flow-plate.ax) has editable arcs and splines. Drag a cubic handle or change the arc rise. Add a conflicting dimension to [see which rules disagree](docs/gallery/curve-diagnosis.png).
 - [Angled bracket](examples/angled-bracket.ax) carries a [boss and bore](docs/gallery/sketch-boundary.png) on a sloped wall. Try [stacked pads](examples/mounting-block.ax) or [automatic margin repair](docs/gallery/sketch-repair.png).
 
-The stable installer below remains at v0.2.0. To export the rail from this checkout, choose a fresh filename.
+To export the rail from the command line, choose a fresh filename.
 
 ```sh
 cargo run --locked --release -- export examples/swept-rail.ax --out target/swept-rail.stl --json
@@ -54,13 +52,13 @@ cargo run --locked --release -- export examples/swept-rail.ax --out target/swept
 
 ## Try it in Studio
 
-**[Axiom v0.2.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.2.0)** · [Portable ZIP](https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/AxiomStudio-v0.2.0-windows-x64.zip) · [Checksums](https://github.com/DavidRDudas/Axiom/releases/download/v0.2.0/SHA256SUMS.txt) · [Native tests](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml)
+**[Axiom v0.3.0](https://github.com/DavidRDudas/Axiom/releases/tag/v0.3.0)** · [Portable ZIP](https://github.com/DavidRDudas/Axiom/releases/download/v0.3.0/AxiomStudio-v0.3.0-windows-x64.zip) · [Checksums](https://github.com/DavidRDudas/Axiom/releases/download/v0.3.0/SHA256SUMS.txt) · [Native tests](https://github.com/DavidRDudas/Axiom/actions/workflows/native.yml)
 
 Build a [bearing mount](examples/mount.ax) in the guided first project. Click the dimension in the viewport, move the bolt holes, then cut the bore through the collar and base. Inspect the meshes and save an editable model. Drag a parameter label to preview a new value. Press Enter to apply or Escape to discard.
 
 [![Axiom Studio showing a bearing mount with the 72 mm bolt spacing called out above its two mounting holes](docs/gallery/first-project.png)](studio/README.md#first-project)
 
-Run the MSI and open **Axiom Studio** from Start. For portable use, extract the whole ZIP and run **Axiom Studio.exe**. Both Windows x64 builds are unsigned and require .NET Framework 4.8. Studio Preview installs separately. To try a simulation, open **Example library → Linear carriage**.
+The MSI upgrades v0.2.0 in place. Keep your projects outside the installation folder. Open **Axiom Studio** from Start. For portable use, extract the whole ZIP and run **Axiom Studio.exe**. Both Windows x64 builds are unsigned and require .NET Framework 4.8. Studio Preview installs separately. To try a simulation, open **Example library → Linear carriage**.
 
 The [Studio guide](studio/README.md) covers exact dimensions, navigation, simulation and rendering. No terminal or AI account is required.
 
@@ -69,7 +67,7 @@ The [Studio guide](studio/README.md) covers exact dimensions, navigation, simula
 Use current stable Rust and Cargo. On Windows use the MSVC toolchain or install the GNU binutils for your Rust target. CPU modeling, checks and final renders work headlessly. Interactive preview requires a compatible GPU.
 
 ```sh
-git clone --branch v0.2.0 https://github.com/DavidRDudas/Axiom.git
+git clone --branch v0.3.0 https://github.com/DavidRDudas/Axiom.git
 cd Axiom
 cargo build --locked --release --workspace --bins --examples
 cargo run --locked --release -- solve examples/atelier.ax --set sea__bend=-74deg --contacts

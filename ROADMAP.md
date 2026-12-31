@@ -4,7 +4,7 @@
 
 The release includes the parametric modeler, assembly solver, CPU renderer, interactive GPU preview, local MCP server, hybrid geometry, game-asset export, procedural worlds, motion experiments and a Windows editor. The [examples](examples/) exercise individual capabilities. The CLI and language are still evolving.
 
-## v0.3.0 release candidate
+## v0.3.0
 
 [Release notes and upgrade instructions](docs/release-v0.3.0.md)
 
@@ -12,11 +12,11 @@ The release includes the parametric modeler, assembly solver, CPU renderer, inte
 
 [Swept rail](examples/swept-rail.ax) and [Curved flange](examples/curved-flange.ax) follow open and closed creases on tessellated surfaces. The [window housing](examples/window-housing.ax) ends three branches on a shelf and one at a side opening.
 
-The [Contour wheel](examples/contour-wheel.ax) carries a changing radius over multiple rows on both flanks. [Section and layer checks](BENCHMARKS.md#contour-wheel) measure the wheel against circular profiles and compare four parts in two slicers.
+The [Contour wheel](examples/contour-wheel.ax) carries a changing radius over multiple rows on both flanks. [Section and layer checks](BENCHMARKS.md#wheel-contact-comparison) measure the wheel against circular profiles and compare five parts in two slicers.
 
 [Spiral fin](examples/spiral-fin.ax) adds a 65° twisted loft with irregularly sampled curved sides. The [STL checks](BENCHMARKS.md#spiral-fin) measure the contacts, changes across sections and deviation between vertices.
 
-Before promoting v0.3.0, run the candidate through the native workflow on Windows, macOS and Linux. On the disposable Windows runner verify Preview alongside v0.2.0 and rehearse the stable upgrade using the same payload. Review reproducible reports, especially edits that invalidate earlier features. Repeat on the final version and distribute only the tested stable packages and checksums. A measured print would establish a separate physical baseline.
+The [Windows installation checks](studio/tests/installer.ps1) cover the upgrade from v0.2.0 and editing a saved project. A measured print of the wheel and fin would establish a separate physical baseline.
 
 ## v0.2.0
 
