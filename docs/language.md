@@ -15,6 +15,18 @@ call      = name "(" [expr ("," expr)*] ")"
 
 A binding is immutable. Only earlier names are visible. One statement per line, with continuation inside parentheses or before a pipe. A hash starts a line comment. Explicit emit selects output parts, otherwise unconsumed meshes are shown in declaration order. Parameters are numeric. A pipe inserts its left side as the first argument. Lengths use m, cm or mm and angles use deg or rad. Unadorned numbers in length or rotation slots mean metres or degrees. Arithmetic retains dimensions. No file access, host evaluation, loops or recursive template expansion. Use `axiom spec` for the operation list.
 
+## Variable rim blends
+
+`blend_rim(mesh, count, start, mid, end, junction, foot, x0, y0, z0, ...)` rebuilds a prismatic boundary in place. Supply the complete outer cap as 3 to 32 XYZ points, counterclockwise as seen from outside. Omit the repeated closing point. The first `count` consecutive edges are active, starting at the first point. Choose at least two. Lengths share the coordinates of the input mesh. The solver derives the cap normal and stock depth from this selection.
+
+```text
+stock = extrude(20mm, -56mm,-29mm, 56mm,-29mm, 56mm,29mm, -56mm,29mm)
+part = blend_rim(stock, 2, 2mm,6mm,3mm, 10mm,4mm,
+    -56mm,20mm,29mm, 56mm,20mm,29mm, 56mm,20mm,-29mm, -56mm,20mm,-29mm)
+```
+
+The first two fillets share a 6 mm radius. The upright between them changes from 10 mm at the junction to 4 mm at the foot. For miters, set both upright radii to zero. A full loop needs matching start and end radii. See [the Studio guide](../studio/README.md#branches-and-inside-turns) for spacing, stock and branch restrictions. Input and output geometry are tessellated.
+
 ## Fields and parametric solids
 
 ```text

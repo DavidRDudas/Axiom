@@ -5,8 +5,8 @@ using System.Windows;
 using System.Windows.Media.Media3D;
 
 namespace AxiomStudio {
-// A consecutive run of edges from the outer loop of a convex cap. The
-// offset sections clip all selected sides together, including the seam.
+// Traverse the actual cap in pick order. Keep version 4's convex mask
+// for existing constant runs. Coupled runs use the native surface builder.
 sealed class EdgeRun {
     public readonly Plane3 Cap;
     public readonly int Count;
@@ -25,6 +25,17 @@ sealed class EdgeRun {
         var cap=new Plane3{N=src.N,O=src.O,Span=src.Span};
         cap.Loops.Add(loop.Skip(start).Concat(loop.Take(start)).ToList());
         return cap;
+    }
+    public bool Closed {get{return Count==Loop.Count;}}
+    public double TurnAt(int i){
+        int n=Loop.Count;
+        return Vector.CrossProduct(Loop[i]-Loop[(i+n-1)%n],Loop[(i+1)%n]-Loop[i]);
+    }
+    public bool Reflex {get{return Enumerable.Range(0,Loop.Count).Any(i=>TurnAt(i)<0);}}
+    public Vector3D Station(double t){
+        double pos=t*Count;
+        int i=Math.Min(Count-1,(int)pos);
+        return Cap.World(Loop[i]+(Loop[(i+1)%Loop.Count]-Loop[i])*(pos-i));
     }
     public string Save(){return Count+" "+Plane3.F(Junction)+" "+Cap.Save();}
     public static EdgeRun Load(string[] a){
@@ -66,12 +77,13 @@ sealed class EdgeRun {
         }
         return result;
     }
-    public void Check(Blend3 edge,EdgeFinish style,double size){
+    public void Check(Blend3 edge,EdgeFinish style,double size,bool coupled=false){
         if(Cap.Loops.Count!=1||Loop.Count>32||Count<2||Count>Loop.Count||edge.Count!=0||edge.Inside||
             (edge.N-Cap.N).Length>1e-6||(Cap.World(Loop[0])-edge.A).Length>1e-5||
             (Cap.World(Loop[1])-edge.B).Length>1e-5||Math.Abs(edge.Turn-Math.PI/2)>1e-6)
-            throw new ArgumentException("Choose consecutive outside edges on a convex face with perpendicular walls.");
+            throw new ArgumentException("Choose consecutive outside edges on a cap with perpendicular walls.");
         if(!(size>=.01&&size<Cap.Span-.001))throw new ArgumentException("Use a setback smaller than the supporting depth.");
+        if(coupled)return;
         if(Junction!=0&&(style!=EdgeFinish.Fillet||Junction<size*1.01||Junction>10000))
             throw new ArgumentException("Use a junction radius at least 1% larger than the edge radius, or zero for a miter.");
         Section(size,0);
@@ -119,7 +131,30 @@ sealed class EdgeRun {
 
 sealed partial class SketchFeature {
     public EdgeRun Chain;
-    public double MiddleRadius,EndRadius;
+    public double MiddleRadius,EndRadius,FootRadius;
+    public bool Coupled {get{return Chain!=null&&Corner==EdgeFinish.Fillet&&(Variable||FootRadius!=0||Chain.Reflex);}}
+    public double BranchEnd {get{return FootRadius==0?Chain.Junction:FootRadius;}}
+    public string RimProgram(string input){
+        var xyz=Chain.Loop.Select(p=>Chain.Cap.World(p)).SelectMany(p=>new[]{p.X,p.Y,p.Z});
+        var values=new[]{CornerSize,Variable?MiddleRadius:CornerSize,Variable?EndRadius:CornerSize,
+            Chain.Junction,BranchEnd}.Concat(xyz);
+        return "blend_rim("+input+", "+Chain.Count+", "+String.Join(", ",values.Select(v=>Plane3.F(v)+"mm"))+")";
+    }
+    void CheckRim(){
+        double r0=CornerSize,mid=Variable?MiddleRadius:r0,r1=Variable?EndRadius:r0;
+        if(Chain.Closed&&r0!=r1)throw new ArgumentException("The first and last radii of a closed rim must agree.");
+        if(new[]{r0,mid,r1}.Any(r=>!(r>=.01&&r<=10000&&r<Chain.Cap.Span-.001)))
+            throw new ArgumentException("Each radius must be at least 0.01 mm and smaller than the stock depth.");
+        if(Chain.Junction==0&&FootRadius==0)return;
+        if(!(Chain.Junction>=.01&&Chain.Junction<=10000&&BranchEnd>=.01&&BranchEnd<=10000))
+            throw new ArgumentException("Use positive branch radii or set the junction to zero for a miter.");
+        for(int i=Chain.Closed?0:1;i<Chain.Count;i++){
+            double t=2.0*i/Chain.Count;
+            double local=t<=1?r0+(mid-r0)*t:mid+(r1-mid)*(t-1);
+            if(Chain.TurnAt(i)>0&&Chain.Junction<1.01*local)
+                throw new ArgumentException("Junction radius at corner "+(i+1)+" must be at least "+Data.F(Math.Ceiling(local*1010)/1000)+" mm.");
+        }
+    }
     public bool Variable {get{return MiddleRadius!=0||EndRadius!=0;}}
     public double RadiusAt(double t){
         if(!Variable)return CornerSize;
@@ -129,10 +164,12 @@ sealed partial class SketchFeature {
     }
     public void CheckFinish(){
         Blend.Check(Corner,CornerSize);
-        if(Chain!=null)Chain.Check(Blend,Corner,CornerSize);
+        if(Chain!=null)Chain.Check(Blend,Corner,CornerSize,Coupled);
+        if(Coupled){CheckRim();return;}
+        if(FootRadius!=0)throw new ArgumentException("A branch needs a connected fillet.");
         if(!Variable)return;
         if(Corner!=EdgeFinish.Fillet||Chain!=null||Blend.Count!=0)
-            throw new ArgumentException("Variable radii need one straight fillet edge.");
+            throw new ArgumentException("Variable radii need a straight edge or a connected fillet.");
         Blend.Check(Corner,MiddleRadius);Blend.Check(Corner,EndRadius);
         Blend3.Intervals(RadiusAt);
         if(Math.Min(Math.Min(CornerSize,EndRadius),MiddleRadius)<.01)

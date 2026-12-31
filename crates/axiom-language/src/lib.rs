@@ -266,6 +266,33 @@ fn call(
                 .collect::<Check<Vec<_>>>()?;
             geo::sweep(&profile(&args[..n])?, &path)
         }
+        ("blend_rim", [solid, count, start, mid, end, junction, foot, args @ ..]) => {
+            let n = count.scalar()?;
+            if n.fract() != 0.
+                || !(2.0..=32.0).contains(&n)
+                || !args.len().is_multiple_of(3)
+                || args.len() > 96
+            {
+                return Err(
+                    "blend_rim expects a run length in 2..32 and the outer XYZ loop".into(),
+                );
+            }
+            let loop_points = args
+                .as_chunks::<3>()
+                .0
+                .iter()
+                .map(|[x, y, z]| Ok(Point::new(x.length()?, y.length()?, z.length()?)))
+                .collect::<Check<Vec<_>>>()?;
+            axiom_csg::blend_rim(
+                solid.mesh()?,
+                &loop_points,
+                axiom_csg::RimBlend {
+                    count: n as usize,
+                    radii: [start.length()?, mid.length()?, end.length()?],
+                    upright: [junction.length()?, foot.length()?],
+                },
+            )
+        }
         ("loft", [count, args @ ..]) => {
             let n = 2 * count.segments()? + 1;
             if !args.len().is_multiple_of(n) {

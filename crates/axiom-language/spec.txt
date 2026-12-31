@@ -22,6 +22,9 @@ extrude(height, x0,v0, x1,v1, ...) uses a simple CCW (X,-Z) polygon.
 arc_tube(bendRadius,tubeRadius,angle,steps,sides) sweeps about Z around +X.
 union(a,b,...), difference(a,b,...), intersection(a,b,...) require closed solids.
 Floating-point CSG. Inspect --json for backend tolerances. 128 operations max.
+blend_rim(mesh,count,start,mid,end,junction,foot,x0,y0,z0,...) rounds the first
+count edges of a CCW prismatic cap. Supply the complete XYZ boundary. Zero
+junction and foot give miters. A closed run needs matching end radii.
 loft(n, height,x1,v1,...,xn,vn, height2,...), two or more sections.
 sweep(n, x1,v1,...,xn,vn, x,y,z, x2,y2,z2,...) along an open path.
 bevel(height,width, x1,v1,...) bevels both rims of a convex extrusion.

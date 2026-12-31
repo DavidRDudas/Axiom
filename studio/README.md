@@ -1,6 +1,6 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-dev.4 · MIT
+Windows x64 · v0.3.0-dev.5 · MIT
 
 Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
@@ -72,10 +72,22 @@ To draw a new contour choose **Sketch → Polygon** and click the knots in order
 In **Flow plate**, select **05 Fillet × 4** to edit the 6 mm top radius and 11 mm upright radius. For a new part, try a rectangular extrusion 100 × 60 × 16 mm. Enable **Faces**, pick the top near the desired starting edge and click **Fillet or chamfer edge**.
 
 1. Choose a run under **Apply to**. The count includes the starting edge. The cyan lines show the selected run. **Entire rim** closes the last junction too.
-2. Set **Size** to 5 mm. A **Junction radius** of zero makes the two trimmed surfaces meet at a miter. Enter 9 mm to round the vertical corners through the entire depth. Use a junction radius at least 1% larger than the edge radius. Connected chamfers use miters.
+2. Set **Size** to 5 mm. A **Junction radius** of zero makes the two trimmed surfaces meet at a miter. Enter 9 mm to round the vertical corners through the entire depth. At each outside turn use a junction radius at least 1% larger than the local edge radius. Connected chamfers use miters.
 3. Choose **Apply finish**. The entire run becomes one history entry. A single undo restores every edge.
 
 For changing radii, open **Example library → Variable fillet** and select **02 Variable fillet**. The [example](../examples/variable-fillet.ax) uses 2, 6 and 3 mm. On a new straight edge choose **Single edge → Fillet → Variable**. **Size** sets the start radius. Set **Midpoint radius** and **End radius** independently. The endpoint coordinates identify the direction. The radius eases between stations and stays positive.
+
+## Branches and inside turns
+
+Open **Example library → Elbow plate**. Select **05 Blend × 6**. Change **Foot radius** from 4 to 7 mm, then choose **Apply finish**. Orbit the plate to see how the six upright edges change while the 10 mm junctions stay put. One undo restores the previous feature. The [elbow](../examples/elbow-plate.ax) has three bores and one inside turn. Rounding the upright at that turn adds material in the notch.
+
+For an open run, select **04 Blend × 2** in [Branch plate](../examples/branch-plate.ax). To build your own, start with a rectangular extrusion 112 × 58 × 20 mm. Enable **Faces**, pick the top near the first edge and open **Fillet or chamfer edge**.
+
+1. Select **Fillet**, **Next 2 edges**, then **Variable**. Cyan marks the run. Set **Size** to 2, **Midpoint radius** to 6 and **End radius** to 3 mm. The shared corner gets the 6 mm radius.
+2. Leave **Junction radius** at zero for a miter. For a three-way transition enter 10 mm. The gold dashed lines identify the uprights. Enter **Foot radius** of 4 mm to narrow the round toward the opposite cap. Leaving the field blank keeps each upright at the junction radius.
+3. Choose **Apply finish**. To make a closed run instead, select **Entire rim**. Its end radius follows **Size** so the seam closes. Branch settings apply to every shared corner in the run.
+
+The midpoint is halfway by **edge count**. For an odd count it sits halfway along the middle side. Vertex radii follow the two linear ramps between the three settings. Between consecutive stations the radius eases in and out, reaching zero slope at each junction. The upright changes from foot to junction below the rim. On outside turns its junction radius must exceed the local rim radius by at least 1%. Reduce the radii if the finish reaches another edge or an opening. A failed rebuild preserves the prior solid.
 
 ## Diagnose a sketch
 
@@ -85,9 +97,9 @@ A locally redundant rule adds no independent constraint at this solution. A part
 
 ## Preview limits
 
-Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. A single edge finish supports a straight boundary or a regular circular loop meeting a cylinder or cone. Connected runs require a convex outer cap bounding the part, at most 32 sides and perpendicular walls along the selected run. Arbitrary branching networks, blends across free-form surfaces and changing radii around a closed rim remain unsupported.
+Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. A single edge finish supports a straight boundary or a regular circular loop meeting a cylinder or cone. Connected runs use up to 32 sides on one outer cap. The native variable and inside-turn operation requires a prismatic exterior with uninterrupted perpendicular walls to the opposite face. Bores and blind pockets may stay inside it. The affected planar faces each need one material. The older constant convex tool also works on some parts with different wall depths. Upright branches join two adjacent rim edges. Free-form surfaces, interior hole loops and arbitrary networks across several caps remain unsupported.
 
-The editor samples arcs and cubic spans into at most 512 contour points. Its 0.025 mm chord tolerance applies to individual sketch spans. Variable fillets use 17 to 257 loft sections with a 0.005 mm interpolation bound on the radius function. Angular tessellation, Boolean operations and file conversion introduce additional error. These settings do not specify a manufacturing tolerance. Inspect internal obstructions, the ends of blends and the sliced part.
+The editor samples arcs and cubic spans into at most 512 contour points. Its 0.025 mm chord tolerance applies to individual sketch spans. A single variable fillet uses 17 to 257 loft sections. Connected blends use up to 128 intervals per radius span. Both bound interpolation of the radius function to 0.005 mm. Angular tessellation, Boolean operations and file conversion introduce additional error. These settings do not specify a manufacturing tolerance. Inspect internal obstructions, the ends of blends and the sliced part.
 
 Stable polygon walls and pad ends can follow edits. Rebuilds can reject a changed attachment when its reference no longer matches. Keep a copy before rewriting generated source outside Studio.
 

@@ -1,5 +1,13 @@
 # Release status
 
+## v0.3.0-dev.5 · Local preview
+
+[Branch plate](examples/branch-plate.ax) joins two variable fillets to a tapered upright. [Elbow plate](examples/elbow-plate.ax) closes a six-edge run through five outside turns and one inside turn while preserving three bores. [Studio](studio/README.md#branches-and-inside-turns) and the [language](docs/language.md#variable-rim-blends) use one indexed surface at each junction. An invalid finish leaves the earlier solid intact.
+
+[Windows verification](BENCHMARKS.md) passed 872 Studio assertions, 487 Rust tests in each profile, 22 GLB/OBJ pairs and 4,188 Blender rays on five STLs. Sampled radius errors peaked at 0.002841 mm along sides and 0.004263 mm along uprights. An additional check between angular stations measured up to 0.008028 mm of normal surface deviation. The final unsigned MSI and ZIP matched across 86 files. The extracted application passed guide and sketch tests. Installation, upgrades, other systems, slicing and printing remain unverified for this build. The public release remains v0.2.0.
+
+The [new operation](KNOWN_LIMITATIONS.md) needs one prismatic exterior and uninterrupted walls. Each branch joins two sides and their upright. Rounding an inside upright can fill the original notch. The samples give no global deviation bound or wall thickness guarantee. Next, terminate one branch against a side shelf and confirm that the remaining branches, openings and neighboring faces stay unchanged.
+
 ## v0.3.0-dev.4 · Local preview
 
 [Flow plate](examples/flow-plate.ax) combines an editable window of circular arcs and cubic Bézier spans, two chamfered bores and a four-edge fillet. Studio also supports connected miters, full-depth rounded junctions and a [single straight fillet with three radius stations](examples/variable-fillet.ax). The [sketch editor](studio/README.md#diagnose-a-sketch) flags redundant rules, names direct contradictions and tries bounded single-rule omissions after a failed solve. It preserves the existing model when an edit fails.

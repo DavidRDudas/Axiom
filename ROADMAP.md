@@ -6,9 +6,9 @@ The release includes the parametric modeler, assembly solver, CPU renderer, inte
 
 ## v0.3.0 preview
 
-[Studio](studio/README.md#arcs-and-splines) supports planar sketches in any orientation, arcs and cubic splines, dependent pads and cuts, constraint diagnosis and binary STL export in millimetres. The [flow plate](examples/flow-plate.ax) blends a complete convex rim. The [variable fillet](examples/variable-fillet.ax) changes radius along one edge.
+[Studio](studio/README.md#arcs-and-splines) supports planar sketches in any orientation, arcs and cubic splines, dependent pads and cuts, constraint diagnosis and binary STL export in millimetres. The [elbow plate](examples/elbow-plate.ax) demonstrates a variable radius through inside and outside turns. The [branch plate](examples/branch-plate.ax) joins three changing radii on two rim edges and the upright between them.
 
-Next, carry a varying radius through a shared corner. Check the transition from both adjoining edges and reject overlapping setbacks before generating the solid. Then compare the plate, bracket and mounting block layer by layer in two slicers.
+Next, end a branch at an intermediate shelf or side opening. Check that the transition leaves neighboring faces and other branches intact. Compare the elbow, bracket and mounting block layer by layer in two slicers.
 
 ## v0.2.0
 

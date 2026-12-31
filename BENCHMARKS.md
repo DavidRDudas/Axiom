@@ -1,5 +1,43 @@
 # Verification history
 
+## v0.3.0-dev.5 · Interconnected variable fillets on Windows x64
+
+[Studio](studio/tests/RimTests.cs) exercised tapered three-way junctions, variable miters, a closed L-shaped rim, an isolated inside turn and a rotated blank. The 872 full-suite assertions include two new library entries and 50 rim checks. The focused suite repeated all 50 checks using the final release CLI after formatting. All 18 focused artifacts matched the full run, including source programs, the viewport capture, five STLs and four GLB/OBJ pairs. Three earlier sketch programs and six STLs also matched dev.4.
+
+The rectangular stock edit changed width from 112 to 118 mm and depth from 20 to 26 mm. The selected rim followed both changes. Undo and redo restored the exact source. Tests rejected a negative foot, a discontinuity at the closed seam, overlapping uprights and a bore that ran into the fillet. The CLI also returned an `OPERATION` diagnostic with no STL when the radius reached an opening. A separate blind pocket retained its floor. [Rust tests](crates/axiom-csg/tests/rim.rs) cover material preservation on the retained cuts, a non-square run with three sides and a rotated reflex corner. [Language tests](crates/axiom-language/tests/rim.rs) compare edited geometry with fresh evaluation and verify batch rollback and history.
+
+### Exported sections
+
+[Blender 4.5.3 LTS](studio/tests/verify-rims.py) imported five binary STLs without mesh repair. All passed facet counts, manifold vertices and edges, orientation, Euler characteristic and positive signed volume. The dimensions below are in millimetres. The first 3,324 ray checks include both sides of joined fillets, each upright of a six-edge rim, locations on the miter, the original bores and the rotated extent along all three axes.
+
+| Part | Triangles | Volume in mm³ | Through holes |
+|---|---:|---:|---:|
+| [Branch plate](examples/branch-plate.ax) | 6,830 | 126,367.89549 | 2 |
+| Same rim with a miter | 4,032 | 126,685.10763 | 2 |
+| Inside turn only | 7,226 | 109,850.26697 | 3 |
+| [Elbow plate](examples/elbow-plate.ax) | 22,760 | 107,783.45377 | 3 |
+| Rotated four-edge rim | 14,510 | 75,810.10069 | 0 |
+
+At each 45° bisector, divide the signed displacement from the sharp edge by √2 − 1. Reverse the sign for the inside upright. Sample 257 positions per span, moving each endpoint 0.001% of the length inward. The worst radius errors were 0.002841 mm across 1,028 side probes and 0.004263 mm across 2,056 upright probes. Another 210 height probes covered seven meridians and five angles on each of the six junctions. Their largest absolute height error was 0.00000877 mm. Those angles and the bisectors coincide with angular tessellation stations.
+
+An additional 864 probes on the final Elbow plate used half-steps between the angular stations in both directions, 12 × 12 rays per corner. The largest absolute distance from the ideal point to the triangular surface along its intended normal was 0.008028 mm. This measures local surface displacement, a different quantity from the recovered radius. The total of 4,188 checks does not bound the entire surface or predict printing accuracy.
+
+To repeat, use a full release CLI and a fresh output directory.
+
+```powershell
+./studio/build.ps1 -Test -Output target/RimCheck
+& './target/RimCheck/Axiom Studio.exe' --rims
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio/tests/verify-rims.py -- target/RimCheck/checks
+```
+
+### Build and package checks
+
+Formatting, Clippy with warnings denied, 487 debug tests, 487 release tests and the locked release bins and examples passed on Windows GNU. Cargo used a temporary second drive with incremental compilation and debug-profile symbols disabled. The table at 2 m, chair and atelier at −74° covered all 10, 120 and 946 contact pairs. The maximum hard translation residual was below 5.56 × 10⁻¹⁷ m. The rotation residual was zero. Stdio completed 14 calls. Independent readers accepted all 22 Studio GLB and OBJ pairs and the 5,440-triangle mug. The 320 × 196 atelier PNG at four samples and seed 27 matched dev.4 byte for byte.
+
+GPU comparison passed at 386 × 254 on a GeForce RTX 3080 Ti using Vulkan. Setup took 0.290–0.369 s across diagnostic passes. The 640 × 480 orbit used 0.382 s of setup and 1.950 s for 120 frames.
+
+The first packages used the pre-format workspace build. Packaging was repeated with the final workspace CLI. Both final hashes matched their manifest. All 86 files matched between staging, ZIP and administrative MSI extraction. The packaged CLI reproduced the branch and elbow STLs byte for byte. Their intersection screens completed without suspect pairs. The [shipping application test](studio/tests/InstalledGuide.cs) passed the guide, live dimension, repair, side pad and undo checks from the extraction. No installation, upgrade, physical print or slicing was performed.
+
 ## v0.3.0-dev.4 · Curve and blend checks on Windows x64
 
 The full Studio suite passed 820 assertions including all 52 [curve checks](studio/tests/CurveTests.cs). The focused run and full suite produced identical programs and STL bytes for Flow plate, the mitered pair and Variable fillet. The compound-rotation rim STL matched too. Editing the stock height and width preserved the connected run. Tests exercised a closed seam, chamfers, undo and redo, a rejected junction, a rejected radius budget, malformed history, handles, a major arc, matching cubic derivatives and a self-crossing profile.

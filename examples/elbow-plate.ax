@@ -1,0 +1,26 @@
+# Studio sketch v5 2
+# feature Polygon 0 0 96 56 20 top -55 -35 55 -35 55 -5 5 -5 5 35 -55 35
+# feature Circle -39 -20 9 9 0 top
+# feature Circle 39 -20 9 9 0 top
+# feature Circle -10 20 9 9 0 top
+# feature Blend 0 0 0 0 0 top
+# rule Top 0 Base Sharp 0 0 Sharp 0 Free Free _ _
+# rule Top 0 Cut Sharp 0 0 Sharp 0 Free Free _ _
+# rule Top 0 Cut Sharp 0 0 Sharp 0 Free Free _ _
+# rule Top 0 Cut Sharp 0 0 Sharp 0 Free Free _ _
+# rule Top 0 Cut Fillet 3 0 Sharp 0 Free Free _ _
+# blend 4 -55 20 35 55 20 35 0 1 0 0 0 1 0 0 0
+# radii 4 6 3
+# chain 4 6 10 0 20 0 0 1 0 20 6 -55 -35 55 -35 55 -5 5 -5 5 35 -55 35
+# foot 4 4
+# geometry
+finish(1,0.03,0.45,0.46,0.32,0.32)
+base = extrude(20mm, -55mm, -35mm, 55mm, -35mm, 55mm, -5mm, 5mm, -5mm, 5mm, 35mm, -55mm, 35mm)
+tool1 = cylinder(4.5mm, 22mm, 96) | translate(-39mm, 10mm, 20mm)
+cut1 = difference(base, tool1)
+tool2 = cylinder(4.5mm, 22mm, 96) | translate(39mm, 10mm, 20mm)
+cut2 = difference(cut1, tool2)
+tool3 = cylinder(4.5mm, 22mm, 96) | translate(-10mm, 10mm, -20mm)
+cut3 = difference(cut2, tool3)
+cut4 = blend_rim(cut3, 6, 3mm, 6mm, 3mm, 10mm, 4mm, -55mm, 20mm, 35mm, 55mm, 20mm, 35mm, 55mm, 20mm, 5mm, 5mm, 20mm, 5mm, 5mm, 20mm, -35mm, -55mm, 20mm, -35mm)
+part = material(cut4, 1)

@@ -16,8 +16,8 @@ partial class Studio {
         for(int i=0;i<sketch.Items.Count;i++){
             int index=i;
             var f=sketch.Items[i];
-            string operation=f.Chain!=null?f.Corner+" × "+f.Chain.Count:f.Variable?"Variable fillet":f.Blend!=null?f.Corner.ToString():i==0?(sketch.Seed==null?"Extrude":"Source"):f.Add?"Pad":f.Depth==0?"Through":"Pocket";
-            var b=Btn((i+1).ToString("00")+"   "+operation+(i==0?"":"  ·  "+(f.Chain!=null?"Chain":f.Blend!=null?"Edge":f.SideName)),
+            string operation=f.Coupled?(f.Variable?"Blend":"Fillet")+" × "+f.Chain.Count:f.Chain!=null?f.Corner+" × "+f.Chain.Count:f.Variable?"Variable fillet":f.Blend!=null?f.Corner.ToString():i==0?(sketch.Seed==null?"Extrude":"Source"):f.Add?"Pad":f.Depth==0?"Through":"Pocket";
+            var b=Btn((i+1).ToString("00")+"   "+operation+(i==0?"":"  ·  "+(f.Coupled&&f.Chain.Junction>0?"Branch":f.Chain!=null?"Chain":f.Blend!=null?"Edge":f.SideName)),
                 ()=>EditFeature(index),i==0||f.Add?"layers":"combine");
             b.HorizontalContentAlignment=HorizontalAlignment.Left;
             b.Margin=new Thickness(0,5,0,0);
