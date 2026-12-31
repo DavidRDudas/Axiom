@@ -1,5 +1,13 @@
 # Release status
 
+## v0.3.0-dev.6 · Local preview
+
+[Follow curve](studio/README.md#following-a-curve) traces an open or closed sharp crease on a tessellated solid. The [swept rail](examples/swept-rail.ax) uses a 2 → 7 → 3 mm radius along a spatial path. The [flange](examples/curved-flange.ax) closes at 2 mm. The [window housing](examples/window-housing.ax) has a through tunnel, three branches that reach a shelf and one shorter branch that stops at a window roof. A failed edit preserves the previous solid and history.
+
+[Windows verification](BENCHMARKS.md) passed 925 Studio assertions, 493 Rust tests per profile and 25 GLB/OBJ pairs. Independent Blender measurements covered the three example STLs and 18 more lofts. Sampled radius discrepancies peaked at 0.000012 mm for the rail, 0.000023 mm for the irregular lofts and 0.004260 mm for the housing uprights. Between flange stations the surface departed from the ideal circular reference by up to 0.026771 mm. All 89 packaged files matched across staging, ZIP and extracted MSI. The unsigned preview ran from extraction. Installation, upgrades, other platforms and physical prints remain unverified. The public release remains v0.2.0.
+
+[Current limits](KNOWN_LIMITATIONS.md) include a single identifiable crease, local room on both curved faces and planar ends on open paths. Upright branches still need perpendicular planar walls and a common flat support. Next, trim across multiple rows of surface triangles and measure both contact curves and the intervening surface against an independently sampled reference.
+
 ## v0.3.0-dev.5 · Local preview
 
 [Branch plate](examples/branch-plate.ax) joins two variable fillets to a tapered upright. [Elbow plate](examples/elbow-plate.ax) closes a six-edge run through five outside turns and one inside turn while preserving three bores. [Studio](studio/README.md#branches-and-inside-turns) and the [language](docs/language.md#variable-rim-blends) use one indexed surface at each junction. An invalid finish leaves the earlier solid intact.

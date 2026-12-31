@@ -1,6 +1,6 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-dev.5 · MIT
+Windows x64 · v0.3.0-dev.6 · MIT
 
 Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
@@ -72,7 +72,7 @@ To draw a new contour choose **Sketch → Polygon** and click the knots in order
 In **Flow plate**, select **05 Fillet × 4** to edit the 6 mm top radius and 11 mm upright radius. For a new part, try a rectangular extrusion 100 × 60 × 16 mm. Enable **Faces**, pick the top near the desired starting edge and click **Fillet or chamfer edge**.
 
 1. Choose a run under **Apply to**. The count includes the starting edge. The cyan lines show the selected run. **Entire rim** closes the last junction too.
-2. Set **Size** to 5 mm. A **Junction radius** of zero makes the two trimmed surfaces meet at a miter. Enter 9 mm to round the vertical corners through the entire depth. At each outside turn use a junction radius at least 1% larger than the local edge radius. Connected chamfers use miters.
+2. Set **Size** to 5 mm. A **Junction radius** of zero makes the two trimmed surfaces meet at a miter. Enter 9 mm to round the vertical corners on this part. At each outside turn use a junction radius at least 1% larger than the local edge radius. Connected chamfers use miters.
 3. Choose **Apply finish**. The entire run becomes one history entry. A single undo restores every edge.
 
 For changing radii, open **Example library → Variable fillet** and select **02 Variable fillet**. The [example](../examples/variable-fillet.ax) uses 2, 6 and 3 mm. On a new straight edge choose **Single edge → Fillet → Variable**. **Size** sets the start radius. Set **Midpoint radius** and **End radius** independently. The endpoint coordinates identify the direction. The radius eases between stations and stays positive.
@@ -89,6 +89,21 @@ For an open run, select **04 Blend × 2** in [Branch plate](../examples/branch-p
 
 The midpoint is halfway by **edge count**. For an odd count it sits halfway along the middle side. Vertex radii follow the two linear ramps between the three settings. Between consecutive stations the radius eases in and out, reaching zero slope at each junction. The upright changes from foot to junction below the rim. On outside turns its junction radius must exceed the local rim radius by at least 1%. Reduce the radii if the finish reaches another edge or an opening. A failed rebuild preserves the prior solid.
 
+## Following a curve
+
+Open **Example library → Swept rail**. Select **02 Curve fillet** in history. Change **Midpoint radius** from 7 to 4 mm and choose **Apply finish**. The [rail](../examples/swept-rail.ax) changes direction in all three dimensions. Its end radii stay at 2 and 3 mm. Undo restores the original middle section.
+
+1. To start a new fillet, enable **Faces** and pick a facet next to the crease. Choose the boundary in **Edge** and open **Fillet or chamfer edge**.
+2. Select **Fillet** and set **Apply to** to **Follow curve**. Check the cyan path and its labels. This choice appears when Studio can trace a continuous crease.
+3. Choose **Variable** under **Radius**. **Size** controls Start, **Midpoint radius** applies halfway along the measured path and **End radius** controls the other end. The [curved flange](../examples/curved-flange.ax) closes into a loop. Its two ends share the radius at Seam.
+4. Apply the finish and inspect both sides. If the surface would fold or the path forks, choose a smaller radius or a different crease. An inside root adds material.
+
+## Shelves and side openings
+
+Open **Example library → Window housing → 02 Blend × 4**. Set **Foot radius** to 6 mm and apply. Look underneath the projecting corner. The short upright ends on the roof of the side opening, 9.5 mm below the top. The other three reach the shelf 21.5 mm below the top. The tunnel through the [housing](../examples/window-housing.ax) stays open. The sharp corner below the side opening is a separate edge.
+
+For a new feature, pick the top face and choose a connected **Variable** fillet with a positive **Junction radius**. The dashed gold lines estimate the uprights during selection. Each branch tapers to its foot over the available height. Both walls need space for the foot on the same flat surface. If the foot would cross the next boundary, reduce it or move the opening.
+
 ## Diagnose a sketch
 
 In **Flow plate → 02 Through**, select knot 1 and choose **Constraints**. Add a **Distance** to point 2 with target 41 mm. Studio identifies the conflicting 32 mm rule and preserves the applied sketch. To change an existing dimension, change its value beside its R number and choose **Set**.
@@ -97,7 +112,9 @@ A locally redundant rule adds no independent constraint at this solution. A part
 
 ## Preview limits
 
-Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. A single edge finish supports a straight boundary or a regular circular loop meeting a cylinder or cone. Connected runs use up to 32 sides on one outer cap. The native variable and inside-turn operation requires a prismatic exterior with uninterrupted perpendicular walls to the opposite face. Bores and blind pockets may stay inside it. The affected planar faces each need one material. The older constant convex tool also works on some parts with different wall depths. Upright branches join two adjacent rim edges. Free-form surfaces, interior hole loops and arbitrary networks across several caps remain unsupported.
+Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. A single edge finish supports a straight boundary or a regular circular loop meeting a cylinder or cone. Connected runs use up to 32 sides on one outer cap. Connected rim fillets need perpendicular planar walls. Openings can interrupt a wall if the finish clears them. Each rounded upright must reach a flat face parallel to the cap. Affected planar patches each need one material. The older constant convex tool still uses its original cutting mask.
+
+**Follow curve** works on tessellated surfaces with a sharp crease. The adjacent normals must differ by more than 25°, and turns along the path can be at most 38° per segment. The traced path needs a single continuation with the same inside or outside sense. Open ends require transverse planar faces. The engine uses up to 2,048 crease vertices and 4,096 section intervals, with 24 chords per arc. The blend can reshape the adjacent strips of triangles. Smooth patches with no edge, blends that reach across several rows of curved faces and branching networks on curved surfaces remain unsupported.
 
 The editor samples arcs and cubic spans into at most 512 contour points. Its 0.025 mm chord tolerance applies to individual sketch spans. A single variable fillet uses 17 to 257 loft sections. Connected blends use up to 128 intervals per radius span. Both bound interpolation of the radius function to 0.005 mm. Angular tessellation, Boolean operations and file conversion introduce additional error. These settings do not specify a manufacturing tolerance. Inspect internal obstructions, the ends of blends and the sliced part.
 

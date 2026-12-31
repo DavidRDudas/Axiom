@@ -5,6 +5,10 @@ use spade::{ConstrainedDelaunayTriangulation, Point2, Triangulation};
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::FRAC_PI_2;
 
+mod interrupted;
+mod path;
+pub use path::blend_path;
+
 const ARC: usize = 24;
 const EPS: f64 = 1e-8;
 const MAX_PATCH: usize = 8192;
@@ -253,7 +257,7 @@ impl<'a> Frame<'a> {
             spec,
         })
     }
-    fn corner(&self, i: usize, out: &mut Skin, label: &FaceLabel) -> Result<Corner> {
+    fn corner(&self, i: usize, depth: f64, out: &mut Skin, label: &FaceLabel) -> Result<Corner> {
         let n = self.points.len();
         let prev = (i + n - 1) % n;
         let a = self.normal.cross(self.dirs[prev]);
@@ -310,10 +314,13 @@ impl<'a> Frame<'a> {
             }
             rows.push(ring);
         };
+        if depth <= r + EPS {
+            return Err("a shelf or opening reaches the rim shoulder".into());
+        }
         let shoulder = steps(base, c)?;
         for k in 0..=shoulder {
             let t = k as f64 / shoulder as f64;
-            row(smooth(base, c, t), 0., -(self.depth * (1. - t) + r * t));
+            row(smooth(base, c, t), 0., -(depth * (1. - t) + r * t));
         }
         if r > 0. {
             for k in 1..=ARC {
@@ -410,6 +417,7 @@ impl<'a> Frame<'a> {
         corners: &[Corner],
         out: &mut Skin,
         label: &FaceLabel,
+        boundary: Option<Vec<[u32; 2]>>,
     ) -> Result<Vec<u32>> {
         let n = self.points.len();
         let a = &corners[i];
@@ -418,7 +426,7 @@ impl<'a> Frame<'a> {
         let dir = self.dirs[i];
         let ax = a.side(true, !active);
         let bx = b.side(false, !active);
-        let mut wall = vec![[ax[0], bx[0]]];
+        let mut wall = boundary.unwrap_or_else(|| vec![[ax[0], bx[0]]]);
         wall.extend(chain(&bx));
         wall.extend(chain(&ax).map(|[x, y]| [y, x]));
         let mut top = Vec::new();
@@ -478,13 +486,13 @@ impl<'a> Frame<'a> {
         let labels = self.split(mesh, &mut out, &mut ends)?;
         let mut corners = Vec::with_capacity(n);
         for (i, label) in labels.iter().take(n).enumerate() {
-            corners.push(self.corner(i, &mut out, label)?);
+            corners.push(self.corner(i, self.depth, &mut out, label)?);
             if out.points.len() > 250_000 {
                 return Err("rim exceeds 250000 vertices".into());
             }
         }
         for (i, c) in corners.iter().enumerate() {
-            let top = self.side(i, &corners, &mut out, &labels[i])?;
+            let top = self.side(i, &corners, &mut out, &labels[i], None)?;
             ends[0].extend(chain(c.rows.last().unwrap()));
             ends[0].extend(chain(&top));
             ends[1].extend(chain(&c.rows[0]).map(|[x, y]| [y, x]));
@@ -501,7 +509,7 @@ impl<'a> Frame<'a> {
     }
 }
 
-/// Rebuild one oriented boundary of a prismatic solid. Specify the complete
+/// Rebuild one oriented boundary down to the first wall interruptions. Specify the complete
 /// top loop counterclockwise as seen from outside, starting at the picked edge.
 pub fn blend_rim(input: &Mesh, points: &[Point], spec: RimBlend) -> Result<Mesh> {
     if input.triangles().len() > 250_000 {
@@ -513,7 +521,11 @@ pub fn blend_rim(input: &Mesh, points: &[Point], spec: RimBlend) -> Result<Mesh>
     }
     input.check_intersections()?;
     let frame = Frame::new(input, points, spec)?;
-    let out = frame.build(&input.clone().labeled("rim"))?;
+    let mesh = input.clone().labeled("rim");
+    let out = match frame.build(&mesh) {
+        Err(e) if e == WALL => frame.interrupted(&mesh)?,
+        other => other?,
+    };
     let after = out.inspect();
     if !after.passes_basic_checks || after.components != 1 || after.genus != before.genus {
         return Err(OVERLAP.into());

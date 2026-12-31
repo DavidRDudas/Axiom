@@ -1,0 +1,16 @@
+# Studio sketch v5 1
+# feature Source 0 0 0 0 0 top
+# feature Blend 0 0 0 0 0 top
+# rule Top 0 Base Sharp 0 0 Sharp 0 Free Free _ _
+# rule Top 0 Cut Fillet 3 0 Sharp 0 Free Free _ _
+# seed blank 1 216
+# blend 1 -47 30 32 47 30 32 0 1 0 0 0 1 0 0 0
+# radii 1 6 3
+# chain 1 4 10 0 30 0 0 1 0 30.5 4 -47 -32 47 -32 47 32 -47 32
+# foot 1 4
+# geometry
+body = box(94mm,30mm,64mm) | translate(0mm,15mm,0mm)
+blank = difference(union(body,box(114mm,9mm,84mm)|translate(0mm,4mm,0mm)),box(30mm,9mm,27mm)|translate(45mm,16mm,29mm),box(20mm,6mm,80mm)|translate(0mm,16mm,0mm))
+
+studioStep1 = blend_rim(blank, 4, 3mm, 6mm, 3mm, 10mm, 4mm, -47mm, 30mm, 32mm, 47mm, 30mm, 32mm, 47mm, 30mm, -32mm, -47mm, 30mm, -32mm)
+studioResult = studioStep1 | translate(0, 0, 0)

@@ -15,9 +15,20 @@ call      = name "(" [expr ("," expr)*] ")"
 
 A binding is immutable. Only earlier names are visible. One statement per line, with continuation inside parentheses or before a pipe. A hash starts a line comment. Explicit emit selects output parts, otherwise unconsumed meshes are shown in declaration order. Parameters are numeric. A pipe inserts its left side as the first argument. Lengths use m, cm or mm and angles use deg or rad. Unadorned numbers in length or rotation slots mean metres or degrees. Arithmetic retains dimensions. No file access, host evaluation, loops or recursive template expansion. Use `axiom spec` for the operation list.
 
+## Variable blends along curves
+
+`blend_path(mesh, start, mid, end, ax, ay, az, bx, by, bz)` selects the directed mesh edge A → B. Supply adjacent vertex positions in model coordinates. The operation follows the same sharp crease in both directions. The order of A and B determines which end gets the start radius. On a closed path A is the seam and the first and last radii must match.
+
+```text
+stock = cylinder(30mm,36mm,64)
+part = blend_path(stock, 2mm,5mm,2mm, 30mm,18mm,0mm, 29.8555418mm,18mm,-2.94051421mm)
+```
+
+The middle station is at half the sum of the segment lengths. Radius varies by cubic smoothstep on each half. Each radius must lie between 0.01 and 10,000 mm. On the [swept rail](../examples/swept-rail.ax) the crease bends out of plane. See [the selection limits](../studio/README.md#preview-limits). A missing segment, ambiguous continuation, folding strip or incompatible seam returns an `OPERATION` diagnostic.
+
 ## Variable rim blends
 
-`blend_rim(mesh, count, start, mid, end, junction, foot, x0, y0, z0, ...)` rebuilds a prismatic boundary in place. Supply the complete outer cap as 3 to 32 XYZ points, counterclockwise as seen from outside. Omit the repeated closing point. The first `count` consecutive edges are active, starting at the first point. Choose at least two. Lengths share the coordinates of the input mesh. The solver derives the cap normal and stock depth from this selection.
+`blend_rim(mesh, count, start, mid, end, junction, foot, x0, y0, z0, ...)` rounds an outer cap and its perpendicular walls. Supply the complete outer cap as 3 to 32 XYZ points, counterclockwise as seen from outside. Omit the repeated closing point. The first `count` consecutive edges are active, starting at the first point. Choose at least two. Lengths share the coordinates of the input mesh. The operation derives the cap normal and follows each shared upright to the first break in the wall pair. A rounded foot needs a common planar support parallel to the cap. See [the shelf and side opening example](../examples/window-housing.ax).
 
 ```text
 stock = extrude(20mm, -56mm,-29mm, 56mm,-29mm, 56mm,29mm, -56mm,29mm)

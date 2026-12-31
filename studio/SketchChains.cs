@@ -164,6 +164,7 @@ sealed partial class SketchFeature {
     }
     public void CheckFinish(){
         Blend.Check(Corner,CornerSize);
+        if(Path3!=null){CheckCurve();return;}
         if(Chain!=null)Chain.Check(Blend,Corner,CornerSize,Coupled);
         if(Coupled){CheckRim();return;}
         if(FootRadius!=0)throw new ArgumentException("A branch needs a connected fillet.");

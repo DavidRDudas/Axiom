@@ -46,7 +46,8 @@ partial class Studio {
         window.Left=-20000;window.Top=-20000;window.WindowStartupLocation=WindowStartupLocation.Manual;
         window.Loaded+=async(s,e)=>{
             try{
-                if(args.Contains("--rims"))await RimTests();
+                if(args.Contains("--surfaces"))await SurfaceTests();
+                else if(args.Contains("--rims"))await RimTests();
                 else if(args.Contains("--curves"))await CurveTests();
                 else if(args.Contains("--advanced"))await AdvancedTests();
                 else if(args.Contains("--features"))await FeatureTests();
@@ -1498,6 +1499,7 @@ partial class Studio {
         await History(true);Assert(scene.Parts.Count==2,"delete is undoable");
     }
     async Task Tests(){
+        await SurfaceTests();
         await RimTests();
         await CurveTests();
         await AdvancedTests();

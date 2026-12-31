@@ -58,7 +58,7 @@ sealed partial class SketchPlan {
     // Rebuild the complete program and require an exact match before enabling
     // graphical rewrites. A hand-edited expression or comment remains intact.
     public static SketchPlan Read(string body){
-        bool advanced=body.StartsWith(Mark3,StringComparison.Ordinal)||body.StartsWith(Mark4,StringComparison.Ordinal)||body.StartsWith(Mark5,StringComparison.Ordinal);
+        bool advanced=body.StartsWith(Mark3,StringComparison.Ordinal)||body.StartsWith(Mark4,StringComparison.Ordinal)||body.StartsWith(Mark5,StringComparison.Ordinal)||body.StartsWith(Mark6,StringComparison.Ordinal);
         bool extended=advanced||body.StartsWith(Mark2,StringComparison.Ordinal);
         if(!extended&&!body.StartsWith(Mark,StringComparison.Ordinal))return null;
         var lines=body.Replace("\r\n","\n").Split('\n');
@@ -84,7 +84,7 @@ sealed partial class SketchPlan {
     }
     public string Program(){
         bool extended=Advanced||Items.Any(f=>f.Extended)||Items.Skip(1).Any(f=>f.Polygon);
-        var s=new StringBuilder((Version5?Mark5:Version4?Mark4:Advanced?Mark3:extended?Mark2:Mark)+Data.F(Margin)+"\n");
+        var s=new StringBuilder((Version6?Mark6:Version5?Mark5:Version4?Mark4:Advanced?Mark3:extended?Mark2:Mark)+Data.F(Margin)+"\n");
         foreach(var f in Items){
             s.Append("# feature "+f.Shape+" "+String.Join(" ",new[]{f.X,f.Y,f.W,f.H,f.Depth}.Select(Data.F))+
                 " "+f.Face.ToString().ToLowerInvariant());
@@ -101,7 +101,8 @@ sealed partial class SketchPlan {
         for(int i=1;i<Items.Count;i++){
             var f=Items[i];
             string next=(Seed!=null?"studioStep":f.Add?"pad":"cut")+i;
-            if(f.Coupled)s.Append(next+" = "+f.RimProgram(previous)+"\n");
+            if(f.Path3!=null)s.Append(next+" = "+f.PathProgram(previous)+"\n");
+            else if(f.Coupled)s.Append(next+" = "+f.RimProgram(previous)+"\n");
             else{
                 string tool=(Seed==null?"tool":"studioTool")+i;
                 s.Append(tool+" = "+(f.Picked?PickTool(f):Tool(f))+"\n");

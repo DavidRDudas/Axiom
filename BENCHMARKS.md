@@ -1,5 +1,43 @@
 # Verification history
 
+## v0.3.0-dev.6 · Spatial fillets and interrupted walls on Windows x64
+
+[Studio](studio/tests/SurfaceTests.cs) passed 925 full-suite assertions including 50 surface checks. The 15 artifacts from the initial focused run matched the full run, including source, viewport captures and three export formats. Each of the three packaged examples regenerated exactly. Against dev.5, all 29 source files, 17 STLs and 24 OBJs in the earlier full checks folder matched byte for byte. The 22 earlier GLBs matched after normalizing only the generator version in memory.
+
+### Independent STL measurements
+
+[Blender 4.5.3 LTS](studio/tests/verify-surfaces.py) imported the following binary files with mesh validation disabled. All had the expected triangle count, manifold vertices, paired and consistently oriented edges, expected Euler characteristic and positive signed volume. The CLI intersection screens completed with zero suspect pairs.
+
+| Example | Triangles | Signed volume in mm³ | Measurement | Largest absolute difference in mm |
+|---|---:|---:|---|---:|
+| [Swept rail](examples/swept-rail.ax) | 3,674 | 144,950.12925 | Radius fitted at 72 sections | 0.000012 |
+| [Curved flange](examples/curved-flange.ax) | 3,326 | 101,100.36439 | Radius on 64 bisectors | 0.000009 |
+| [Window housing](examples/window-housing.ax) | 14,448 | 202,965.97549 | Radius on 1,028 upright bisectors | 0.004260 |
+
+The rail test transported the rectangular section independently along the input sweep and recovered the sharp corner of each arc from its STL tangents. A first attempt to identify rows by short edges alone also selected end-cap diagonals and links near the midpoint. The final check uses nearly collinear, equal chord pairs. It found 72 distinct sections of 25 vertices each, including all 13 source vertices and the midpoint. The largest distance from the recovered corner to the target polyline was 0.000011 mm.
+
+The flange test also cast 64 rays halfway between the original angular stations. The largest absolute displacement along the bisector from the ideal circular stock with its requested fillet was 0.026771 mm. This includes faceting of the 64-sided stock. The housing test measured a branch ending 9.5 mm below the cap and three branches reaching the shelf at 21.5 mm. Three rays passed through the tunnel. Ten stock probes checked the edges of the tunnel, the roof, floor and sides of the opening, the shelf and the sharp corner below the opening. These are sample measurements on exported triangles. They give no global error or printing tolerance.
+
+An additional 18 lofts joined two curved flanks along a noncircular closed edge. The [test generator](studio/tests/verify-surfaces.py) used 48, 72 or 96 vertices, three radial modulations and midpoint radii of 3 or 6 mm. All passed the same topology and volume checks. The maximum fitted radius error across 1,296 original section planes was 0.000023 mm. The three examples and lofts together supplied 38,606 scalar comparisons and three clear tunnel rays. The separate [dev.5 suite](studio/tests/verify-rims.py) repeated 4,188 ray checks on five more STLs.
+
+To reproduce, use the full release CLI, Blender and two fresh folders. Omit the last two arguments to limit the measurements to the three Studio examples.
+
+```powershell
+./studio/build.ps1 -Test -Output target/SurfaceCheck
+& './target/SurfaceCheck/Axiom Studio.exe' --surfaces
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio/tests/verify-surfaces.py -- target/SurfaceCheck/checks target/release/axiom.exe target/LoftCheck
+```
+
+### Edits, regressions and distribution
+
+[Kernel checks](crates/axiom-csg/tests/paths.rs) exercised a rotated irregular loft, material labels and a concave root. [Language tests](crates/axiom-language/tests/surface_blends.rs) compared edits with fresh evaluation, rejected invalid batches and restored history. A 4 mm foot fit on 4.5 mm of support and failed at 3.5 mm. The CLI separately returned `OPERATION` and created no output file for an opening reaching the shoulder, insufficient support at the foot, unequal closed seam radii and a folded strip.
+
+Formatting, strict Clippy, 493 locked tests per profile and the locked release build of all binaries and examples passed on Windows GNU. Cargo used a temporary second drive with incremental builds and debug-profile symbols disabled. The table at 2 m, chair and atelier at −74° converged with all 10, 120 and 946 contact pairs covered respectively. Maximum hard translation error was 5.56 × 10⁻¹⁷ m or less and rotation error was zero. The stdio benchmark completed 14 calls. Independent readers verified 25 Studio GLB/OBJ pairs covering 182 objects and a separate 5,440-triangle mug. The 320 × 196 atelier PNG with four samples and seed 27 matched dev.5 exactly.
+
+GPU comparison passed at 386 × 254 on an NVIDIA GeForce RTX 3080 Ti using Vulkan. Setup took 0.242–0.317 s across eight diagnostic passes. The 640 × 480 orbit used 0.258 s for setup and 1.944 s for 120 frames.
+
+The workspace CLI matched the full Studio test binary's engine byte for byte. Both package hashes matched the manifest. All 89 files matched across staging, portable ZIP and administrative MSI extraction. The extracted CLI reproduced the three example STLs byte for byte. The [shipping app checks](studio/tests/InstalledGuide.cs) passed startup, guided editing, live dimensions, stock repair, side pad and undo. Installation, upgrades, other platforms, slicing and physical printing remain untested for this preview.
+
 ## v0.3.0-dev.5 · Interconnected variable fillets on Windows x64
 
 [Studio](studio/tests/RimTests.cs) exercised tapered three-way junctions, variable miters, a closed L-shaped rim, an isolated inside turn and a rotated blank. The 872 full-suite assertions include two new library entries and 50 rim checks. The focused suite repeated all 50 checks using the final release CLI after formatting. All 18 focused artifacts matched the full run, including source programs, the viewport capture, five STLs and four GLB/OBJ pairs. Three earlier sketch programs and six STLs also matched dev.4.

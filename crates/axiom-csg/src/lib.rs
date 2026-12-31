@@ -5,7 +5,7 @@ use serde::Serialize;
 mod orthogonal;
 mod prism;
 mod rim;
-pub use rim::{RimBlend, blend_rim};
+pub use rim::{RimBlend, blend_path, blend_rim};
 
 #[derive(Debug, Copy, Clone, Serialize, PartialEq, Eq)]
 pub enum Operation {

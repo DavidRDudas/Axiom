@@ -266,6 +266,14 @@ fn call(
                 .collect::<Check<Vec<_>>>()?;
             geo::sweep(&profile(&args[..n])?, &path)
         }
+        ("blend_path", [solid, start, mid, end, x, y, z, u, v, w]) => axiom_csg::blend_path(
+            solid.mesh()?,
+            [
+                Point::new(x.length()?, y.length()?, z.length()?),
+                Point::new(u.length()?, v.length()?, w.length()?),
+            ],
+            [start.length()?, mid.length()?, end.length()?],
+        ),
         ("blend_rim", [solid, count, start, mid, end, junction, foot, args @ ..]) => {
             let n = count.scalar()?;
             if n.fract() != 0.

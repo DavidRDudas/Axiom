@@ -11,10 +11,12 @@ sealed partial class SketchFeature {
     public string SideName {get{return Plane!=null?"Face":Face.ToString();}}
 }
 sealed partial class SketchPlan {
+    const string Mark6="# Studio sketch v6 ";
+    public bool Version6 {get{return Items.Any(f=>f.Path3!=null);}}
     const string Mark5="# Studio sketch v5 ";
     public bool Version5 {get{return Items.Any(f=>f.Coupled);}}
     const string Mark4="# Studio sketch v4 ";
-    public bool Version4 {get{return Items.Any(f=>f.Curved||f.Variable||f.Chain!=null);}}
+    public bool Version4 {get{return Items.Any(f=>f.Curved||f.Variable||f.Chain!=null||f.Path3!=null);}}
     const string Mark3="# Studio sketch v3 ";
     public string Seed,SeedName;
     public int SeedGenus;
@@ -38,6 +40,7 @@ sealed partial class SketchPlan {
             if(f.Plane!=null)s.Append("# plane "+i+" "+f.Plane.Save()+"\n");
             if(f.Blend!=null)s.Append("# blend "+i+" "+f.Blend.Save()+"\n");
             if(f.Variable)s.Append("# radii "+i+" "+Plane3.F(f.MiddleRadius)+" "+Plane3.F(f.EndRadius)+"\n");
+            if(f.Path3!=null)s.Append("# path "+i+" "+f.Path3.Save()+"\n");
             if(f.Chain!=null)s.Append("# chain "+i+" "+f.Chain.Save()+"\n");
             if(f.FootRadius!=0)s.Append("# foot "+i+" "+Plane3.F(f.FootRadius)+"\n");
         }
@@ -60,6 +63,7 @@ sealed partial class SketchPlan {
             if(a[1]=="radii"&&a.Length==5&&f.Blend!=null){
                 f.MiddleRadius=Data.Parse(a[3]);f.EndRadius=Data.Parse(a[4]);
             }else if(a[1]=="chain"&&f.Blend!=null)f.Chain=EdgeRun.Load(a);
+            else if(a[1]=="path"&&f.Blend!=null&&f.Path3==null)f.Path3=CreasePath.Load(a);
             else if(a[1]=="foot"&&a.Length==4&&f.Chain!=null)f.FootRadius=Data.Parse(a[3]);
             else if(a[1]=="span"){
                 int knot;

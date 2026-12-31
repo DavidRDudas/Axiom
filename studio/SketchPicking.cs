@@ -26,7 +26,37 @@ partial class Studio {
         }
         layer.Children.Add(path);
     }
-    void DrawRun(EdgeRun run,bool variable){
+    void DrawCrease(CreasePath path){
+        var layer=N<Canvas>("EdgeOverlay");layer.Children.Clear();
+        var curve=new Polyline{Stroke=B("#75FFEF"),StrokeThickness=4,StrokeLineJoin=PenLineJoin.Round};
+        foreach(var node in path.Nodes)curve.Points.Add(Project((Point3D)(node*.001),Stage.ActualWidth,Stage.ActualHeight));
+        layer.Children.Add(curve);
+        var markers=new[]{path.Nodes[0],path.Middle(),path.Nodes.Last()};
+        for(int i=0;i<(path.Closed?2:3);i++){
+            var p=Project((Point3D)(markers[i]*.001),Stage.ActualWidth,Stage.ActualHeight);
+            var label=T(path.Closed&&i==0?" Seam ":new[]{" Start "," Mid "," End "}[i],12,"#FFDD85",true);
+            label.Background=B("#122537");Canvas.SetLeft(label,p.X-15);Canvas.SetTop(label,p.Y-19);layer.Children.Add(label);
+        }
+    }
+    // Only for the dashed overlay. The kernel follows the shared seam and
+    // checks the complete footprint on the actual terminating patch.
+    static double[] StopPreview(Plane3 cap,Part part){
+        var heights=Enumerable.Repeat(cap.Span,cap.Loops[0].Count).ToArray();
+        var pts=part.Mesh.Positions;
+        for(int i=0;i<pts.Count;i+=3){
+            if(Math.Abs(Vector3D.DotProduct(pts[i+1]-pts[i],cap.N))>1e-8||
+               Math.Abs(Vector3D.DotProduct(pts[i+2]-pts[i],cap.N))>1e-8)continue;
+            for(int k=0;k<3;k++){
+                var p=(Vector3D)pts[i+k]*1000;
+                double depth=Vector3D.DotProduct(cap.O-p,cap.N);
+                if(depth<1e-5)continue;
+                var uv=cap.Local(p);
+                for(int j=0;j<heights.Length;j++)if(depth<heights[j]&&(uv-cap.Loops[0][j]).Length<1e-5)heights[j]=depth;
+            }
+        }
+        return heights;
+    }
+    void DrawRun(EdgeRun run,bool variable,double[] stops){
         DrawEdge();
         if(chosenEdge==null&&run==null)return;
         var layer=N<Canvas>("EdgeOverlay");
@@ -37,10 +67,10 @@ partial class Studio {
                 path.Points.Add(Project((Point3D)(p*.001),Stage.ActualWidth,Stage.ActualHeight));
             }
             layer.Children.Add(path);
-            if(run.Junction>0)for(int i=run.Closed?0:1;i<run.Count;i++){
+            if(run.Junction>0&&stops!=null)for(int i=run.Closed?0:1;i<run.Count;i++){
                 var p=run.Cap.World(run.Loop[i]);
                 var a=Project((Point3D)(p*.001),Stage.ActualWidth,Stage.ActualHeight);
-                var b=Project((Point3D)((p-run.Cap.N*run.Cap.Span)*.001),Stage.ActualWidth,Stage.ActualHeight);
+                var b=Project((Point3D)((p-run.Cap.N*stops[i])*.001),Stage.ActualWidth,Stage.ActualHeight);
                 layer.Children.Add(new Line{X1=a.X,Y1=a.Y,X2=b.X,Y2=b.Y,Stroke=B("#FFCA67"),StrokeThickness=3,StrokeDashArray=new DoubleCollection{3,2}});
             }
         }
@@ -104,17 +134,20 @@ partial class Studio {
         var cap=editing?(f.Chain==null?null:f.Chain.Cap):EdgeRun.Ordered(surface.Patch,f.Blend);
         if(cap!=null&&(f.Blend.Inside||Math.Abs(f.Blend.Turn-Math.PI/2)>1e-6))cap=null;
         var settings=new StackPanel();panel.Children.Add(settings);
-        var scope=Options(settings,"Apply to",cap==null?new[]{"Single edge"}:
-            new[]{"Single edge"}.Concat(Enumerable.Range(2,cap.Loops[0].Count-1)
-            .Select(i=>i==cap.Loops[0].Count?"Entire rim  ·  "+i+" edges":"Next "+i+" edges")).ToArray(),
-            f.Chain==null?0:f.Chain.Count-1);
-        scope.IsEnabled=cap!=null;
+        var trace=editing?f.Path3:CreasePath.Trace(surface.Owner,f.Blend);
+        var stops=editing||cap==null?null:StopPreview(cap,surface.Owner);
+        var scopes=new System.Collections.Generic.List<string>{"Single edge"};
+        if(cap!=null)for(int i=2;i<=cap.Loops[0].Count;i++)scopes.Add(i==cap.Loops[0].Count?"Entire rim  ·  "+i+" edges":"Next "+i+" edges");
+        if(trace!=null)scopes.Add("Follow curve");
+        var scope=Options(settings,"Apply to",scopes.ToArray(),f.Path3!=null?scopes.Count-1:f.Chain==null?0:f.Chain.Count-1);
+        scope.IsEnabled=scopes.Count>1;
+        scope.ToolTip="Follow curve appears on a continuous sharp crease. Choose a segment away from a branch.";
         var variation=Options(settings,"Radius",new[]{"Constant","Variable"},f.Variable?1:0);
         var mid=InputField(settings,"Midpoint radius",Data.F(f.Variable?f.MiddleRadius:f.CornerSize),"mm");
         var end=InputField(settings,"End radius",Data.F(f.Variable?f.EndRadius:f.CornerSize),"mm");
         var junction=InputField(settings,"Junction radius",Data.F(f.Chain==null?0:f.Chain.Junction),"mm");
         var foot=InputField(settings,"Foot radius",f.FootRadius>0?Data.F(f.FootRadius):"","mm");
-        foot.ToolTip="Radius at the opposite end of each upright. Leave blank to keep the junction radius.";
+        foot.ToolTip="Radius where each upright reaches a shelf, side opening or the opposite face. Leave blank to keep the junction radius.";
         System.Windows.Automation.AutomationProperties.SetName(foot,"Foot radius");
         foreach(var c in new Control[]{scope,variation,mid,end,junction}){
             string role=c==scope?"Apply to":c==variation?"Radius mode":c==mid?"Midpoint radius":c==end?"End radius":"Junction radius";
@@ -131,11 +164,14 @@ partial class Studio {
         var apply=Btn("Apply finish",()=>dialog.DialogResult=true,"check");Accent(apply);apply.IsDefault=true;row.Children.Add(apply);
         Action update=()=>{
             try{
-                int count=scope.SelectedIndex+1;
+                bool follow=trace!=null&&scope.SelectedIndex==scopes.Count-1;
+                int count=follow?1:scope.SelectedIndex+1;
                 bool round=style.SelectedIndex==0;
-                variation.IsEnabled=round&&f.Blend.Count==0;
+                if(follow&&!round)throw new ArgumentException("Choose Fillet to follow a curve.");
+                f.Path3=follow?trace:null;
+                variation.IsEnabled=round&&(f.Blend.Count==0||follow);
                 bool variable=variation.SelectedIndex==1&&variation.IsEnabled;
-                bool closed=cap!=null&&count==cap.Loops[0].Count;
+                bool closed=follow?trace.Closed:cap!=null&&count==cap.Loops[0].Count;
                 end.IsEnabled=!closed;
                 if(closed&&variable&&end.Text!=amount.Text)end.Text=amount.Text;
                 ((UIElement)mid.Parent).Visibility=((UIElement)end.Parent).Visibility=variable?Visibility.Visible:Visibility.Collapsed;
@@ -149,7 +185,8 @@ partial class Studio {
                 f.FootRadius=branches&&!String.IsNullOrWhiteSpace(foot.Text)?Data.Parse(foot.Text):0;
                 if(branches&&!String.IsNullOrWhiteSpace(foot.Text)&&f.FootRadius<=0)
                     throw new ArgumentException("Enter a positive foot radius or leave it blank.");
-                if(!editing||f.Chain!=null)DrawRun(f.Chain,variable);
+                if(follow)DrawCrease(trace);
+                else if(!editing||f.Chain!=null)DrawRun(f.Chain,variable,stops);
                 else DrawEdge();
                 f.CheckFinish();
                 hint.Text=(style.SelectedIndex==0?"Radius":"Chamfer")+"   ·   "+Data.F(Math.Round(f.Blend.Run(f.Corner,f.CornerSize),4))+
@@ -157,9 +194,11 @@ partial class Studio {
                 if(variable)hint.Text="Size is the start radius. "+String.Format("Start ({0:0.###}, {1:0.###}, {2:0.###})  →  End ({3:0.###}, {4:0.###}, {5:0.###}) mm",f.Blend.A.X,f.Blend.A.Y,f.Blend.A.Z,f.Blend.B.X,f.Blend.B.Y,f.Blend.B.Z);
                 if(count>1){
                     string law=variable?(closed?"Start and end share Size. ":"Size starts the run. ")+"Midpoint is halfway by edge count. ":"";
-                    string turn=branches?"Gold branches run to the opposite face. Blank foot keeps the junction radius.":"Set a junction radius to round the uprights, or use 0 for miters.";
+                    string turn=branches?"Branches stop at a shelf, an opening or the base. A blank foot keeps the junction radius.":"Set a junction radius to round the uprights, or use 0 for miters.";
                     hint.Text=round?law+turn+(branches&&f.Chain.Reflex?" Inside turns add material.":""):"Chamfer the highlighted edges together.";
                 }
+                if(follow)hint.Text=(trace.Closed?"Closed curve. Start and end share Size. ":"Open curve. Size sets the radius at Start. ")+
+                    (trace.Nodes.Count-1)+" segments. The midpoint is halfway along the curve.";
                 hint.Foreground=B("#087564");apply.IsEnabled=true;
             }catch(ArgumentException ex){hint.Text=ex.Message;hint.Foreground=B("#AD3532");apply.IsEnabled=false;}
         };
@@ -183,7 +222,7 @@ partial class Studio {
             var old=sketch!=null&&i<sketch.Items.Count?sketch.Items[i]:null;
             bool carried=old!=null&&old.Plane==f.Plane&&old.Blend==f.Blend;
             bool changed=carried&&prefix!=sketch.PrefixSource(i);
-            if(carried&&!changed&&(f.Blend==null||old.Corner==f.Corner&&old.CornerSize==f.CornerSize&&old.Chain==f.Chain&&old.MiddleRadius==f.MiddleRadius&&old.EndRadius==f.EndRadius&&old.FootRadius==f.FootRadius))continue;
+            if(carried&&!changed&&(f.Blend==null||old.Corner==f.Corner&&old.CornerSize==f.CornerSize&&old.Chain==f.Chain&&old.Path3==f.Path3&&old.MiddleRadius==f.MiddleRadius&&old.EndRadius==f.EndRadius&&old.FootRadius==f.FootRadius))continue;
             var before=prefix==source?scene:engine.Evaluate(prefix);
             if(before.Parts.Count!=1||!MatchAttachment(before.Parts[0],m,i,changed))
                 throw new InvalidOperationException("Feature "+(i+1)+" lost its selected face or edge. Undo the earlier change or reselect the feature.");
@@ -269,6 +308,12 @@ partial class Studio {
             (e.M-edge.M).Length<1e-6&&(e.B-b).Length<1e-5);
         if(hit==null)return false;
         if(changed)f.Blend=hit;
+        if(f.Path3!=null){
+            var path=CreasePath.Trace(part,hit);
+            if(path==null||path.Closed!=f.Path3.Closed||path.Nodes.Count!=f.Path3.Nodes.Count)return false;
+            if(!changed&&path.Nodes.Where((p,k)=>(p-f.Path3.Nodes[k]).Length>1e-5).Any())return false;
+            f.Path3=path;return true;
+        }
         if(f.Chain!=null){
             var ordered=EdgeRun.Ordered(patch,hit);
             if(ordered==null)return false;

@@ -29,7 +29,7 @@ Build the workspace first. In PowerShell run `.\studio\build.ps1` to compile the
 
 Keep the engine and desktop version in sync. When updating dependencies, fetch them, review license and source availability and regenerate the Windows dependency inventory with `node tools/notices.mjs`.
 
-For a focused guide and preview test, pass `--editing` to a fresh Studio test build. Use `--sketch` for base profiles and repair, and `--features` for face picking, extrusion history, fillets, chamfers, constraints and export checks. Use `--advanced` for inclined supports, constraint solving and selected boundary tools. Run `studio/tests/verify-angled.py` in Blender on its checks folder as shown in [verification history](BENCHMARKS.md). Use `--curves` for connected blends, variable radii, curved sketches and diagnostics. Run `studio/tests/verify-curves.py` against the resulting checks directory. Use `--rims` and [the Blender rim checks](studio/tests/verify-rims.py) for variable runs, tapered branches and inside turns. All Studio test groups run in the full suite. Build the release MSI and portable ZIP together using PowerShell 7, the full CLI and the official [WiX 3.14.1 binaries](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm). Save `wix314-binaries.zip` under `target`. The packaging script verifies its SHA-256 before extracting it. WiX is an MS-RL build tool and is not installed alongside Studio.
+For a focused guide and preview test, pass `--editing` to a fresh Studio test build. Use `--sketch` for base profiles and repair, and `--features` for face picking, extrusion history, fillets, chamfers, constraints and export checks. Use `--advanced` for inclined supports, constraint solving and selected boundary tools. Run `studio/tests/verify-angled.py` in Blender on its checks folder as shown in [verification history](BENCHMARKS.md). Use `--curves` for connected blends, variable radii, curved sketches and diagnostics. Run `studio/tests/verify-curves.py` against the resulting checks directory. Use `--rims` and [the Blender rim checks](studio/tests/verify-rims.py) for variable runs, tapered branches and inside turns. Use `--surfaces` for the swept rail, flange and window housing. Run [the Blender section measurements](studio/tests/verify-surfaces.py) on that checks directory. All Studio test groups run in the full suite. Build the release MSI and portable ZIP together using PowerShell 7, the full CLI and the official [WiX 3.14.1 binaries](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm). Save `wix314-binaries.zip` under `target`. The packaging script verifies its SHA-256 before extracting it. WiX is an MS-RL build tool and is not installed alongside Studio.
 
 ```powershell
 ./studio/package.ps1 -WixArchive target/wix314-binaries.zip -Output target/StudioRelease
@@ -40,7 +40,7 @@ Use a fresh output directory. Distribute only the MSI, ZIP and SHA256SUMS.txt. T
 The [guide driver](studio/tests/InstalledGuide.cs) runs the shipping WPF entry point with the application directory as its base. It operates the actual property, cut, inspection and history controls. The test binary is separate from Studio. To test an extracted release directly, use a fresh output name.
 
 ```powershell
-./studio/tests/installed-guide.ps1 -Studio 'target/StudioRelease/AxiomStudio-v0.3.0-dev.5-windows-x64/Axiom Studio.exe' -Output target/GuideTest.exe
+./studio/tests/installed-guide.ps1 -Studio 'target/StudioRelease/AxiomStudio-v0.3.0-dev.6-windows-x64/Axiom Studio.exe' -Output target/GuideTest.exe
 ```
 
 ## README animation

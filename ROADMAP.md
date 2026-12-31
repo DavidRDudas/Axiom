@@ -8,7 +8,9 @@ The release includes the parametric modeler, assembly solver, CPU renderer, inte
 
 [Studio](studio/README.md#arcs-and-splines) supports planar sketches in any orientation, arcs and cubic splines, dependent pads and cuts, constraint diagnosis and binary STL export in millimetres. The [elbow plate](examples/elbow-plate.ax) demonstrates a variable radius through inside and outside turns. The [branch plate](examples/branch-plate.ax) joins three changing radii on two rim edges and the upright between them.
 
-Next, end a branch at an intermediate shelf or side opening. Check that the transition leaves neighboring faces and other branches intact. Compare the elbow, bracket and mounting block layer by layer in two slicers.
+[Swept rail](examples/swept-rail.ax) and [Curved flange](examples/curved-flange.ax) follow open and closed creases on tessellated surfaces. The [window housing](examples/window-housing.ax) ends three branches on a shelf and one at a side opening.
+
+Next, trim across multiple triangle rows on curved supports and measure deviation between sections against the original surface. Compare the elbow, bracket and mounting block layer by layer in two slicers.
 
 ## v0.2.0
 

@@ -10,20 +10,24 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
-## Studio Preview · v0.3.0-dev.5
+## Studio Preview · v0.3.0-dev.6
 
-**Follow a fillet around an inside corner.** Open **Example library → Elbow plate → 05 Blend × 6**. Change **Foot radius** from 4 to 7 mm and apply the finish. Orbit the part to see the difference near the bottom. The top radius still grows from 3 to 6 mm, then returns to 3 mm around the loop. [Open the program](examples/elbow-plate.ax) · [Try the controls](studio/README.md#branches-and-inside-turns)
+**Change a fillet along a 3D curve.** Open **Example library → Swept rail → 02 Curve fillet**. Change **Midpoint radius** from 7 to 4 mm and apply. The ends stay at 2 and 3 mm as the rail climbs and bends. [Try the controls](studio/README.md#following-a-curve) · [Read the program](examples/swept-rail.ax) · [Try a closed flange](examples/curved-flange.ax)
 
-[![Axiom Studio showing an L-shaped plate with a rounded inside turn, six tapered upright corners and three through holes.](docs/gallery/elbow-plate.png)](studio/README.md#branches-and-inside-turns)
+[![Axiom Studio showing the swept rail with Start, Mid and End labels along a cyan, nonplanar crease.](docs/gallery/swept-rail.png)](studio/README.md#following-a-curve)
 
-- **Try a three-way junction.** In [Branch plate](examples/branch-plate.ax) two variable fillets meet an upright with its own changing radius. Set **Junction radius** to 0 to compare a miter. [Use the operation in source](docs/language.md#variable-rim-blends).
-- **Shape a window.** Select **02 Through → Fit profile** in [Flow plate](examples/flow-plate.ax). Drag a cubic handle or change the arc rise. Add a conflicting dimension to [see which rules disagree](docs/gallery/curve-diagnosis.png). [Sketch guide](studio/README.md#arcs-and-splines) · [Finished model](docs/gallery/flow-plate.png)
-- **Sketch on a slope.** Edit the 70° angle in [Angled bracket](examples/angled-bracket.ax). The [boss and bore](docs/gallery/sketch-boundary.png) follow the wall. Try [stacked pads](examples/mounting-block.ax) or [automatic margin repair](docs/gallery/sketch-repair.png).
+**Stop where the wall ends.** In **Window housing → 02 Blend × 4**, change **Foot radius** from 4 to 6 mm. Three branches reach the shelf. The fourth stops above a side opening. Orbit underneath and look through the tunnel. [Open the housing](examples/window-housing.ax) · [See how to select the branches](studio/README.md#shelves-and-side-openings)
 
-[Build the preview from this branch](CONTRIBUTING.md). The published installer below remains at v0.2.0. To export the elbow plate from this checkout, choose a fresh filename.
+[![Window housing with a tunnel, three long rounded corners and a short round above the side opening.](docs/gallery/window-housing.png)](examples/window-housing.ax)
+
+- [Elbow plate](examples/elbow-plate.ax) follows an inside turn. [Branch plate](examples/branch-plate.ax) joins three variable fillets. [Compare junctions and miters](studio/README.md#branches-and-inside-turns).
+- [Flow plate](examples/flow-plate.ax) has editable arcs and splines. Drag a cubic handle or change the arc rise. Add a conflicting dimension to [see which rules disagree](docs/gallery/curve-diagnosis.png).
+- [Angled bracket](examples/angled-bracket.ax) carries a [boss and bore](docs/gallery/sketch-boundary.png) on a sloped wall. Try [stacked pads](examples/mounting-block.ax) or [automatic margin repair](docs/gallery/sketch-repair.png).
+
+[Build this preview](CONTRIBUTING.md). The published installer below remains at v0.2.0. To export the rail from this checkout, choose a fresh filename.
 
 ```sh
-cargo run --locked --release -- export examples/elbow-plate.ax --out target/elbow-plate.stl --json
+cargo run --locked --release -- export examples/swept-rail.ax --out target/swept-rail.stl --json
 ```
 
 ## Try it in Studio
