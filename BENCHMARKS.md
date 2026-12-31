@@ -1,5 +1,35 @@
 # Verification history
 
+## v0.3.0-dev.3 · Picked geometry on Windows x64
+
+The full WPF run passed 763 assertions including the new [angled bracket](examples/angled-bracket.ax). After final toolbar and circular edge selection changes, the focused runs passed 68 [advanced checks](studio/tests/AdvancedTests.cs), 72 earlier feature checks, 32 sketch checks and 41 editing checks. These groups overlap the full suite. The final edge dialog rejected a negative size and applied a 1.5 mm chamfer. The constraint editor changed an 80 mm distance to 82 mm. An extra parallel rule left the measured degrees of freedom at zero. A conflicting dimension preserved the coordinates and the prior rule list.
+
+The inclined wall, pad and bore followed a signed-angle edit from 70° to 60°. A height change from 20 to 26 mm moved both centers to 13 mm and the finished edge to 26 mm. Undo restored the original program. Tests also covered a stock block rotated 19°, 28° and −13° about X, Y and Z, a concave pocket, an internal bore and a tapered circular rim. The first rotated bore chamfer produced a triangle that collapsed at STL precision. Extending the terminal chords past contact resolved the failure. The exporter's precision check remains enabled.
+
+The [independent Blender 4.5.3 reader](studio/tests/verify-angled.py) checked manifold vertices, paired edges, winding, Euler characteristic, signed volume and facet count on five native STL imports. All 22 directional probes passed. Probe tolerances were 0.006 to 0.009 mm. These tolerances describe the checks on this geometry.
+
+| Fixture | Triangles | Volume in mm³ | Checked section |
+|---|---:|---:|---|
+| Angled bracket | 830 | 60,559.48810 | 7 mm pad, 11 mm bore depth, 3 mm fillet through the leaning end |
+| Tilted block | 592 | 113,342.02900 | Through bore and 1 mm chamfer |
+| Rounded bore | 2,896 | 113,351.62689 | Through bore and 0.7 mm entry fillet |
+| Boss | 2,702 | 51,568.38375 | 2 mm concave root fillet |
+| Taper | 384 | 31,849.08218 | 2 mm setback against a conical wall |
+
+Both independent readers accepted 15 Studio GLB and OBJ pairs and the 5,440-triangle mug. Seven STLs and the bracket source matched between the full and final focused runs. The 41,584-byte bracket STL matched the packaged CLI output. Its reported maximum position error was below 1.93 × 10⁻⁹ m. Both package hashes matched the manifest and all 82 staged files matched the ZIP and administratively extracted MSI. The [shipping application driver](studio/tests/InstalledGuide.cs) passed guide, sketch, repair, side pad and undo checks. No install, uninstall, upgrade, slicing or physical print was performed.
+
+To repeat the five STL imports, use a fresh test folder following the [build instructions](CONTRIBUTING.md).
+
+```powershell
+./studio/build.ps1 -Test -Output target/AngleCheck
+& './target/AngleCheck/Axiom Studio.exe' --advanced
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio/tests/verify-angled.py -- target/AngleCheck/checks
+```
+
+Formatting, Clippy with warnings denied, 480 debug tests, 480 release tests and the locked release binaries and examples passed on Windows GNU. Cargo used a temporary build directory on a second local drive, disabled incremental compilation and omitted debug symbols from the debug profile. Table at 2 m, chair and atelier at −74° covered all 10, 120 and 946 contact pairs. Maximum hard translation residual was below 5.56 × 10⁻¹⁷ m and maximum rotation residual was zero. The stdio exchange completed 14 calls. The four-sample 320 × 196 atelier PNG at seed 27 matched the dev.2 output byte for byte.
+
+The NVIDIA GeForce RTX 3080 Ti Vulkan comparison passed at 386 × 254. Setup for the eight diagnostic passes ranged from 0.247 to 0.290 s. The 640 × 480 orbit recorded 0.261 s setup and 1.941 s for 120 frames. These are single-machine checks.
+
 ## v0.3.0-dev.2 · Side sketches on Windows x64
 
 The [Studio suite](studio/tests/Smoke.cs) passed 697 assertions, including 72 [feature checks](studio/tests/FeatureTests.cs). It picked each of the six faces on offset stock, built a raised pad, picked its end, cut through the stack and checked undo. Other cases covered dependent edits, corner and entry treatments, clearance failures, contradictory constraints, hand-edited source and reopening the [seven-feature block](examples/mounting-block.ax). Increasing the base height to 28 mm raised the top to 43 mm and moved the front slot center to 14 mm. Changing the lower boss center from −20 to −16 mm moved the attached bore with it. A failed fillet kept both the source and undo depth unchanged.

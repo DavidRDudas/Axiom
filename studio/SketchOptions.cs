@@ -22,13 +22,18 @@ partial class Studio {
             return combo;
         }
         void SupportList(Panel panel){
+            if(Current.Plane!=null){
+                var n=Current.Plane.N;
+                panel.Children.Add(T(String.Format("Picked face   ·   normal ({0:0.###}, {1:0.###}, {2:0.###})",n.X,n.Y,n.Z),12,"#087564",true));
+                return;
+            }
             var labels=new List<string>();var faces=new List<SketchFace>();var parents=new List<int>();
             foreach(SketchFace side in Enum.GetValues(typeof(SketchFace))){
                 if(side>=SketchFace.Front&&Model.Stock.Shape!="Rectangle")continue;
                 labels.Add(side+"  ·  Base");faces.Add(side);parents.Add(0);
             }
             for(int i=1;i<index;i++){
-                var f=Model.Items[i];if(!f.Add)continue;
+                var f=Model.Items[i];if(!f.Add||f.Picked)continue;
                 labels.Add(f.Face+"  ·  Pad "+(i+1));faces.Add(f.Face);parents.Add(i);
             }
             var active=Enumerable.Range(0,labels.Count).First(i=>faces[i]==Current.Face&&parents[i]==Current.Parent);
@@ -60,9 +65,78 @@ partial class Studio {
                 }
             });
             Choice(fields,"Point",new[]{"Movable","Fixed"},IsFixed(f)?1:0,i=>{
-                f.Constrain(node,f.Nodes[node],Edge(f),i==1);RebuildFields();
+                try{f.Constrain(node,f.Nodes[node],Edge(f),i==1);RebuildFields();}
+                catch(ArgumentException ex){RebuildFields();status.Text=ex.Message;}
             });
             inputs["U"].IsEnabled=inputs["V"].IsEnabled=!IsFixed(f);
+        }
+        void RelationControls(SketchFeature f){
+            fields.Children.Add(Caption("GEOMETRIC RELATIONS"));
+            var kind=Options(fields,"Relation",SketchRelation.Labels,0);
+            var points=Enumerable.Range(1,f.Nodes.Count).Select(i=>"Point "+i).ToArray();
+            var ends=new[]{"Next point"}.Concat(points).ToArray();
+            var endA=Options(fields,"First end",ends);
+            var other=Options(fields,"Reference",points.Concat(new[]{"Origin"}).ToArray(),(node+1)%f.Nodes.Count);
+            var endB=Options(fields,"Other end",ends);
+            AutomationProperties.SetName(kind,"Relation");
+            AutomationProperties.SetName(other,"Reference");
+            AutomationProperties.SetName(endA,"First end");AutomationProperties.SetName(endB,"Other end");
+            var dim=InputField(fields,"Target","10","mm / °");
+            AutomationProperties.SetName(dim,"Relation value");
+            var hint=T("",12,"#526478");fields.Children.Add(hint);
+            var apply=Btn("Add relation",()=>{
+                try{
+                    var r=new SketchRelation((RelationKind)kind.SelectedIndex,node,other.SelectedIndex==points.Length?-1:other.SelectedIndex,
+                        dim.IsEnabled?Data.Parse(dim.Text):0,endA.IsEnabled?endA.SelectedIndex-1:-1,endB.IsEnabled?endB.SelectedIndex-1:-1);
+                    f.Relate(f.Relations.Concat(new[]{r}).ToList());RebuildFields();
+                }catch(ArgumentException ex){status.Text=ex.Message;status.Foreground=B("#A34620");}
+            });
+            Action update=()=>{
+                var r=new SketchRelation((RelationKind)kind.SelectedIndex,node,other.SelectedIndex,0);
+                dim.IsEnabled=r.Dimensions;
+                endA.IsEnabled=r.TwoEdges;endB.IsEnabled=r.SecondEdge;
+                ((UIElement)endA.Parent).Visibility=endA.IsEnabled?Visibility.Visible:Visibility.Collapsed;
+                ((UIElement)endB.Parent).Visibility=endB.IsEnabled?Visibility.Visible:Visibility.Collapsed;
+                ((UIElement)dim.Parent).Visibility=dim.IsEnabled?Visibility.Visible:Visibility.Collapsed;
+                hint.Text=(r.TwoEdges?"Edge ":"Point ")+(node+1)+" to "+(r.SecondEdge?"edge ":"point ")+(other.SelectedIndex+1)+
+                    (r.SecondEdge?"   ·   Edges start at the numbered point.":"");
+                if(other.SelectedIndex==points.Length)hint.Text=r.SecondEdge?"Choose a point to start the second line.":"Point "+(node+1)+" to the origin.";
+                if(r.Kind==RelationKind.Tangent)hint.Text="Point "+(node+1)+" is the circle center. Enter its radius and select a line.";
+                if(r.Dimensions&&other.SelectedIndex>=0){
+                    var v=(other.SelectedIndex==points.Length?new Point():f.Nodes[other.SelectedIndex])-f.Nodes[node];
+                    dim.Text=Data.F(Math.Round(r.Kind==RelationKind.Distance?v.Length:r.Kind==RelationKind.OffsetU?v.X:r.Kind==RelationKind.OffsetV?v.Y:r.Kind==RelationKind.Tangent?5:90,3));
+                }
+            };
+            kind.SelectionChanged+=(s,e)=>update();other.SelectionChanged+=(s,e)=>update();update();
+            apply.Margin=new Thickness(0,6,0,2);Frame(apply);fields.Children.Add(apply);
+            foreach(var rule in f.Relations){
+                var strip=new DockPanel{Margin=new Thickness(0,4,0,0)};
+                var remove=Btn("×",()=>{
+                    try{
+                        f.Relate(f.Relations.Where(r=>r!=rule).ToList());
+                        if(f.Relations.Count==0)f.Nodes=f.Nodes.Select(p=>new Point(Math.Round(p.X,3),Math.Round(p.Y,3))).ToList();
+                        RebuildFields();
+                    }catch(ArgumentException ex){status.Text=ex.Message;}
+                });
+                remove.ToolTip="Remove relation";StyleButton(remove,"#FFF0EE","#A34620");
+                DockPanel.SetDock(remove,Dock.Right);strip.Children.Add(remove);
+                var label=T(rule.Describe(),12,"#086C62",true);
+                label.ToolTip=rule.Describe();
+                if(rule.Dimensions){
+                    var grid=new StackPanel();grid.Children.Add(label);
+                    var line=new DockPanel();var value=new TextBox{Text=Data.F(rule.Value),Padding=new Thickness(5,3,4,3)};
+                    AutomationProperties.SetName(value,"Dimension "+(f.Relations.IndexOf(rule)+1));
+                    var set=Btn("Set",()=>{
+                        try{
+                            var next=new SketchRelation(rule.Kind,rule.A,rule.B,Data.Parse(value.Text),rule.EndA,rule.EndB);
+                            f.Relate(f.Relations.Select(v=>v==rule?next:v).ToList());RebuildFields();
+                        }catch(ArgumentException ex){status.Text=ex.Message;status.Foreground=B("#A34620");}
+                    });
+                    Frame(set);DockPanel.SetDock(set,Dock.Right);line.Children.Add(set);line.Children.Add(value);
+                    grid.Children.Add(line);strip.Children.Add(grid);
+                }else strip.Children.Add(label);
+                fields.Children.Add(strip);
+            }
         }
         void FeatureControls(SketchFeature f){
             if(!f.Polygon){

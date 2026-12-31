@@ -124,6 +124,7 @@ partial class Studio {
     void Properties(){
         Dimensions();SurfacePanel();
         if(sketch!=null){SketchProperties();return;}
+        if(CanPick()){FaceActions();return;}
         var parameters=NumberLine.Matches(source).Cast<Match>().ToList();
         var ids=SolidLine.Matches(source).Cast<Match>().Select(m=>m.Groups[1].Value+"_").ToArray();
         var inputs=new Dictionary<string,TextBox>();

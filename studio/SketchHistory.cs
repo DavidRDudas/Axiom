@@ -1,0 +1,81 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace AxiomStudio {
+sealed partial class SketchFeature {
+    public Plane3 Plane;
+    public Blend3 Blend;
+    public bool Picked {get{return Plane!=null||Blend!=null;}}
+    public string SideName {get{return Plane!=null?"Face":Face.ToString();}}
+}
+sealed partial class SketchPlan {
+    const string Mark3="# Studio sketch v3 ";
+    public string Seed,SeedName;
+    public int SeedGenus;
+    public string ResultName {get{return Seed==null?"part":"studioResult";}}
+    public int Holes {get{return SeedGenus+Items.Skip(1).Count(f=>f.Blend==null&&!f.Add&&f.Depth==0);}}
+    public bool Advanced {get{return Seed!=null||Items.Any(f=>f.Picked||f.Relations.Count!=0);}}
+    public static SketchPlan FromSource(string text,Part p){
+        int genus;
+        if(p==null||!int.TryParse(p.Stats.Text("genus"),out genus)||text.Contains("studioResult")||text.Contains("studioTool")||text.Contains("studioStep"))
+            throw new ArgumentException("Choose a single named solid without reserved Studio identifiers.");
+        var m=new SketchPlan{Seed=text.Replace("\r\n","\n"),SeedName=p.Name,SeedGenus=genus,Margin=1};
+        m.Items.Add(new SketchFeature{Shape="Source"});
+        return m;
+    }
+    void SaveAdvanced(StringBuilder s){
+        if(Seed!=null)s.Append("# seed "+SeedName+" "+SeedGenus+" "+Seed.Length+"\n");
+        for(int i=0;i<Items.Count;i++){
+            var f=Items[i];
+            foreach(var r in f.Relations)s.Append("# relation "+i+" "+r.Kind+" "+r.A+" "+r.B+" "+Plane3.F(r.Value)+" "+r.EndA+" "+r.EndB+"\n");
+            if(f.Plane!=null)s.Append("# plane "+i+" "+f.Plane.Save()+"\n");
+            if(f.Blend!=null)s.Append("# blend "+i+" "+f.Blend.Save()+"\n");
+        }
+        s.Append("# geometry\n");
+        if(Seed!=null)s.Append(Seed+"\n");
+    }
+    bool ReadAdvanced(string[] lines,string body){
+        int k=1+2*Items.Count,size=0;
+        if(k>=lines.Length)return false;
+        if(lines[k].StartsWith("# seed ",StringComparison.Ordinal)){
+            var a=lines[k++].Split(' ');
+            if(a.Length!=5||!int.TryParse(a[3],out SeedGenus)||SeedGenus<0||SeedGenus>350000||
+                !int.TryParse(a[4],out size)||size<=0||size>1048576)return false;
+            SeedName=a[2];
+        }
+        while(k<lines.Length&&lines[k]!="# geometry"){
+            var a=lines[k++].Split(' ');int index;
+            if(a.Length<4||a[0]!="#"||!int.TryParse(a[2],out index)||index<0||index>=Items.Count)return false;
+            var f=Items[index];
+            if(a[1]=="relation"){
+                RelationKind kind;int x,y,u,v;
+                if(a.Length!=9||f.Relations.Count>=96||!Enum.TryParse(a[3],out kind)||
+                    !int.TryParse(a[4],out x)||!int.TryParse(a[5],out y)||!int.TryParse(a[7],out u)||!int.TryParse(a[8],out v))return false;
+                f.Relations.Add(new SketchRelation(kind,x,y,Data.Parse(a[6]),u,v));
+            }else if(a[1]=="plane"&&index>0&&!f.Picked)f.Plane=Plane3.Load(a,3);
+            else if(a[1]=="blend"&&index>0&&!f.Picked)f.Blend=Blend3.Load(a);
+            else return false;
+        }
+        if(k==lines.Length)return false;
+        if(size>0){
+            int start=lines.Take(k+1).Sum(l=>l.Length+1);
+            if(size>body.Length-start)return false;
+            Seed=body.Substring(start,size);
+        }
+        return true;
+    }
+    public SketchPlan Prefix(int index){
+        var p=Copy();p.Items.RemoveRange(index,p.Items.Count-index);return p;
+    }
+    public string PrefixSource(int index){
+        return index==1&&Seed!=null?Seed:Prefix(index).Program();
+    }
+    public string PickTool(SketchFeature f){
+        if(f.Blend!=null)return f.Blend.Tool(f.Corner,f.CornerSize);
+        double lo=f.Add?-Math.Min(.05,Margin/4):f.Depth==0?-f.Plane.Span-1:-f.Depth;
+        return f.Plane.Place(f.Solid((f.Add?f.Depth:1)-lo,lo,!f.Add));
+    }
+}
+}

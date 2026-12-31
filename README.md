@@ -10,22 +10,18 @@ Axiom is a programmable 3D modeling engine written in Rust. The same editable `.
 
 **One edit, two lamps.** The teal and orange lamps are instances of the same assembly. The animation changes only `sea__bend`, from −96° to −74° and back. Axiom solves the hinges and renders every pose from the [original program](examples/atelier.ax). [Full-size still](docs/gallery/atelier.png) · [Reproduce the animation](CONTRIBUTING.md#readme-animation)
 
-## Studio Preview · v0.3.0-dev.2
+## Studio Preview · v0.3.0-dev.3
 
-Open **Example library → Mounting block**. Change the base height from 24 to 28 mm. The front slot stays centered and both pads rise with the top face. The [seven features](examples/mounting-block.ax) stay editable when you save and reopen the program.
+Open **Example library → Angled bracket**. In **01 Extrude → Constraints**, change the signed angle from 70° to 60°. Click **Set**, then **Extrude**. The raised boss and its blind bore turn with the wall. [Open the model](examples/angled-bracket.ax) · [See the sketch controls](docs/gallery/sketch-solver.png)
 
-[![Axiom Studio shows a mounting block with stacked circular pads, a slotted front flange and a side port. The history lists three pads and three cuts.](docs/gallery/mounting-block.png)](studio/README.md#side-faces-and-stacked-extrusions)
+[![Studio highlights the top face in orange and the selected edge in cyan. The boss sits on a sloping side wall.](docs/gallery/sketch-boundary.png)](studio/README.md#angled-faces-and-edge-selection)
 
-[Sketch on a side face](studio/README.md#side-faces-and-stacked-extrusions), extrude a pad and add a hole through the stack. Round corners, chamfer a rim or pin a polygon point. A horizontal or vertical constraint keeps linked edges aligned while you drag.
+Select a face to sketch on its plane. Select a boundary to fillet or chamfer it. The [Studio guide](studio/README.md#angled-faces-and-edge-selection) covers edge selection and [geometric relations](studio/README.md#geometric-sketch-relations). The [mounting block](examples/mounting-block.ax) demonstrates stacked pads and the [plate](examples/plate-sketch.ax) demonstrates [automatic margin repair](docs/gallery/sketch-repair.png).
 
-Draw a profile, extrude it and select a face to place holes or pockets. The [mounting plate](examples/plate-sketch.ax) keeps every cut editable. Try reducing its width to 86 mm. Studio previews a 100 mm plate that preserves the hole positions and leaves 5 mm at the edges. See [From sketch to STL](studio/README.md#from-sketch-to-stl).
-
-[![Studio shows how an 86 mm plate can grow to 100 mm around two fixed holes](docs/gallery/sketch-repair.png)](studio/README.md#from-sketch-to-stl)
-
-Build the preview from this branch. The published v0.2.0 installer below remains the stable version. To export the plate from a preview checkout, use a fresh filename.
+Build the preview from this branch. The published v0.2.0 installer below remains the stable version. To export the bracket from a preview checkout, use a fresh filename.
 
 ```sh
-cargo run --locked --release -- export examples/plate-sketch.ax --out target/plate.stl --json
+cargo run --locked --release -- export examples/angled-bracket.ax --out target/bracket.stl --json
 ```
 
 ## Try it in Studio

@@ -16,9 +16,9 @@ partial class Studio {
         for(int i=0;i<sketch.Items.Count;i++){
             int index=i;
             var f=sketch.Items[i];
-            string operation=i==0?"Extrude":f.Add?"Pad":f.Depth==0?"Through":"Pocket";
-            var b=Btn((i+1).ToString("00")+"   "+operation+(i==0?"":"  ·  "+f.Face),
-                ()=>EditSketch(index),i==0||f.Add?"layers":"combine");
+            string operation=f.Blend!=null?f.Corner.ToString():i==0?(sketch.Seed==null?"Extrude":"Source"):f.Add?"Pad":f.Depth==0?"Through":"Pocket";
+            var b=Btn((i+1).ToString("00")+"   "+operation+(i==0?"":"  ·  "+(f.Blend!=null?"Edge":f.SideName)),
+                ()=>EditFeature(index),i==0||f.Add?"layers":"combine");
             b.HorizontalContentAlignment=HorizontalAlignment.Left;
             b.Margin=new Thickness(0,5,0,0);
             b.ToolTip="Edit "+f.Shape.ToLowerInvariant()+"   /   "+f.Description(i)+
@@ -29,28 +29,38 @@ partial class Studio {
     }
     void SketchProperties(){
         Section("Sketch model");
+        if(sketch.Seed!=null){
+            Value("Original part",sketch.SeedName);
+            if(CanPick())FaceActions();else Note("Select a flat face to add another feature.");
+            return;
+        }
         Value("Profile",sketch.Stock.Shape);
         Value("Base height",Data.F(sketch.Stock.Depth)+" mm");
-        Value("Pads / cuts",sketch.Items.Count(f=>f.Add)+" / "+sketch.Items.Skip(1).Count(f=>!f.Add));
+        Value("Pads / cuts",sketch.Items.Count(f=>f.Add&&f.Blend==null)+" / "+sketch.Items.Skip(1).Count(f=>!f.Add&&f.Blend==null));
         if(sketch.Stock.Setback>0)Value("Corners",sketch.Stock.Corner+" "+Data.F(sketch.Stock.Setback)+" mm");
         Value("Edge margin",Data.F(sketch.Margin)+" mm");
-        Note("Select a base face or pad end, then add a raised extrusion or cut. Edit an earlier feature in the scene history.");
+        if(CanPick()){FaceActions();return;}
+        Note("Select a face to extrude, cut or finish one of its edges.");
         bool picked=EndFace();
         ActionButton(picked?"Extrude on face":"Add top extrusion",()=>EditSketch(sketch.Items.Count,true),"layers");
         ActionButton(picked?"Sketch cut on face":"Add top cut",()=>EditSketch(sketch.Items.Count),"combine",false);
         ActionButton("Edit base sketch",()=>EditSketch(0),"layers",false);
     }
     SketchPlan DraftSketch(int index,bool add=false){
-        var model=sketch==null?SketchPlan.Blank():sketch.Copy();
+        var model=sketch==null?(index>0&&CanPick()?SketchPlan.FromSource(source,surface.Owner):SketchPlan.Blank()):sketch.Copy();
         if(index==model.Items.Count){
             SketchFace side;int parent;
             bool picked=SketchPlane(out side,out parent);
             var f=new SketchFeature{Shape="Circle",Face=picked?side:SketchFace.Top,Parent=picked?parent:0,
                 Add=add,Depth=add?6:0};
+            if(!picked&&CanPick())f.Plane=surface.Patch.Plane;
             var bounds=model.Support(f).Bounds();
             if(picked){
                 var uv=SketchFeature.Local(side,surface.Point);
                 f.X=Math.Round(uv.X*1000,3);f.Y=Math.Round(uv.Y*1000,3);
+            }else if(f.Plane!=null){
+                var uv=f.Plane.Local((System.Windows.Media.Media3D.Vector3D)surface.Point*1000);
+                f.X=Math.Round(uv.X,3);f.Y=Math.Round(uv.Y,3);
             }else{f.X=bounds.X;f.Y=bounds.Y;}
             f.W=f.H=Math.Round(Math.Max(.1,Math.Min(add?18:10,Math.Min(bounds.W,2*bounds.HalfV)-2*model.Margin)),3);
             model.Items.Add(f);
@@ -59,17 +69,19 @@ partial class Studio {
     }
     async void EditSketch(int index,bool add=false){
         if(busy||!LeaveFields())return;
-        if(sketch==null&&source.Length>0){
+        if(index==0&&sketch==null&&source.Length>0){
             if(MessageBox.Show(window,"Start a separate sketch project? The current document will close after a successful extrusion.",
                 "New sketch",MessageBoxButton.OKCancel,MessageBoxImage.Question)!=MessageBoxResult.OK||!Confirm())return;
         }
         if(index>SketchPlan.MaxCuts){Error("This sketch supports up to 32 features after the base.");return;}
         Stop();
-        var model=DraftSketch(index,add);
+        SketchPlan model;
+        try{model=DraftSketch(index,add);}catch(ArgumentException ex){Error(ex.Message);return;}
         while(true){
             var editor=new SketchEditor(window,model,index,sketch==null?0:sketch.Items.Count);
             if(editor.Dialog.ShowDialog()!=true)return;
             model=editor.Model;
+            if(model.Seed!=null&&model.Items.Count==1){await Change(model.Seed,null,"Restored source",model.SeedName);return;}
             if(await ApplySketch(model))return;
             // A failed Boolean keeps the prior source and the proposed dimensions.
             if(lastError==null||index>=model.Items.Count)return;
@@ -81,12 +93,15 @@ partial class Studio {
         if(problem!=null){Error(problem);return false;}
         string body=model.Program();
         if(body==source)return true;
-        bool fresh=sketch==null&&source.Length!=0;
+        bool fresh=sketch==null&&source.Length!=0&&model.Seed==null;
         bool first=sketch==null;
-        int holes=model.Items.Skip(1).Count(f=>!f.Add&&f.Depth==0);
+        int holes=model.Holes;
         bool ok=await Job("Rebuilding features…",()=>{
+            VerifyAttachments(model);
+            body=model.Program();
+            if(model.Advanced&&SketchPlan.Read(body)==null)throw new InvalidOperationException("Feature history did not round trip.");
             var value=engine.Evaluate(body);
-            if(value.Parts.Count!=1||!ClosedPart(value.Find("part"),holes.ToString()))
+            if(value.Parts.Count!=1||!ClosedPart(value.Find(model.ResultName),holes.ToString()))
                 throw new InvalidOperationException("Expected one closed part with "+holes+" through holes. Check cut sizes and positions.");
             return value;
         },value=>{
@@ -94,7 +109,7 @@ partial class Studio {
                 filePath=null;title="Sketch";diskSource=null;original="";
                 undo.Clear();redo.Clear();Push(undo,"");
             }
-            Install(value,body,null,"Features rebuilt","part",first,fresh?(Action)(()=>{guided=false;}):null);
+            Install(value,body,null,"Features rebuilt",model.ResultName,first,fresh?(Action)(()=>{guided=false;}):null);
         });
         if(ok){
             ChangeMode("Model");

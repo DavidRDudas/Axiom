@@ -6,7 +6,7 @@ The release includes the parametric modeler, assembly solver, CPU renderer, inte
 
 ## v0.3.0 preview
 
-[Sketch modeling](studio/README.md#side-faces-and-stacked-extrusions) now supports all six faces of rectangular stock, dependent pads and cuts, geometric relations, corner and rim treatments and suggested stock enlargement. The CLI and Windows editor export binary STL in millimetres. Next, extend the support frame to a selected straight edge of a polygonal base and test the mounting block layer by layer in two slicers.
+[Studio](studio/README.md#angled-faces-and-edge-selection) now supports planar sketches in any orientation, dependent pads and cuts, selected edge treatments, numerical sketch constraints and binary STL export in millimetres. Next, solve intersecting fillet corners on connected edge chains. Compare the resulting mesh with independent cross sections, then check the bracket and mounting block layer by layer in two slicers.
 
 ## v0.2.0
 

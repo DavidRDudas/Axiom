@@ -9,19 +9,24 @@ enum CenterRule { Free, CenterU, CenterV, Both }
 // Each horizontal edge shares a V coordinate, each vertical edge shares U.
 // Solve the two equality graphs independently, before constructing any meshes.
 static class SketchConstraints {
+    public static IEnumerable<List<int>> Groups(int count,string edges,int axis){
+        char linked=axis==0?'V':'H';
+        var seen=new bool[count];
+        for(int seed=0;seed<count;seed++){
+            if(seen[seed])continue;
+            var group=new List<int>{seed};seen[seed]=true;
+            for(int k=0;k<group.Count&&edges.Length!=0;k++){
+                int i=group[k],prev=(i+count-1)%count,next=(i+1)%count;
+                if(edges[prev]==linked&&!seen[prev]){group.Add(prev);seen[prev]=true;}
+                if(edges[i]==linked&&!seen[next]){group.Add(next);seen[next]=true;}
+            }
+            yield return group;
+        }
+    }
     public static List<Point> Solve(IList<Point> nodes,string edges,string pins,int changed,Point desired){
         var pts=nodes.ToArray();
         for(int axis=0;axis<2;axis++){
-            var visited=new bool[pts.Length];
-            for(int seed=0;seed<pts.Length;seed++){
-                if(visited[seed])continue;
-                var group=new List<int>{seed};visited[seed]=true;
-                char linked=axis==0?'V':'H';
-                for(int k=0;k<group.Count;k++){
-                    int i=group[k],prev=(i+pts.Length-1)%pts.Length,next=(i+1)%pts.Length;
-                    if(edges[prev]==linked&&!visited[prev]){group.Add(prev);visited[prev]=true;}
-                    if(edges[i]==linked&&!visited[next]){group.Add(next);visited[next]=true;}
-                }
+            foreach(var group in Groups(pts.Length,edges,axis)){
                 double? fixedValue=null;
                 foreach(int j in group){
                     if(pins[j]!='L')continue;
@@ -30,7 +35,7 @@ static class SketchConstraints {
                         throw new ArgumentException("This edge joins two incompatible fixed points. Release a point first.");
                     fixedValue=value;
                 }
-                var driver=group.Contains(changed)?desired:nodes[seed];
+                var driver=group.Contains(changed)?desired:nodes[group[0]];
                 double target=fixedValue??(axis==0?driver.X:driver.Y);
                 foreach(int j in group){
                     if(axis==0)pts[j].X=target;else pts[j].Y=target;
@@ -43,6 +48,14 @@ static class SketchConstraints {
 
 sealed partial class SketchFeature {
     public string Edges="",Pins="";
+    public List<SketchRelation> Relations=new List<SketchRelation>();
+    public int Degrees=-1;
+    public void Relate(List<SketchRelation> next){
+        var solver=new SketchSolver(Nodes,Edges,Pins,next);
+        var solved=solver.Solve();
+        new SketchSolver(solved,Edges,Pins,next).Verify();
+        Relations=next;Nodes=solved;Degrees=solver.Freedom;
+    }
     public CenterRule Alignment;
     public bool Square;
     public bool CenterU {get{return Alignment==CenterRule.CenterU||Alignment==CenterRule.Both;}}
@@ -55,6 +68,10 @@ sealed partial class SketchFeature {
         var pins=Pins.PadRight(n,'-').ToCharArray();
         edges[index]=edge;pins[index]=pin?'L':'-';
         var solved=SketchConstraints.Solve(Nodes,new string(edges),new string(pins),index,desired);
+        if(Relations.Count!=0){
+            var solver=new SketchSolver(solved,new string(edges),new string(pins),Relations);
+            solved=solver.Solve();Degrees=solver.Freedom;
+        }
         Nodes=solved;
         Edges=edges.All(c=>c=='-')?"":new string(edges);
         Pins=pins.All(c=>c=='-')?"":new string(pins);
@@ -80,6 +97,10 @@ sealed partial class SketchFeature {
         if(Edges.Length>0&&(Edges.Length!=Nodes.Count||Edges.Any(c=>"-HV".IndexOf(c)<0))||
             Pins.Length>0&&(Pins.Length!=Nodes.Count||Pins.Any(c=>"-L".IndexOf(c)<0)))
             return "Invalid point or edge constraint.";
+        if(Relations.Count!=0){
+            if(!Polygon)return "Geometric relations require polygon points.";
+            new SketchSolver(Nodes,Edges,Pins,Relations).Verify();
+        }
         for(int i=0;i<Edges.Length;i++){
             Point a=Nodes[i],b=Nodes[(i+1)%Nodes.Count];
             if(Edges[i]=='H'&&a.Y!=b.Y||Edges[i]=='V'&&a.X!=b.X)return "Unsatisfied polygon constraint.";

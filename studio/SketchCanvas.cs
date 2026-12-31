@@ -53,6 +53,7 @@ partial class Studio {
                         movingNode=true;node=i;RebuildFields();return true;
                     }
                 }
+                if(Current.Relations.Count>0){status.Text="Remove geometric relations before inserting points.";return false;}
                 if(nodes.Count>=SketchPlan.MaxNodes){status.Text="Limit of 64 points reached.";return false;}
                 node=nodes.Count;Current.AppendNode(start);
                 movingNode=true;RebuildFields();return true;
@@ -85,8 +86,12 @@ partial class Studio {
         IEnumerable<SketchFeature> VisibleProfiles(){
             var f=Current;
             if(index>0)yield return Model.Support(f);
+            if(f.Plane!=null){
+                foreach(var loop in f.Plane.Loops.Skip(1))yield return new SketchFeature{Shape="Polygon",Nodes=loop};
+                yield return f;yield break;
+            }
             foreach(var p in Model.Items.Skip(1)){
-                if(p==f||p.Face!=f.Face)continue;
+                if(p==f||p.Picked||p.Face!=f.Face)continue;
                 if(index==0||p.Parent==f.Parent)yield return p;
             }
             if(index>0)yield return f;
@@ -129,6 +134,19 @@ partial class Studio {
             }
             if(!selected)return;
             if(f.Polygon){
+                foreach(var r in f.Relations){
+                    if(r.EndA>=0)LineAt(Screen(f.Nodes[r.A]),Screen(f.Nodes[r.EndA]),"#7D92AF");
+                    if(r.EndB>=0)LineAt(Screen(f.Nodes[r.B]),Screen(f.Nodes[r.EndB]),"#7D92AF");
+                    if(r.Kind==RelationKind.Tangent){
+                        var p=Screen(f.Nodes[r.A]);double radius=pixels*r.Value;
+                        Mark(new Ellipse{Width=radius*2,Height=radius*2,Stroke=B("#FFCA73"),StrokeDashArray=new DoubleCollection{3,4}},p.X-radius,p.Y-radius);
+                    }
+                }
+                foreach(var r in f.Relations.Where(r=>r.Kind==RelationKind.Distance&&r.B>=0)){
+                    var a=Screen(f.Nodes[r.A]);var b=Screen(f.Nodes[r.B]);var mid=a+(b-a)/2;
+                    var value=T(" "+Data.F(r.Value)+" mm ",12,"#AAFFED",true);
+                    value.Background=B("#14283A");Mark(value,mid.X-22,mid.Y+6);
+                }
                 for(int i=0;i<f.Nodes.Count;i++){
                     var p=Screen(f.Nodes[i]);
                     Mark(new Ellipse{Width=10,Height=10,Fill=B(i==node?"#FFCA73":"#76FFDF")},p.X-5,p.Y-5);
@@ -162,7 +180,7 @@ partial class Studio {
             foreach(var f in VisibleProfiles())Contour(f,f==Current,false);
             if(repair!=null)Contour(repair,false,true);
             var axes=new[]{"X     V = −Z","X     V = −Z","X     V = Y","−X     V = Y","−Z     V = Y","Z     V = Y"};
-            Mark(T(Current.Face.ToString().ToUpperInvariant()+" VIEW    /    U = "+axes[(int)Current.Face],11,"#9BBACD",true),16,14);
+            Mark(T(Current.Plane!=null?"FACE VIEW    /    U →    V ↑    ·    origin at face bounds center":Current.Face.ToString().ToUpperInvariant()+" VIEW    /    U = "+axes[(int)Current.Face],11,"#9BBACD",true),16,14);
             Mark(T("Grid   "+Data.F(unit)+" mm",12,"#B9D1DE"),16,h-32);
         }
     }

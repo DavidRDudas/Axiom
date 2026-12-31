@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Media3D;
@@ -14,7 +15,9 @@ partial class Studio {
         public Vector3D Normal;
         public double Area;
         public GeometryModel3D Overlay;
-        public static SurfacePick Create(Part owner,int vertex,Point3D point){
+        public Patch3 Patch;
+        public string Problem;
+        public static SurfacePick Create(Part owner,int vertex,Point3D point,bool display=true){
             var p=owner.Mesh.Positions;
             int seed=vertex/3*3;
             var n=Vector3D.CrossProduct(p[seed+1]-p[seed],p[seed+2]-p[seed]);
@@ -49,7 +52,10 @@ partial class Studio {
                     group.TriangleIndices.Add(group.Positions.Count);group.Positions.Add(p[i+k]);
                 }
             }
-            face.Freeze();remaining.Freeze();owner.Display.Geometry=remaining;
+            face.Freeze();remaining.Freeze();
+            try{result.Patch=Patch3.Read(owner,face,n);}catch(ArgumentException ex){result.Problem=ex.Message;}
+            if(!display)return result;
+            owner.Display.Geometry=remaining;
             result.Overlay=new GeometryModel3D(face,new DiffuseMaterial(B("#FFB348")));
             return result;
         }
@@ -97,12 +103,13 @@ partial class Studio {
         if(surface==null)return;
         world.Children.Remove(surface.Overlay);
         surface.Owner.Display.Geometry=surface.Owner.Mesh;
-        surface=null;
+        surface=null;chosenEdge=null;DrawEdge();
     }
     void SelectSurface(Part part,int vertex,Point3D at){
         Select(part.Name);
         surface=SurfacePick.Create(part,vertex,at);
         world.Children.Add(surface.Overlay);
+        if(surface.Patch!=null)chosenEdge=surface.Patch.Edges.OrderBy(e=>e.Distance((Vector3D)at*1000)).FirstOrDefault();
         Panel();
         Message("Face selected   ·   "+Data.F(Math.Round(surface.Area*1e6,3))+" mm²   /   Esc clears selection");
     }
@@ -112,7 +119,7 @@ partial class Studio {
     }
     bool SketchPlane(out SketchFace side,out int parent){
         side=SketchFace.Top;parent=0;
-        if(sketch==null||surface==null)return false;
+        if(sketch==null||surface==null||sketch.Seed!=null||sketch.Items.Any(f=>f.Picked))return false;
         var n=surface.Normal;
         if(Math.Abs(n.Y)>.9999999)side=n.Y>0?SketchFace.Top:SketchFace.Bottom;
         else if(sketch.Stock.Round||sketch.Stock.Polygon)return false;
@@ -140,10 +147,12 @@ partial class Studio {
         Value("Area",Data.F(Math.Round(surface.Area*1e6,3))+" mm²");
         Value("Normal",String.Format("{0:0.###}, {1:0.###}, {2:0.###}",n.X,n.Y,n.Z));
         Value("Triangles",(surface.Overlay.Geometry as MeshGeometry3D).Positions.Count/3+"");
+        if(surface.Problem!=null)Note(surface.Problem);
+        if(CanPick())EdgeOptions();
         if(sketch!=null){
             SketchFace side;int parent;
             if(SketchPlane(out side,out parent))Value("Sketch plane",side+"  ·  "+(parent==0?"Base":"Pad "+(parent+1)));
-            else Note("Select a flat base wall or the end of an extrusion to sketch here.");
+            else if(surface.Patch!=null)Value("Sketch plane","Selected face");
         }
     }
 }

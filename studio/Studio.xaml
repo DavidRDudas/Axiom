@@ -128,6 +128,7 @@
      </Canvas>
      <Viewport3D x:Name="Viewport" ClipToBounds="True" IsHitTestVisible="False"/>
      <Border x:Name="Input" Background="Transparent"/>
+     <Canvas x:Name="EdgeOverlay" IsHitTestVisible="False" ClipToBounds="True"/>
      <Canvas x:Name="Handles"/>
      <Canvas x:Name="DimensionsOverlay"/>
      <StackPanel x:Name="Views" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="15"/>

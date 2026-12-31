@@ -1,6 +1,6 @@
 # Axiom Studio
 
-Windows x64 · v0.3.0-dev.2 · MIT
+Windows x64 · v0.3.0-dev.3 · MIT
 
 Run the preview MSI to install **Axiom Studio Preview** for your Windows account. Launch it from Start and remove it through Installed apps. Save projects outside the installation folder. For portable use, extract the entire ZIP and open **Axiom Studio.exe**. Keep the application, axiom.exe and Examples together. Both builds are unsigned and use .NET Framework 4.8.
 
@@ -33,7 +33,34 @@ The base and its underside use the same top-view coordinates. On front, back, ri
 
 For a polygon choose a point and set **Next edge** to **Horizontal** or **Vertical**. This also works on the closing segment. **Point → Fixed** pins the point. Moving another point updates all linked coordinates. Incompatible fixed points block the new relation. **Corners** can finish all corners or one numbered corner. The original dots remain visible for editing. Fillets use circular arcs with 12 segments per quarter turn. Chamfer size is measured along the adjacent edges.
 
-A project supports one base, up to 32 additional pads or cuts and up to 64 control points per polygon. Circles use 96 segments. Side planes require a rectangular base. Pads accept further sketches on their outward end, including stacked pads. Profiles on arbitrary angled faces, direct editing of Boolean intersection edges and a general constraint solver are outside this preview. Outer and entry rims apply to circles and rectangles. Edge treatments must leave a valid profile. The minimum margin checks footprints on shared faces and conservative bounds across planes. Some close shapes may need more space. Automatic resizing is limited to plain rectangular and round stock. Check strength, tolerances, slicer settings and print supports separately.
+A project supports one base, up to 32 more operations and up to 64 control points per polygon. Circles use 96 segments. The minimum margin checks footprints on shared supports and conservative bounds across the standard planes. Automatic resizing applies to plain rectangular and round stock. Check wall thickness, strength, tolerances, slicer settings and print supports separately.
+
+## Angled faces and edge selection
+
+Open **Example library → Angled bracket**. The [example](../examples/angled-bracket.ax) has a 70° side wall, a raised boss with an 11 mm blind bore and a 3 mm edge fillet.
+
+1. Select **01 Extrude → Constraints**. Scroll to **Signed angle**, change 70 to 60, click **Set**, then **Extrude**. The pad and pocket turn with the wall. Try a base height of 26 mm. The pad center rises to 13 mm and the finished edge follows the top face. Undo to step back.
+2. Enable **Faces** and click the flat wall near a boundary. The face turns orange. The cyan line shows the current edge. Pick another using **Edge** in Properties. A circular loop on a flat face has its own rim or root entry.
+3. Choose **Fillet or chamfer edge**. Enter a radius for a fillet or a setback along both surfaces for a chamfer. **Apply finish** rebuilds the part. Choose its numbered history entry to adjust the size, switch treatment or remove it.
+4. To draw on a face, click the desired starting point and choose **Extrude on face** or **Sketch cut on face**. A picked plane uses the center of its projected bounds as the origin. U is horizontal and V points up the plane. The display includes existing openings. Use positive cut depth for a pocket or zero for a through cut.
+
+You can start from an ordinary Axiom program with one named closed solid. Keep the original source in the project. Undoing the first attachment or removing the last one restores it. Studio reserves the names beginning with `studioTool`, `studioStep` and `studioResult` in this workflow. Mechanical playback and multi-part scenes support inspection only.
+
+## Geometric sketch relations
+
+Draw a polygon and select a numbered point. Under **Constraints**, pick a relation and reference, then click **Add relation**. A line starts at the selected point. Its default end is the next point, including the closing edge. Use **First end** and **Other end** to specify diagonals. For a point relation you can also reference the origin.
+
+- **Distance**, **U offset** and **V offset** act from the selected point to the reference. Position a point on the origin with **Coincident**. **Mirror about U axis** pairs points with equal U and opposite V.
+- **Parallel**, **Perpendicular**, **Equal length** and **Signed angle** relate two lines. A positive angle turns counterclockwise from the first directed line to the second.
+- **Point on line** and **Midpoint** place a point relative to a line. **Tangent to circle** treats the selected point as the center of a construction circle. Enter its radius and specify the tangent line. Construction geometry stays in the sketch.
+
+Click **Set** beside a driving value to solve again. Use **×** to remove a relation. Remove the advanced relations before changing the point count. A closed profile still needs distinct corners and may not cross itself. The degrees of freedom estimate describes small motions near the current solution. A zero count can occur at a singular configuration. A failed numerical solve can mean conflicting inputs or poor starting geometry.
+
+## Preview limits
+
+Picked faces must be planar, with at most 4,096 boundary segments. A curved surface consists of individual facets. Edge operations treat one straight boundary or a recognized regular circular loop at a time. Circular loops can meet a cylinder or cone. The tools use tessellated sweeps and Booleans. Arbitrary spline blends, variable radii and simultaneous corner networks remain unsupported. Check the ends of blends on nearby or sloped surfaces. Clearance on a selected face covers its footprint and openings. Internal obstructions still need inspection.
+
+Stable polygon walls and pad ends can follow edits. Rebuilds can reject a changed attachment when its reference no longer matches. Keep a copy before rewriting generated source outside Studio.
 
 ## First project
 

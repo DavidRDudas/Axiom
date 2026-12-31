@@ -84,7 +84,7 @@ partial class Studio {
             shape.SelectionChanged+=(s,e)=>{
                 if(rebuilding)return;
                 Current.Shape=(string)shape.SelectedItem;
-                Current.Nodes.Clear();Current.Edges=Current.Pins="";
+                Current.Nodes.Clear();Current.Relations.Clear();Current.Edges=Current.Pins="";
                 Current.Corner=Current.Rim=EdgeFinish.Sharp;
                 Current.CornerAt=0;Current.CornerSize=Current.RimSize=0;
                 Current.Square=false;Current.Alignment=CenterRule.Free;
@@ -96,7 +96,7 @@ partial class Studio {
                 if(at<ownerSketchCount){
                     var remove=Btn(Current.Add?"Remove pad":"Remove cut",()=>{
                         var next=Model.Copy();
-                        SketchFeature unused;var reason=next.Remove(index)??next.Check(out unused);
+                        SketchFeature unused;var reason=next.Remove(index)??(next.Seed!=null&&next.Items.Count==1?null:next.Check(out unused));
                         if(reason!=null){status.Text=reason;return;}
                         Model=next;Dialog.DialogResult=true;
                     });
@@ -125,12 +125,12 @@ partial class Studio {
             if(f.Polygon){
                 instructions.Text="Click to add corners. Drag a node to move it. The last segment closes automatically.";
                 var row=new DockPanel{Margin=new Thickness(0,12,0,4)};
-                var clear=Btn("Clear",()=>{f.Nodes.Clear();f.Edges=f.Pins="";f.CornerAt=0;node=0;RebuildFields();});
+                var clear=Btn("Clear",()=>{f.Nodes.Clear();f.Relations.Clear();f.Edges=f.Pins="";f.CornerAt=0;node=0;RebuildFields();});
                 Frame(clear);DockPanel.SetDock(clear,Dock.Right);row.Children.Add(clear);
                 var back=Btn("Remove node",()=>{
                     f.RemoveNode(node);node=Math.Max(0,node-1);RebuildFields();
                 });
-                Frame(back);back.IsEnabled=f.Nodes.Count!=0;row.Children.Add(back);fields.Children.Add(row);
+                Frame(back);back.IsEnabled=f.Nodes.Count!=0&&f.Relations.Count==0;row.Children.Add(back);fields.Children.Add(row);
                 if(f.Nodes.Count!=0){
                     var picker=Options(fields,"Corner",Enumerable.Range(1,f.Nodes.Count).Select(i=>"Point "+i).ToArray(),node);
                     picker.SelectionChanged+=(s,e)=>{
@@ -138,6 +138,7 @@ partial class Studio {
                     };
                     Field("U",f.Nodes[node].X);Field("V",f.Nodes[node].Y);
                     EdgeControls(f);
+                    if(f.Nodes.Count>=3)RelationControls(f);
                 }
             }else{
                 instructions.Text=(f.Round?"Drag from the center to the rim.":"Drag between opposite corners.")+"   Click to place. Scroll to zoom.";
@@ -176,8 +177,9 @@ partial class Studio {
                 if(f.CenterV)Sync("Center V",f.Y);
                 if(f.Square)Sync("Length",f.H);
             }catch(ArgumentException e){problem=e.Message;}
-            status.Text=problem??(index==0?"Extrudes upward along Y.":(f.Add?"Extrudes from ":"Cuts from ")+f.Face+
+            status.Text=problem??(index==0?"Extrudes upward along Y.":f.Plane!=null?(f.Add?"Extrudes along the selected normal.":"Cuts inward from the picked face."):(f.Add?"Extrudes from ":"Cuts from ")+f.Face+
                 (f.Parent==0?" on the base.":" on pad "+(f.Parent+1)+"."));
+            if(problem==null&&f.Relations.Count>0)status.Text+="   ·   "+f.Degrees+" degrees of freedom";
             status.Foreground=B(problem==null?"#087564":"#A34620");
             accept.IsEnabled=problem==null;
             StyleButton(accept,problem==null?"#087F75":"#DCE5EB",problem==null?"White":"#5C7182");

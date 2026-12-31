@@ -177,7 +177,12 @@ partial class Studio {
         tools.Children.Add(saveButton);sep();
         back=Btn("",async()=>await History(true),"undo");back.ToolTip="Undo   Ctrl+Z";tools.Children.Add(back);
         next=Btn("",async()=>await History(false),"redo");next.ToolTip="Redo   Ctrl+Y";tools.Children.Add(next);sep();
-        var sketchButton=Btn("Sketch",()=>EditSketch(0),"layers");
+        var sketchButton=Btn("Sketch",()=>{
+            if(CanPick())EditSketch(sketch==null?1:sketch.Items.Count,true);
+            else if(sketch!=null&&sketch.Seed!=null){
+                FaceMode(true);Message("Select a face on the source solid to sketch a feature.");
+            }else EditSketch(0);
+        },"layers");
         StyleButton(sketchButton,"#D1F6EB","#00685F","#A3DFD3");
         tools.Children.Add(sketchButton);
         foreach(var s in new[]{"Box","Cylinder"})tools.Children.Add(Btn(s,async()=>await AddShape(s),s.ToLowerInvariant()));
@@ -325,7 +330,7 @@ partial class Studio {
                 Editor(body,path);
         }catch(Exception e){Error(e.Message);}
     }
-    static readonly string[] examples={"Carriage","mounting-block","plate-sketch","Shuttle","Meridian","Rocker","Press","Atelier","Mug","Table","Chair","Tide","HiddenPin","Crossfeed","HiddenBore","IndexConflict","RackDrive","TwinIndex","PilotDrive"};
+    static readonly string[] examples={"Carriage","angled-bracket","mounting-block","plate-sketch","Shuttle","Meridian","Rocker","Press","Atelier","Mug","Table","Chair","Tide","HiddenPin","Crossfeed","HiddenBore","IndexConflict","RackDrive","TwinIndex","PilotDrive"};
     static string Sample(string name,string ext){return Data.Local(Path.Combine("Examples",name+ext));}
     async Task Example(string name){
         try{
@@ -335,7 +340,7 @@ partial class Studio {
         }catch(Exception e){Error(e.Message);}
     }
     void Library(){
-        Menu(libraryButton,new[]{"Linear carriage","Mounting block   ·   side features","Mounting plate   ·   editable sketch","Rebound shuttle","Pendulum clock","Four-bar rocker","Mechanical press",
+        Menu(libraryButton,new[]{"Linear carriage","Angled bracket   ·   face sketches","Mounting block   ·   side features","Mounting plate   ·   editable sketch","Rebound shuttle","Pendulum clock","Four-bar rocker","Mechanical press",
             "Atelier lamps","Ceramic mug","Table","Chair","Tide still life","Hidden pin   ·   tolerance test","Crossfeed   ·   three joints","Hidden bore   ·   edge test","Free indexer   ·   collision","Rack drive   ·   linked","Twin indexers   ·   phase","Pilot drive   ·   backlash & fit"},async k=>{if(Confirm())await Example(examples[k]);});
     }
     Window Dialog(string heading,double w,double h,UIElement content){

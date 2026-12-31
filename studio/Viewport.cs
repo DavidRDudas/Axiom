@@ -95,7 +95,7 @@ partial class Studio {
         camera.FieldOfView=2*Math.Atan(w*.5/scale)*180/Math.PI;
         camera.NearPlaneDistance=radius*.002;
         camera.FarPlaneDistance=distance+radius*120;
-        Ground(w,h);DrawHandles();DrawDimension();
+        Ground(w,h);DrawHandles();DrawDimension();DrawEdge();
     }
     Point Project(Point3D p,double w,double h){
         var d=p-camera.Position;

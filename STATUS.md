@@ -1,5 +1,13 @@
 # Release status
 
+## v0.3.0-dev.3 · Local preview
+
+[Studio Preview](studio/README.md#angled-faces-and-edge-selection) sketches on planar faces in any orientation, including the walls of a polygon, the end of an oblique pad and a rotated single-solid program. The [angled bracket](examples/angled-bracket.ax) combines driving dimensions and a signed angle with an attached boss, blind bore and selected-edge fillet. Changing the wall from 70° to 60° reoriented the pad and bore. Raising the base from 20 to 26 mm moved the boss center from 10 to 13 mm and carried the finished edge with the top. A 5 mm base and an excessive radius were rejected without changing history.
+
+[Windows checks](BENCHMARKS.md) covered 480 Rust tests in each profile, 763 full-suite Studio assertions, 68 final focused advanced checks and 22 independent Blender probes on five STLs. The unsigned MSI and ZIP matched across 82 files. The shipping application ran from an administrative extraction. Installation, upgrades, hosted tests on other systems, slicing and printing remain unverified. The public release remains v0.2.0.
+
+Edge tools work on individual straight boundaries and regular circular rims or roots. Junctions between several blends and free-form splines remain open. The constraint solver is local and a changed face can lose its attachment. Next, trim two adjacent fillets at their shared vertex and verify both tangencies and the corner section after STL conversion.
+
 ## v0.3.0-dev.2 · Local preview
 
 [Studio Preview](studio/README.md#side-faces-and-stacked-extrusions) can sketch on all six flat faces of a rectangular base and attach pads and cuts to previous pad ends. The [mounting block](examples/mounting-block.ax) combines seven editable features. Raising the base from 24 to 28 mm moves the slot center from 12 to 14 mm and the top from 39 to 43 mm. Corner and rim fillets, chamfers, centered profiles, equal rectangle sides and fixed or aligned polygon points survive a save and reopen.

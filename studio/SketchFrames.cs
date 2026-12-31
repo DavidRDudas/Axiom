@@ -58,10 +58,12 @@ sealed partial class SketchPlan {
         return d;
     }
     public double Span(SketchFeature f){
+        if(f.Plane!=null)return f.Plane.Span;
         return Start(f)+(f.Bottom?Stock.Depth:!f.SideWall?0:f.AlongX?
             Stock.W*.5-f.Sense*Stock.X:Stock.H*.5+f.Sense*Stock.Y);
     }
     public SketchFeature Support(SketchFeature f){
+        if(f.Plane!=null)return f.Plane.Support();
         if(f.Parent>0)return Items[f.Parent];
         if(!f.SideWall)return Stock;
         var s=Stock;
